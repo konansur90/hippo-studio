@@ -6,8 +6,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Hippo Studio">
 <meta name="theme-color" content="#5b5bf0"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>:root{
   --bg:#f6f7fb;--surface:#ffffff;--surface-2:#f1f3f9;--border:#e3e6ef;--text:#14161f;--muted:#646a7e;--faint:#9aa0b3;
   --accent:#5b5bf0;--accent-2:#7c5cff;--accent-soft:#ececff;--good:#12a36b;--good-soft:#e3f7ee;--warn:#d98a00;--warn-soft:#fff3db;
@@ -15,7 +13,8 @@
   --shadow:0 1px 2px rgba(20,22,40,.04),0 4px 16px rgba(20,22,40,.05);--shadow-lg:0 12px 40px rgba(20,22,40,.18);
   --r:14px;--r-sm:9px;--side:236px;
   --ev-film:#7c5cff;--ev-book:#1f8fd6;--ev-plan:#e09a00;--ev-pub:#12a36b;--ev-dep:#d0569f;--ev-final:#0e9aa7;--ev-over:#e0453a;--ev-appt:#64748b;--ev-flight:#0ea5e9;--ev-stay:#14b8a6;
-  font-family:"Inter","Noto Sans KR","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --line:var(--border);--soft:var(--surface-2);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif;
 }
 [data-theme=dark]{
   --bg:#0e1017;--surface:#161923;--surface-2:#1d212e;--border:#2a2f3e;--text:#eceef5;--muted:#9aa1b5;--faint:#646b80;
@@ -179,8 +178,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .issue b{flex:none}
 .avatar{width:26px;height:26px;border-radius:50%;flex:none}
 .stack{display:flex;flex-direction:column;gap:10px}
-.landflow{display:flex;align-items:center;gap:6px;font-size:12px}
-.landflow .st{padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--faint);font-weight:600}
+.landflow{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
+.landflow .st{padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--faint);font-weight:600;white-space:nowrap}
 .landflow .st.on{background:var(--accent-soft);color:var(--accent)}.landflow .st.done{background:var(--good-soft);color:var(--good)}
 .fab{display:none}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -255,6 +254,49 @@ a.chip{text-decoration:none;color:inherit}
 .cal-agenda .agenda{display:flex;flex-direction:column;gap:10px}
 @media (min-width:761px){.cal-agenda{display:none}}
 
+/* a button that is busy saving ignores further taps */
+.btn.busy,form[data-busy] .btn{opacity:.6;pointer-events:none}
+.banner .btn{flex:none;color:var(--text)}.banner .btn.primary{color:#fff}
+.small.bad,b.bad{color:var(--bad)}
+
+/* phone cards: one record per card, nothing runs off the side of the screen */
+.clist{display:flex;flex-direction:column;gap:10px}
+.ccard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
+.ccard:active{background:var(--surface-2)}
+.ccard .c1,.ccard .c3{display:flex;align-items:center;gap:8px;min-width:0}
+.ccard .sp{flex:1}
+.ccard .c1>b:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.ccard .c1>b:last-child,.ccard .c3>b{white-space:nowrap;flex:none}
+.ccard .c2{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccard .c3{font-size:13px;flex-wrap:wrap}.ccard .c3 .prog{flex:1;min-width:50px}.ccard .c3 .small{min-width:0}
+.ccard .small.bad{font-weight:650}
+
+/* to-do list on the dashboard, and the "recently deleted" list */
+.tdlist{display:flex;flex-direction:column}
+.td-it{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border);min-width:0}
+.td-it:first-child{border-top:0}
+.td-it .ic{width:32px;height:32px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;flex:none;font-size:15px}
+.td-it.bad .ic{background:var(--bad-soft)}.td-it.warn .ic{background:var(--warn-soft)}
+.td-it .mn{flex:1;min-width:0}.td-it .mn[data-act]{cursor:pointer}
+.td-it .mn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-it .mn .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-it .btn{flex:none}
+
+/* tabs with an action button beside them */
+.tabbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.tabbar .tabs{flex:1;min-width:0;margin-bottom:0;border-bottom:0}
+.tabbar>.btn{flex:none;margin-bottom:6px}
+@media (max-width:760px){
+  .tabbar{flex-direction:column-reverse;align-items:stretch;gap:8px;border-bottom:0}
+  .tabbar .tabs{border-bottom:1px solid var(--border);overflow:visible}
+  .tabbar .tabs button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:13px;white-space:normal;line-height:1.25;text-align:center}
+  .tabbar>.btn{justify-content:center;margin-bottom:0;padding:10px}
+  .tbl th,.tbl td{padding:9px 8px}
+  .td-it .mn b{white-space:normal}
+  .modal footer{flex-wrap:wrap}
+  .toolbar .search{max-width:none}
+}
+
 .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;background:radial-gradient(circle at 20% 0%,var(--accent-soft),transparent 60%),var(--bg)}
 .auth-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
 .auth-card h2{margin:4px 0 0;font-size:20px}.auth-card p{margin:0}
@@ -262,6 +304,7 @@ a.chip{text-decoration:none;color:inherit}
 @supports(padding:env(safe-area-inset-top)){.top{padding-top:max(12px,env(safe-area-inset-top))}.side{padding-top:env(safe-area-inset-top)}.content{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.fab{bottom:calc(20px + env(safe-area-inset-bottom))}.drawer header{padding-top:max(16px,env(safe-area-inset-top))}.drawer footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 </style></head>
 <body><div id="app" class="app"></div><div class="toast-wrap" id="toasts"></div>
+<script>window.__BUILD__="44877fb4b3";</script>
 <script src="supabase.js"></script>
 <script>/* ===== CORE: pure business logic (no DOM). Tested in Node. ===== */
 const CORE = (() => {
@@ -271,9 +314,9 @@ const CORE = (() => {
   const SYM = { CNY: '¥', KRW: '₩' };
 
   const pad = n => String(n).padStart(2, '0');
-  function todayISO(tzOffsetMin = 540) { // default Korea time
-    const d = new Date(Date.now() + tzOffsetMin * 60000);
-    return d.toISOString().slice(0, 10);
+  function todayISO() { // the device's own calendar date (Korea in Korea, China in China)
+    const d = new Date();
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
   function addDays(iso, n) {
     if (!iso) return null;
@@ -302,6 +345,7 @@ const CORE = (() => {
   /* ---- Deposit ---- */
   function depositRequired(c) {
     const fee = num(c.fee);
+    if (c.packageOf) return 0; // fee and deposit live on the package's main campaign
     if (!c.depositMode || c.depositMode === 'none') return 0;
     if (c.depositMode === 'fixed') return num(c.depositFixed);
     if (c.depositMode === 'pct') {
@@ -328,7 +372,8 @@ const CORE = (() => {
   function summarize(c, payments, today = todayISO()) {
     const pays = payments.filter(p => p.campaignId === c.id && p.currency === c.currency);
     const foreign = payments.filter(p => p.campaignId === c.id && p.currency !== c.currency);
-    const fee = num(c.fee);
+    const inPackage = !!c.packageOf; // part of a package deal: the fee is counted once, on the main campaign
+    const fee = inPackage ? 0 : num(c.fee);
     const received = round(pays.reduce((s, p) => s + (num(p.amount) || 0), 0), c.currency);
     const depReceived = round(pays.filter(p => p.type === 'deposit').reduce((s, p) => s + (num(p.amount) || 0), 0), c.currency);
     const depReq = depositRequired(c);
@@ -337,7 +382,8 @@ const CORE = (() => {
     const progress = fee ? Math.min(received / fee, 1) : null;
     const balanceAfterDeposit = (fee !== null && depReq !== null) ? round(fee - depReq, c.currency) : null;
     let payStatus;
-    if (c.legacyPaidUnknownAmount && received === 0) payStatus = 'paidUnknown';
+    if (inPackage) payStatus = 'package';
+    else if (c.legacyPaidUnknownAmount && received === 0) payStatus = 'paidUnknown';
     else if (fee === null) payStatus = received > 0 ? 'partialUnknownFee' : 'unknownFee';
     else if (fee === 0) payStatus = 'paid';
     else if (received >= fee) payStatus = 'paid';
@@ -355,7 +401,7 @@ const CORE = (() => {
         overdue.push({ kind: 'balance', date: due.date, amount: outstanding });
     }
     return { fee, received, depReceived, depReq, outstanding, overpaid, progress, payStatus, due,
-      balanceAfterDeposit, overdue, foreign, payCount: pays.length };
+      balanceAfterDeposit, overdue, foreign, payCount: pays.length, inPackage };
   }
 
   /* ---- Periods ---- */
@@ -571,7 +617,7 @@ ban_readonly:'You can view this data but not edit it. Ask the owner to give you 
 ban_stale:'Live updates paused — showing the last data received.',
 toast_readonly:'You don’t have permission to edit', toast_quota:'Database is full — export a backup and remove old records', toast_savefail:'Could not save', toast_saved:'Saved', toast_dup:'Duplicated', toast_deleted:'Deleted', toast_saved_camp:'“{b}” added', toast_resolved:'Marked as resolved', toast_pay_saved:'Payment recorded', toast_landed:'Marked as landed in Korean bank', toast_dl:'File ready', toast_restored:'{n} records restored', toast_imported:'{n} records imported',
 cancel:'Cancel', confirm:'Confirm', save:'Save', close:'Close', delete:'Delete', duplicate:'Duplicate', edit:'Edit', add:'Add', clear:'Clear', undo:'Undo', copy:'Copy', copied:'Copied', reload:'Reload', record:'Record', new:'New', none:'None', yes:'Yes', no:'No', optional:'optional', unknown:'Unknown', total:'Total', search:'Search…', choose:'Choose…', today:'Today', now:'now', all:'All', active:'Active',
-discard_title:'Discard changes?', discard_msg:'You have unsaved changes in this campaign.', discard:'Discard',
+discard_title:'Discard changes?', discard_msg:'What you changed here hasn’t been saved yet.', discard:'Discard',
 p_month:'Month', p_quarter:'Quarter', p_year:'Year', p_all:'All time', p_custom:'Custom', all_time:'All time',
 k_contracted:'Contracted revenue', k_contracted_sub:'{n} confirmed collaborations', k_unknownfee:'{n} fee unknown', k_cash:'Cash received', k_cash_sub:'Payments actually received', k_undated:'+{n} undated (all-time only): {v}',
 k_deposits:'Deposits received', k_deposits_sub:'Part of the contract fee, never extra revenue', k_outstanding:'Outstanding', k_outstanding_sub:'Still owed on known fees (now)', k_overdue:'Overdue', k_overdue_n:'{n} campaigns past an enforceable deadline', k_overdue_none:'Nothing past a contractual deadline',
@@ -588,7 +634,7 @@ search_camp:'Search brand, city, contact, WeChat…', all_platforms:'All platfor
 s_film_desc:'Filming (newest)', s_film_asc:'Filming (oldest)', s_due:'Next payment due', s_out:'Outstanding (high)', s_fee:'Fee (high)', s_brand:'Brand A–Z', s_updated:'Recently edited',
 brand:'Brand / restaurant', status:'Status', platform:'Platform', filming:'Filming', fee:'Fee', received:'Received', outstanding:'Outstanding', next_due:'Next due', est_short:'(est.)',
 no_match:'No campaigns match these filters.', no_campaigns:'No campaigns yet.', showing:'Showing {n} of {m}', copy_suffix:'(copy)',
-del_camp_title:'Delete campaign?', del_camp_msg:'“{b}” and its {n} recorded payments will be permanently deleted. Original Notion records are not touched.',
+del_camp_title:'Delete campaign?', del_camp_msg:'“{b}” and its {n} recorded payments will be deleted. You can bring them back for 30 days from Reports → Recently deleted.',
 brand_req:'Brand or restaurant *', brand_ph:'e.g. Jumping Shrimp', fee_total:'Total agreed fee', deposit:'Deposit', dep_none:'No deposit', dep_pct:'Custom %', dep_fixed:'Fixed amount', amount:'Amount', film_date:'Filming date',
 terms:'Balance payment terms', terms_none:'Not set', terms_hint:'Days after the actual publication date.', terms_custom:'Custom days', terms_manual:'Fixed contract date', city:'City', wechat:'WeChat', qc_more:'Everything else can be added later.',
 brand_needed:'Enter a brand name', qp_enter_fee:'Enter the fee to see the deposit split', qp_nodeposit:'No deposit', balance:'Balance',
@@ -647,7 +693,32 @@ fx_landed:'actual landed rate',
 fl_depositOnlyFeeUnknown:'Notion note says only a deposit was received. Total contract value is unknown until verified.', fl_balanceOutstanding:'Remaining balance is outstanding (amount unknown).', fl_paidDateUnknown:'Paid, but the payment date is unknown — not placed in any month’s cash flow.',
 fl_paidNoAmount:'Notion “Paid” is checked but no amount was recorded.', fl_missingFee:'Contract fee missing.', fl_missingCurrency:'Currency missing.', fl_filmedNotBooked:'Marked filmed but not booked in Notion.', fl_missingShootDate:'Shoot date missing.', fl_uploadedNoDate:'Uploaded, but actual publication date unknown.',
 fl_missingAmount:'Amount missing.', fl_missingPayer:'“Paid by” missing.', fl_missingDate:'Expense date missing (reporting month kept).', fl_missingFx:'CNY expense without an FX rate.', fl_noSourceUrl:'No Notion URL in the CSV row.', fl_possibleDuplicate:'Possible duplicate of another record — check before counting twice.', fl_categoryCheck:'Category may be wrong (check).',
-f_brand:'Brand', f_status:'Status', f_fee:'Fee', f_currency:'Currency', f_filmDate:'Filming date', f_actPubDate:'Actual publication', f_expPubDate:'Planned publication', f_notes:'Notes', f_termsType:'Terms', f_depositMode:'Deposit', f_platforms:'Platforms', f_city:'City', f_contact:'Contact', f_wechat:'WeChat', f_description:'Description', f_location:'Location', f_account:'Account', f_bookingDate:'Booking date', f_filmTime:'Filming time', f_filmTz:'Time zone', f_depositPct:'Deposit %', f_depositFixed:'Deposit amount', f_depositDue:'Deposit deadline', f_termsDays:'Terms days', f_manualDue:'Due date', f_taxCountry:'Tax country', f_taxAmountKrw:'Tax amount', f_taxPaid:'Tax paid', f_notionUrl:'Notion URL', f_reportMonth:'Reporting month', f_fxToKrw:'FX rate'
+f_brand:'Brand', f_status:'Status', f_fee:'Fee', f_currency:'Currency', f_filmDate:'Filming date', f_actPubDate:'Actual publication', f_expPubDate:'Planned publication', f_notes:'Notes', f_termsType:'Terms', f_depositMode:'Deposit', f_platforms:'Platforms', f_city:'City', f_contact:'Contact', f_wechat:'WeChat', f_description:'Description', f_location:'Location', f_account:'Account', f_bookingDate:'Booking date', f_filmTime:'Filming time', f_filmTz:'Time zone', f_depositPct:'Deposit %', f_depositFixed:'Deposit amount', f_depositDue:'Deposit deadline', f_termsDays:'Terms days', f_manualDue:'Due date', f_taxCountry:'Tax country', f_taxAmountKrw:'Tax amount', f_taxPaid:'Tax paid', f_notionUrl:'Notion URL', f_reportMonth:'Reporting month', f_fxToKrw:'FX rate',
+/* offline copy, updates */
+toast_offline:'You’re offline — this can’t be saved right now', ban_offline:'Offline — showing the copy saved {d}. You can look things up, but nothing can be changed until you’re back online.', retry:'Try again', retrying:'Reconnecting…',
+upd_ready:'A new version is ready.', upd_btn:'Update now', upd_save_first:'Save or close what you’re editing first',
+/* to-do list */
+td_title:'To do', td_filmed_q:'Shoot was {d} — filmed?', td_mark_filmed:'Filmed', td_pub_q:'Filmed {d} — published yet?', td_pub_q0:'Filmed — published yet?', td_mark_pub:'Published today',
+td_dep:'Deposit of {v} not received yet', td_bal_over:'Balance of {v} overdue since {d}', td_held:'{v} sitting in China since {d}', td_held_sub:'{n} payment(s) not in the Korean bank yet', td_land_btn:'Mark landed',
+td_fee:'Fee not entered yet', td_fee_btn:'Add fee', td_pubdate:'Published, but no publish date — the payment due date needs it', td_setdate:'Set date',
+td_backup:'Download a backup', td_backup_btn:'Back up', td_more:'Show all {n}', td_less:'Show less', td_done_film:'{b}: marked as filmed', td_done_pub:'{b}: published today',
+/* package deals */
+pay_package:'In package', pkg_label:'Part of a package deal', pkg_none:'No — it has its own fee', pkg_hint:'One fee for several shoots? Put the fee and the payments on one campaign, then link the other shoots to it here.',
+pkg_child_note:'Part of the “{b}” package — the fee and payments are recorded there.', pkg_open:'Open that campaign', pkg_covers:'This fee also covers: {l}', f_packageOf:'Package',
+owed_short:'{v} owed', no_film_date:'No shoot date',
+/* deleting, transfers, publishing */
+toast_deleted_undo:'Deleted — kept 30 days in Reports → Recently deleted', toast_transfer_synced:'Bank transfer total updated to match', pub_autofill:'Publish date set to today — change it if it was another day',
+trash_title:'Recently deleted', trash_empty:'Nothing was deleted in the last 30 days.', trash_restore:'Restore', trash_restored:'Restored', trash_hint:'Deleted items stay here for 30 days, then they are removed for good.', trash_with:'+ {n} linked item(s)',
+backup_last:'Last backup: {d}', backup_never:'No backup downloaded yet', backup_auto_note:'The database has no automatic backups on its free plan, so download one about once a week.', days_ago:'{n} day(s) ago',
+/* airports, flights */
+ap_did_you_mean:'Not sure which airport — did you mean', or:'or', fp_ret:'Return date (optional — for a round-trip price)', fp_rt:'Round trip', fp_rt_note:'Prices are for the whole round trip, per person.',
+fp_rt_unavail:'Round-trip prices weren’t available — these are one-way.', fp_direct_best:'cheapest direct', fp_no_direct:'No direct flights found for this date.',
+tk_log:'Log the ticket as an expense', tk_logged:'Ticket logged', tk_name:'Flight {r}', fx_show_all:'Show all {n}',
+/* passwords */
+pw_title:'Change my password', pw_new:'New password (8+ characters)', pw_save:'Change password', pw_changed:'Password changed', pw_short:'Use at least 8 characters', pw_reauth:'For safety, sign out and sign in again first, then change the password.', pw_hint:'You stay signed in on this device. Use the new password the next time you sign in.',
+pw_reset_btn:'Reset password', pw_reset_q:'Create a temporary password for {e}? Their current password stops working straight away.', pw_reset_done:'Temporary password for {e}',
+pw_reset_tell:'Send it to them yourself — it is shown only this once. They sign in with it, then choose their own in Settings → Change my password.',
+au_forgot_help:'This app doesn’t send reset emails. Ask your partner to open Settings → Partners with access and tap “Reset password” next to your email — they get a temporary password to pass on to you. If you are the owner and locked out, ask Claude, who looks after this app, to reset it.',
 }, ko: {
 tagline:'크리에이터 비즈니스 스튜디오', sched_empty_m:'이번 달 일정이 없습니다.', ch_hint:'Chrome에서 열립니다. Chrome이 없나요?', ch_here:'여기서 열기', ff_btn:'이 항공편 마일리지', ff_earns:'스카이패스 적립 가능', ff_mu_note:'(일반석 K/L/N/R/S/V = 50%, H/T = 30%, G/Z/X/A/O = 적립 불가)', ff_oz_before:'2026년 12월 17일 이전 항공편은 아시아나클럽 적립', ff_oz_after:'2026년 12월 17일부터 대한항공으로 통합 — 스카이패스 적립', ff_codeshare_only:'대한항공 공동운항(KE 편명)일 때만 스카이패스 적립', ff_no:'스카이패스 제휴 항공사가 아님', ff_step1:'예약에 회원번호 추가', ff_step1_how:'가장 쉬운 방법: Ctrip 예약 시 “상용고객(frequent flyer)” 칸에 번호를 붙여넣거나, 항공사 앱(예약 관리) 또는 체크인 때 추가하세요. 그러면 탑승 후 1–14일 안에 자동으로 적립됩니다.', ff_added:'예약에 번호 추가 완료', ff_step2:'적립이 안 됐나요? 사후 적립 신청', ff_short_add:'번호 추가', cl_list:'항공편 — 마일리지 처리', fl_ticket:'항공권 번호 (선택)', cl_btn:'스카이패스 마일리지 적립 신청', cl_from:'출발', cl_to:'도착', cl_tkt:'항공권 번호', cl_title:'대한항공 마일리지 사후 적립', cl_airline:'항공사', cl_fno:'편명', cl_date:'탑승일', copy:'복사', cl_copy_all:'전체 복사', cl_open:'대한항공 열기', cl_how:'항목을 누르면 복사됩니다. 대한항공에서 스카이패스로 로그인한 뒤 “마일리지 적립 신청”을 선택하고 붙여넣으세요. 각자 본인 계정으로 신청해야 합니다.', cl_need_fno:'편명(예: KE865)을 입력하세요 — 대한항공이 항공편을 찾을 때 필요합니다.', cl_early:'탑승 후에 신청할 수 있습니다.', cl_late:'온라인 신청은 탑승일로부터 365일 이내만 가능합니다.', cl_mark:'신청 완료 표시', cl_save_first:'항공편을 저장해야 신청 완료로 표시할 수 있습니다.', cl_done_by:'신청 완료: {n}', cl_short:'신청', copied:'복사됨', mi_title:'항공 마일리지', mi_add:'마일리지 추가', mi_edit:'마일리지 수정', mi_unit:'마일', mi_pending:'예정 항공편 적립 예정', mi_empty:'“마일리지 추가”를 눌러 현재 스카이패스 잔액을 입력하세요. 항공편에 입력한 마일리지는 자동으로 더해집니다.', mi_earned:'적립 마일리지', mi_for:'적립 대상', mi_type:'구분', mi_t_earn:'적립', mi_t_use:'사용', mi_t_set:'잔액 설정', mi_th_earn:'계정에 적립된 마일 (예: 카드 포인트 전환, 캘린더에 없는 항공편).', mi_th_use:'사용한 마일 (예: 보너스 항공권, 업그레이드).', mi_th_set:'이 날짜 기준 스카이패스 앱의 실제 잔액. 이전 기록은 이 숫자로 대체됩니다.', mi_prog:'프로그램', mi_amount:'마일', mi_note_ph:'예: 보너스 항공권 인천→광저우', mi_need:'마일 수를 입력하세요', ap_ph_from:'도시 또는 공항, 예: 대구', ap_ph_to:'도시 또는 공항, 예: 광저우', ap_notfound:'공항을 찾을 수 없습니다 — 도시 이름이나 3자리 코드로 입력해 보세요', fx_live:'실시간 환율', fx_loading:'오늘의 위안→원 환율 불러오는 중…', fx_asof:'{d} 기준 고시 환율', fx_note:'기준 환율입니다 — 은행/Wise 실제 환율은 조금 낮습니다.', fx_save:'저장된 환율로 추가', fx_saved:'환율이 저장되었습니다', fp_title:'최저가 (구글 항공권)', fp_check:'가격 확인', fp_recheck:'다시 확인', fp_checking:'확인 중…', fp_checked:'{d} 확인 · {r}', fp_cheapest:'최저가', fp_stops:'경유 {n}회', fp_direct:'직항', fp_none:'이 날짜에 찾은 항공권이 없습니다.', fp_hint:'출발지, 도착지, 날짜를 입력하고 가격 확인을 누르세요. 확인 1회당 월 250회 무료 검색 중 1회가 사용됩니다.', fp_need:'먼저 출발/도착지(공항 코드 또는 도시)와 날짜를 입력하세요', fp_unavail:'여기서는 가격 확인을 사용할 수 없습니다', fp_failed:'가격을 가져오지 못했습니다', fp_level_low:'저렴한 가격', fp_level_typical:'보통 가격', fp_level_high:'비싼 가격', tr_original:'원문', tr_setting:'한국어/중국어 텍스트', tr_show_en:'영어로 보기', tr_show_orig:'원문으로 보기', tr_hint:'한국어나 중국어로 입력한 내용은 자동으로 영어로 번역됩니다 (DeepL). 원문은 항상 보관되며 🌐를 누르면 볼 수 있습니다.', tr_failed:'저장됨 — 번역은 나중에 다시 시도합니다', sched_title:'우리 일정 (향후 2주)', sched_empty:'향후 2주간 일정이 없습니다. 항공편이나 촬영을 추가하세요.', open_cal:'캘린더', new_event:'새 일정', ev_kind:'종류', k_flight:'항공편', k_shoot:'촬영', k_stay:'숙박', k_meeting:'미팅', k_other:'기타', fl_from:'출발 (공항/도시)', fl_to:'도착 (공항/도시)', fl_no:'편명 (선택)', fl_depart:'출발일', fl_arrive:'도착 시간', check_in:'체크인', check_out:'체크아웃', end_date:'종료일', end_date_opt:'종료일 (선택, 여러 날 일정)', who:'누가', who_both:'둘 다', ev_note_ph:'예약번호, 호텔 주소, 만나는 장소…', fl_need:'출발지/도착지와 날짜를 입력하세요', end_before:'종료일이 시작일보다 빠릅니다', ev_flight:'항공편', ev_stay:'숙박', pop_new_flight:'새 항공편', archived:'보관됨', unarchive:'복원', mig_archived:'노션 기록을 가져와 2026년 11월 7일에 보관함 — 눌러서 원래 가져오기 메모 보기', archived_note:'보관됨 (11월 이전 가져온 기록). 리포트용으로 보관되며 미수금·연체·확인 목록에서는 숨겨집니다.', nav_overview:'개요', nav_campaigns:'캠페인', nav_calendar:'캘린더', nav_payments:'계약금 & 입금', nav_expenses:'경비', nav_finance:'재무', nav_reports:'리포트', nav_setup:'설정',
 light:'라이트', dark:'다크', system:'시스템', collapse:'접기', loading:'공유 데이터 불러오는 중…', new_campaign:'새 캠페인', expense:'경비',
@@ -659,7 +730,7 @@ ban_readonly:'보기만 가능하고 수정할 수 없습니다. 소유자에게
 ban_stale:'실시간 업데이트가 일시 중지되었습니다 — 마지막으로 받은 데이터를 표시합니다.',
 toast_readonly:'수정 권한이 없습니다', toast_quota:'데이터베이스가 가득 찼습니다 — 백업 후 오래된 기록을 삭제하세요', toast_savefail:'저장하지 못했습니다', toast_saved:'저장됨', toast_dup:'복제됨', toast_deleted:'삭제됨', toast_saved_camp:'“{b}” 추가됨', toast_resolved:'해결됨으로 표시', toast_pay_saved:'입금 기록됨', toast_landed:'한국 계좌 입금 완료로 표시', toast_dl:'파일 준비 완료', toast_restored:'{n}개 기록 복원됨', toast_imported:'{n}개 기록 가져옴',
 cancel:'취소', confirm:'확인', save:'저장', close:'닫기', delete:'삭제', duplicate:'복제', edit:'수정', add:'추가', clear:'선택 해제', undo:'되돌리기', copy:'복사', copied:'복사됨', reload:'새로고침', record:'기록', new:'신규', none:'없음', yes:'예', no:'아니요', optional:'선택', unknown:'미확인', total:'합계', search:'검색…', choose:'선택…', today:'오늘', now:'현재', all:'전체', active:'진행 중',
-discard_title:'변경 사항을 버릴까요?', discard_msg:'이 캠페인에 저장하지 않은 변경 사항이 있습니다.', discard:'버리기',
+discard_title:'변경 사항을 버릴까요?', discard_msg:'여기서 변경한 내용이 아직 저장되지 않았습니다.', discard:'버리기',
 p_month:'월', p_quarter:'분기', p_year:'연도', p_all:'전체 기간', p_custom:'직접 설정', all_time:'전체 기간',
 k_contracted:'계약 매출', k_contracted_sub:'확정된 협업 {n}건', k_unknownfee:'{n}건 금액 미확인', k_cash:'실제 입금액', k_cash_sub:'실제로 받은 금액', k_undated:'+날짜 미확인 {n}건(전체 기간에만 포함): {v}',
 k_deposits:'받은 계약금', k_deposits_sub:'계약 금액의 일부이며 추가 매출이 아님', k_outstanding:'미수금', k_outstanding_sub:'금액이 확인된 계약 중 남은 금액(현재)', k_overdue:'연체', k_overdue_n:'법적 기한이 지난 캠페인 {n}건', k_overdue_none:'계약상 기한이 지난 건 없음',
@@ -676,7 +747,7 @@ search_camp:'브랜드, 도시, 담당자, 위챗 검색…', all_platforms:'모
 s_film_desc:'촬영일 (최신순)', s_film_asc:'촬영일 (오래된순)', s_due:'다음 지급 기한', s_out:'미수금 (많은순)', s_fee:'금액 (높은순)', s_brand:'브랜드 가나다순', s_updated:'최근 수정',
 brand:'브랜드 / 식당', status:'상태', platform:'플랫폼', filming:'촬영', fee:'금액', received:'입금', outstanding:'미수금', next_due:'다음 기한', est_short:'(예상)',
 no_match:'조건에 맞는 캠페인이 없습니다.', no_campaigns:'아직 캠페인이 없습니다.', showing:'{m}건 중 {n}건 표시', copy_suffix:'(복사본)',
-del_camp_title:'캠페인을 삭제할까요?', del_camp_msg:'“{b}”와 기록된 입금 {n}건이 영구 삭제됩니다. 노션 원본은 변경되지 않습니다.',
+del_camp_title:'캠페인을 삭제할까요?', del_camp_msg:'“{b}”와 기록된 입금 {n}건이 삭제됩니다. 30일 동안 리포트 → 최근 삭제 항목에서 복원할 수 있습니다.',
 brand_req:'브랜드 또는 식당 *', brand_ph:'예: Jumping Shrimp', fee_total:'총 계약 금액', deposit:'계약금', dep_none:'계약금 없음', dep_pct:'직접 % 입력', dep_fixed:'고정 금액', amount:'금액', film_date:'촬영일',
 terms:'잔금 지급 조건', terms_none:'미설정', terms_hint:'실제 업로드일로부터의 일수.', terms_custom:'직접 일수 입력', terms_manual:'계약상 고정일', city:'도시', wechat:'위챗', qc_more:'나머지는 나중에 추가할 수 있습니다.',
 brand_needed:'브랜드 이름을 입력하세요', qp_enter_fee:'금액을 입력하면 계약금/잔금이 계산됩니다', qp_nodeposit:'계약금 없음', balance:'잔금',
@@ -735,7 +806,32 @@ fx_landed:'실제 입금 환율',
 fl_depositOnlyFeeUnknown:'노션 메모에 계약금만 받았다고 되어 있습니다. 확인 전까지 총 계약 금액은 미확인입니다.', fl_balanceOutstanding:'잔금이 남아 있습니다 (금액 미확인).', fl_paidDateUnknown:'입금되었지만 입금일을 모릅니다 — 어느 달의 현금 흐름에도 넣지 않았습니다.',
 fl_paidNoAmount:'노션 “Paid”가 체크되어 있지만 금액 기록이 없습니다.', fl_missingFee:'계약 금액 누락.', fl_missingCurrency:'통화 누락.', fl_filmedNotBooked:'노션에서 촬영 완료지만 예약 체크가 안 되어 있습니다.', fl_missingShootDate:'촬영일 누락.', fl_uploadedNoDate:'업로드되었지만 실제 업로드일을 모릅니다.',
 fl_missingAmount:'금액 누락.', fl_missingPayer:'결제자 누락.', fl_missingDate:'경비 날짜 누락 (보고 월은 유지).', fl_missingFx:'환율 없는 위안화 경비.', fl_noSourceUrl:'CSV 행에 노션 URL이 없습니다.', fl_possibleDuplicate:'다른 기록과 중복일 수 있습니다 — 이중 계산 전에 확인하세요.', fl_categoryCheck:'분류가 잘못되었을 수 있습니다 (확인).',
-f_brand:'브랜드', f_status:'상태', f_fee:'금액', f_currency:'통화', f_filmDate:'촬영일', f_actPubDate:'실제 업로드일', f_expPubDate:'업로드 예정일', f_notes:'메모', f_termsType:'지급 조건', f_depositMode:'계약금', f_platforms:'플랫폼', f_city:'도시', f_contact:'담당자', f_wechat:'위챗', f_description:'설명', f_location:'장소', f_account:'계정', f_bookingDate:'예약일', f_filmTime:'촬영 시간', f_filmTz:'시간대', f_depositPct:'계약금 %', f_depositFixed:'계약금 금액', f_depositDue:'계약금 기한', f_termsDays:'지급 일수', f_manualDue:'지급일', f_taxCountry:'과세 국가', f_taxAmountKrw:'세액', f_taxPaid:'세금 납부', f_notionUrl:'노션 URL', f_reportMonth:'보고 월', f_fxToKrw:'환율'
+f_brand:'브랜드', f_status:'상태', f_fee:'금액', f_currency:'통화', f_filmDate:'촬영일', f_actPubDate:'실제 업로드일', f_expPubDate:'업로드 예정일', f_notes:'메모', f_termsType:'지급 조건', f_depositMode:'계약금', f_platforms:'플랫폼', f_city:'도시', f_contact:'담당자', f_wechat:'위챗', f_description:'설명', f_location:'장소', f_account:'계정', f_bookingDate:'예약일', f_filmTime:'촬영 시간', f_filmTz:'시간대', f_depositPct:'계약금 %', f_depositFixed:'계약금 금액', f_depositDue:'계약금 기한', f_termsDays:'지급 일수', f_manualDue:'지급일', f_taxCountry:'과세 국가', f_taxAmountKrw:'세액', f_taxPaid:'세금 납부', f_notionUrl:'노션 URL', f_reportMonth:'보고 월', f_fxToKrw:'환율',
+/* offline copy, updates */
+toast_offline:'오프라인 상태라 지금은 저장할 수 없습니다', ban_offline:'오프라인 — {d}에 저장된 사본을 표시합니다. 확인은 가능하지만, 다시 연결될 때까지 수정할 수 없습니다.', retry:'다시 시도', retrying:'다시 연결하는 중…',
+upd_ready:'새 버전이 준비되었습니다.', upd_btn:'지금 업데이트', upd_save_first:'편집 중인 내용을 먼저 저장하거나 닫아 주세요',
+/* to-do list */
+td_title:'할 일', td_filmed_q:'촬영일 {d} — 촬영했나요?', td_mark_filmed:'촬영 완료', td_pub_q:'{d} 촬영 — 업로드했나요?', td_pub_q0:'촬영 완료 — 업로드했나요?', td_mark_pub:'오늘 업로드',
+td_dep:'계약금 {v} 아직 미입금', td_bal_over:'잔금 {v} — {d}부터 연체', td_held:'{v} — {d}부터 중국에 보관 중', td_held_sub:'한국 계좌로 아직 들어오지 않은 입금 {n}건', td_land_btn:'입금 완료 처리',
+td_fee:'금액이 아직 입력되지 않았습니다', td_fee_btn:'금액 입력', td_pubdate:'업로드 완료지만 업로드일이 없습니다 — 결제 기한 계산에 필요합니다', td_setdate:'날짜 입력',
+td_backup:'백업 내려받기', td_backup_btn:'백업', td_more:'{n}개 모두 보기', td_less:'접기', td_done_film:'{b}: 촬영 완료로 변경', td_done_pub:'{b}: 오늘 업로드로 변경',
+/* package deals */
+pay_package:'패키지 포함', pkg_label:'패키지 계약에 포함', pkg_none:'아니요 — 개별 금액', pkg_hint:'여러 촬영을 하나의 금액으로 계약했나요? 금액과 입금은 한 캠페인에 기록하고, 나머지 촬영은 여기서 그 캠페인에 연결하세요.',
+pkg_child_note:'“{b}” 패키지에 포함 — 금액과 입금은 그 캠페인에 기록됩니다.', pkg_open:'그 캠페인 열기', pkg_covers:'이 금액에 포함된 촬영: {l}', f_packageOf:'패키지',
+owed_short:'미수금 {v}', no_film_date:'촬영일 미정',
+/* deleting, transfers, publishing */
+toast_deleted_undo:'삭제됨 — 리포트 → 최근 삭제 항목에 30일간 보관', toast_transfer_synced:'송금 합계를 맞게 수정했습니다', pub_autofill:'업로드일을 오늘로 입력했습니다 — 다른 날이면 수정하세요',
+trash_title:'최근 삭제 항목', trash_empty:'최근 30일 동안 삭제한 항목이 없습니다.', trash_restore:'복원', trash_restored:'복원되었습니다', trash_hint:'삭제한 항목은 30일 동안 여기에 보관된 뒤 완전히 삭제됩니다.', trash_with:'연결된 항목 {n}개 포함',
+backup_last:'마지막 백업: {d}', backup_never:'아직 백업을 내려받지 않았습니다', backup_auto_note:'무료 요금제 데이터베이스에는 자동 백업이 없으니 일주일에 한 번 정도 내려받아 주세요.', days_ago:'{n}일 전',
+/* airports, flights */
+ap_did_you_mean:'공항을 확인하지 못했습니다 — 혹시', or:'또는', fp_ret:'귀국일 (선택 — 왕복 가격 확인용)', fp_rt:'왕복', fp_rt_note:'왕복 전체 기준 1인 가격입니다.',
+fp_rt_unavail:'왕복 가격을 가져오지 못했습니다 — 편도 가격입니다.', fp_direct_best:'직항 최저가', fp_no_direct:'이 날짜에는 직항편이 없습니다.',
+tk_log:'항공권을 경비로 기록', tk_logged:'항공권 기록됨', tk_name:'항공권 {r}', fx_show_all:'{n}개 모두 보기',
+/* passwords */
+pw_title:'내 비밀번호 변경', pw_new:'새 비밀번호 (8자 이상)', pw_save:'비밀번호 변경', pw_changed:'비밀번호가 변경되었습니다', pw_short:'8자 이상 입력해 주세요', pw_reauth:'보안을 위해 먼저 로그아웃 후 다시 로그인한 다음 비밀번호를 변경해 주세요.', pw_hint:'이 기기에서는 로그인 상태가 유지됩니다. 다음 로그인부터 새 비밀번호를 사용하세요.',
+pw_reset_btn:'비밀번호 재설정', pw_reset_q:'{e}의 임시 비밀번호를 만들까요? 현재 비밀번호는 즉시 사용할 수 없게 됩니다.', pw_reset_done:'{e}의 임시 비밀번호',
+pw_reset_tell:'직접 전달해 주세요 — 지금 한 번만 표시됩니다. 이 비밀번호로 로그인한 뒤 설정 → 내 비밀번호 변경에서 새 비밀번호를 정하면 됩니다.',
+au_forgot_help:'이 앱은 재설정 이메일을 보내지 않습니다. 파트너에게 설정 → 접근 권한이 있는 파트너에서 내 이메일 옆의 “비밀번호 재설정”을 눌러 달라고 하세요 — 임시 비밀번호를 받아 전달해 줄 수 있습니다. 소유자 계정이 잠긴 경우에는 이 앱을 관리하는 Claude에게 재설정을 요청하세요.',
 }};
 
 /* ===== APP part 1: store, helpers, shell, overview, campaigns ===== */
@@ -811,7 +907,7 @@ async function initStore() {
 }
 const clean = o => JSON.parse(JSON.stringify(o, (k, v) => v === undefined ? null : v));
 async function put(coll, id, data, opt = {}) {
-  if (S.readOnly) { toast(t('toast_readonly'), 'bad'); throw new Error('readonly'); }
+  if (S.readOnly) { if (!opt.silent) toast(t(S.mode === 'offline' ? 'toast_offline' : 'toast_readonly'), 'bad'); throw new Error('readonly'); }
   const stamp = { updatedAt: new Date().toISOString(), updatedBy: S.me?.id || null };
   const exists = !!S.data[coll]?.[id] || (coll === 'config' && S.config[id]);
   const body = clean({ ...data, ...stamp }); delete body.id;
@@ -825,6 +921,7 @@ async function put(coll, id, data, opt = {}) {
   try {
     if (exists && !opt.replace) await ref.update(body); else await ref.set(body);
   } catch (e) {
+    if (opt.silent) throw e;
     if (e && e.code === 'invalid_argument' && S.canWrite !== true) { S.readOnly = true; render(); toast(t('toast_readonly'), 'bad'); }
     else if (e && e.code === 'quota_exceeded') toast(t('toast_quota'), 'bad');
     else toast(t('toast_savefail') + (e?.message ? ': ' + e.message : ''), 'bad');
@@ -832,6 +929,7 @@ async function put(coll, id, data, opt = {}) {
   }
 }
 async function del(coll, id) {
+  if (S.readOnly) { toast(t(S.mode === 'offline' ? 'toast_offline' : 'toast_readonly'), 'bad'); throw new Error('readonly'); }
   if (!DB) { delete S.data[coll][id]; onRemoteChange(coll); schedule(); return; }
   try { await DB.collection(coll).doc(id).delete(); } catch (e) { toast(t('toast_savefail'), 'bad'); throw e; }
 }
@@ -840,7 +938,7 @@ async function putMany(ops) { for (const [c, id, d, o] of ops) await put(c, id, 
 /* ---------- Derived ---------- */
 const pays = () => list('payments');
 const camps = () => list('campaigns');
-const sumOf = c => C.summarize(c, pays(), today());
+const sumOf = c => C.summarize(eff(c), pays(), today());
 function payerName(v) { const s = settings(); return v === 'You' ? s.youName : v === 'Seohee' ? s.partnerName : v || t('unknown'); }
 const rates = () => list('fx').map(r => ({ date: r.date, rate: Number(r.rate), source: r.source }));
 function paymentKRW(p) {
@@ -861,7 +959,7 @@ var FX_LOADING = false;
 function ensureLiveFx() {
   if (FX_LOADING || (LIVE_FX && !LIVE_FX.stale) || !window.API || !API.fxRate) return;
   FX_LOADING = true;
-  API.fxRate().then(r => { if (r && r.rate) { LIVE_FX = { rate: r.rate, date: r.date, fetchedOn: C.todayISO() }; try { localStorage.setItem('hippo-livefx', JSON.stringify(LIVE_FX)); } catch {} schedule(); } }).catch(() => {}).finally(() => { FX_LOADING = false; });
+  API.fxRate().then(r => { if (r && r.rate) { LIVE_FX = { rate: r.rate, date: r.date, fetchedOn: C.todayISO() }; try { localStorage.setItem('hippo-livefx', JSON.stringify(LIVE_FX)); } catch {} autoSaveFx(); schedule(); } }).catch(() => {}).finally(() => { FX_LOADING = false; });
 }
 const fxConv = (amt, cur) => !LIVE_FX || amt === null || amt === undefined ? null : cur === 'CNY' ? Math.round(amt * LIVE_FX.rate) : Math.round(amt / LIVE_FX.rate * 100) / 100;
 const fxOther = cur => cur === 'CNY' ? 'KRW' : 'CNY';
@@ -871,7 +969,7 @@ function converterBox(c, s) {
   const cur = c.currency, oth = fxOther(cur);
   const line = (lbl, v) => v === null || v === undefined ? '' : `<div><span class="l">${lbl}</span><b>${F(v, cur)}</b><span class="eq">≈ ${F(fxConv(v, cur), oth)}</span></div>`;
   return `<div class="fxbox"><div class="fxhead">💱 ${t('fx_live')} <span class="pill acc">¥1 = ₩${LIVE_FX.rate.toFixed(2)}</span><span class="faint small">${t('fx_asof', { d: fmtDate(LIVE_FX.date, { short: true }) })}</span></div>
-    <div class="fxrows">${line(t('fee_total'), s.fee)}${line(t('received'), s.received)}${line(t('outstanding'), s.outstanding)}</div>
+    <div class="fxrows">${s.inPackage ? '' : line(t('fee_total'), s.fee) + line(t('received'), s.received) + line(t('outstanding'), s.outstanding)}</div>
     <div class="fxcalc"><div class="moneyin"><span class="pill">¥</span><input class="inp" inputmode="decimal" id="fx-cny" placeholder="CNY"></div><span>⇄</span><div class="moneyin"><span class="pill">₩</span><input class="inp" inputmode="decimal" id="fx-krw" placeholder="KRW"></div></div>
     <div class="row" style="justify-content:space-between"><span class="hint">${t('fx_note')}</span><button class="btn sm" data-act="fx-save-live">${t('fx_save')}</button></div></div>`;
 }
@@ -884,6 +982,25 @@ document.addEventListener('input', e => {
 function qfeeHint() { const h = $('#q-feehint'); if (!h) return; ensureLiveFx(); const v = C.parseAmount($('#q-fee')?.value); const cur = chipVal(document, 'q-cur'); h.textContent = v && LIVE_FX ? `≈ ${F(fxConv(v, cur), fxOther(cur))}  (¥1 = ₩${LIVE_FX.rate.toFixed(2)})` : ''; }
 document.addEventListener('chipchange', e => { if (e.target.dataset && e.target.dataset.chips === 'q-cur') qfeeHint(); });
 const liveCamps = () => camps().filter(c => !c.archived);
+const isPhone = () => matchMedia('(max-width:760px)').matches;
+/* Package deals: a campaign with packageOf has its fee, deposit and payments counted on the main campaign */
+function pkgMain(c) { const m = c && c.packageOf && c.packageOf !== c.id ? S.data.campaigns[c.packageOf] : null; return m && !m.packageOf ? m : null; }
+const eff = c => (c.packageOf && !pkgMain(c)) ? { ...c, packageOf: null } : c; // a broken link behaves like a normal campaign
+const pkgKids = c => camps().filter(x => x.packageOf === c.id && pkgMain(x));
+const pkgChoices = self => liveCamps().filter(c => c.id !== self && !c.packageOf && c.status !== 'Cancelled' && !pkgKids({ id: self || '' }).length).sort((a, b) => (b.createdAt || '') > (a.createdAt || '') ? 1 : -1);
+/* Run a save once: while it is working the button ignores taps, so a double tap can never save twice */
+function guard(btn, fn) { if (!btn) return; btn.onclick = async e => { if (btn.dataset.busy) return; btn.dataset.busy = '1'; btn.classList.add('busy'); try { await fn(e); } catch (err) { if (!(err && (err.code || err.message === 'readonly'))) console.error(err); } finally { delete btn.dataset.busy; btn.classList.remove('busy'); } }; }
+/* Text typed into main-screen fields but not saved yet — kept when the screen refreshes with live changes */
+const DRAFTS = {};
+const draft = (k, v) => (k in DRAFTS ? DRAFTS[k] : (v ?? ''));
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.draft; if (k) DRAFTS[k] = e.target.value; });
+const clearDrafts = pre => Object.keys(DRAFTS).forEach(k => { if (!pre || k.startsWith(pre)) delete DRAFTS[k]; });
+/* Keep one stored reference rate per day, so conversions use the rate of that day */
+function autoSaveFx() {
+  if (!LIVE_FX || LIVE_FX.stale || S.readOnly || S.mode !== 'cloud' || !LIVE_FX.date) return;
+  if (list('fx').some(r => r.date === LIVE_FX.date)) return;
+  put('fx', 'live-' + LIVE_FX.date, { date: LIVE_FX.date, rate: LIVE_FX.rate, source: 'ECB reference rate (saved automatically)', auto: true }, { replace: true, silent: true }).catch(() => {});
+}
 
 /* ---------- UI primitives ---------- */
 let renderQueued = false;
@@ -914,7 +1031,7 @@ document.addEventListener('click', e => {
 });
 const statusPill = s => { const k = { Inquiry: '', Negotiating: 'info', Confirmed: 'acc', Filmed: 'acc', Editing: 'warn', Published: 'good', Completed: 'good', Cancelled: 'bad' }[s] || ''; return `<span class="pill ${k}">${esc(tStatus(s))}</span>`; };
 function payPill(s) {
-  const m = { paid: ['good', 'pay_paid'], partial: ['warn', 'pay_partial'], unpaid: ['', 'pay_unpaid'], unknownFee: ['bad', 'pay_unknownFee'], partialUnknownFee: ['warn', 'pay_partialUnknownFee'], paidUnknown: ['warn', 'pay_paidUnknown'] }[s.payStatus];
+  const m = { paid: ['good', 'pay_paid'], partial: ['warn', 'pay_partial'], unpaid: ['', 'pay_unpaid'], unknownFee: ['bad', 'pay_unknownFee'], partialUnknownFee: ['warn', 'pay_partialUnknownFee'], paidUnknown: ['warn', 'pay_paidUnknown'], package: ['', 'pay_package'] }[s.payStatus];
   return `<span class="pill ${m[0]}">${t(m[1])}</span>`;
 }
 const landPill = p => { const m = { held: ['warn', 'land_held'], transit: ['info', 'land_transit'], landed: ['good', 'land_landed'], unknown: ['', 'land_unknown'] }[p.landStatus || 'unknown']; return `<span class="pill ${m[0]}">${t(m[1])}</span>`; };
@@ -925,8 +1042,11 @@ function modal(html, opt = {}) {
   sc.innerHTML = `<div class="modal ${opt.wide ? 'wide' : ''}" role="dialog">${html}</div>`;
   document.body.appendChild(sc);
   const close = () => { sc.remove(); opt.onClose && opt.onClose(); };
-  sc.addEventListener('mousedown', e => { if (e.target === sc) close(); });
-  sc._close = close;
+  let dirty = false; if (!opt.plain) ['input', 'change', 'chipchange'].forEach(ev => sc.addEventListener(ev, () => { dirty = true; }));
+  // Tapping outside or pressing Escape asks first when something was typed; Cancel / ✕ / Save close straight away
+  const softClose = async () => { if (sc._asking) return; if (dirty) { sc._asking = true; const ok = await confirmBox(t('discard_title'), t('discard_msg'), t('discard'), true); sc._asking = false; if (!ok) return; } close(); };
+  sc.addEventListener('mousedown', e => { if (e.target === sc) softClose(); });
+  sc._close = softClose; sc._hardClose = close; sc._isDirty = () => dirty;
   $$('[data-close]', sc).forEach(b => b.onclick = close);
   const f = $$('input:not([type=checkbox]):not([type=hidden]),select,textarea', sc).find(x => x.offsetParent !== null); if (f && !opt.noFocus) setTimeout(() => f.focus(), 30);
   return { el: sc, close };
@@ -935,7 +1055,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; cons
 function confirmBox(title, msg, okLabel, danger) {
   return new Promise(res => {
     const m = modal(`<header><h2>${esc(title)}</h2></header><div class="body"><div>${msg}</div></div>
-      <footer><button class="btn" data-close>${t('cancel')}</button><button class="btn ${danger ? 'danger solid' : 'primary'}" data-ok>${esc(okLabel || t('confirm'))}</button></footer>`, { onClose: () => res(false), noFocus: true });
+      <footer><button class="btn" data-close>${t('cancel')}</button><button class="btn ${danger ? 'danger solid' : 'primary'}" data-ok>${esc(okLabel || t('confirm'))}</button></footer>`, { onClose: () => res(false), noFocus: true, plain: true });
     $('[data-ok]', m.el).onclick = () => { m.el.remove(); res(true); };
   });
 }
@@ -951,6 +1071,7 @@ let DRAWER = null; // {coll,id,base,dirty}
 async function tryCloseDrawer() { if (DRAWER?.dirty && !(await confirmBox(t('discard_title'), t('discard_msg'), t('discard'), true))) return; closeDrawer(); }
 function closeDrawer() { $('#drawer')?.remove(); $('#dscrim')?.remove(); DRAWER = null; }
 function onRemoteChange(coll) {
+  document.dispatchEvent(new CustomEvent('datachange', { detail: coll }));
   if (!DRAWER) return;
   if (coll === 'payments' || coll === 'transfers') { setTimeout(refreshDrawerMoney, 0); return; }
   if (DRAWER.coll !== coll) return;
@@ -964,7 +1085,19 @@ function onRemoteChange(coll) {
 /* ---------- Shell ---------- */
 const VIEWS = ['overview', 'campaigns', 'calendar', 'payments', 'expenses', 'finance', 'reports', 'setup'];
 let VIEW = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v)) { VIEW = v; closeDrawer(); $$('.scrim').forEach(x => x.remove()); $('.app')?.classList.remove('mobile-open'); render(); window.scrollTo(0, 0); } });
+let NAV_REVERT = false;
+window.addEventListener('hashchange', async () => {
+  const v = location.hash.slice(1); if (!VIEWS.includes(v)) return;
+  if (NAV_REVERT) { NAV_REVERT = false; return; }
+  const unsaved = (DRAWER && DRAWER.dirty) || $$('.scrim').some(x => x._isDirty && x._isDirty());
+  if (v !== VIEW && unsaved) { // e.g. an accidental back-swipe with a half-filled form: stay, ask, then go
+    NAV_REVERT = true; location.hash = VIEW;
+    if (!(await confirmBox(t('discard_title'), t('discard_msg'), t('discard'), true))) return;
+    if (DRAWER) DRAWER.dirty = false; $$('.scrim').forEach(x => x.remove()); location.hash = v; return;
+  }
+  if (v !== VIEW) clearDrafts();
+  VIEW = v; closeDrawer(); $$('.scrim').forEach(x => x.remove()); $('.app')?.classList.remove('mobile-open'); render(); window.scrollTo(0, 0);
+});
 const UI = { period: PREF.period || 'month', anchor: C.todayISO().slice(0, 7), custom: { from: '', to: '' }, chartCur: 'KRW',
   camp: { q: '', status: 'active', platform: '', cur: '', pay: '', flag: false, sort: PREF.campSort || 'film_desc' },
   cal: { mode: 'month', anchor: C.todayISO(), types: null }, payTab: 'recv', exp: { q: '', month: '', cat: '', by: '', reimb: '' }, txq: '', landSel: new Set(), finMonth: C.todayISO().slice(0, 7) };
@@ -972,6 +1105,7 @@ const UI = { period: PREF.period || 'month', anchor: C.todayISO().slice(0, 7), c
 function applyTheme() { const th = PREF.theme || 'system'; const dark = th === 'dark' || (th === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light'; }
 function storageBanner() {
   const m = S.mode;
+  if (m === 'offline') return `<div class="banner warn">📴 <span style="flex:1">${t('ban_offline', { d: S.cacheAt ? new Date(S.cacheAt).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—' })}</span><button class="btn sm" data-act="go-online">${t('retry')}</button></div>`;
   if (m === 'local') return `<div class="banner bad">⚠ ${t('ban_local')}</div>`;
   if (m === 'timeout') return `<div class="banner warn">⏳ ${t('ban_timeout')}</div>`;
   if (m === 'revoked') return `<div class="banner bad">${t('ban_revoked')}</div>`;
@@ -1005,7 +1139,7 @@ function render() {
       <button class="btn hide-m" data-act="new-expense">${ic('plus')}${t('expense')}</button>
       <button class="btn primary" data-act="new-campaign">${ic('plus')}<span>${t('new_campaign')}</span></button>
     </div>
-    ${storageBanner()}
+    ${window.UPDATE_READY ? `<div class="banner good">✨ <span style="flex:1">${t('upd_ready')}</span><button class="btn sm primary" data-act="do-update">${t('upd_btn')}</button></div>` : ''}${storageBanner()}
     <div class="content" id="view">${S.mode === 'connecting' && !S.loaded.size ? `<div class="empty">${t('loading')}</div>` : VIEWS_R[VIEW]()}</div>
   </main>
   <button class="fab" data-act="new-campaign" aria-label="${t('new_campaign')}">+</button>`;
@@ -1039,7 +1173,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   const fn = ACT[a.dataset.act]; if (fn) { e.preventDefault(); e.stopPropagation(); fn(a, e); }
 });
-window.addEventListener('resize', () => { const b = $('#mnavbtn'); if (b) b.style.display = matchMedia('(max-width:760px)').matches ? '' : 'none'; });
+let WAS_PHONE = isPhone();
+window.addEventListener('resize', () => { const b = $('#mnavbtn'); if (b) b.style.display = isPhone() ? '' : 'none'; if (isPhone() !== WAS_PHONE) { WAS_PHONE = isPhone(); render(); } });
+ACT['do-update'] = () => { const unsaved = (DRAWER && DRAWER.dirty) || $$('.scrim').some(x => x._isDirty && x._isDirty()); if (unsaved) return toast(t('upd_save_first'), 'bad'); location.reload(); };
 
 /* ---------- Period helpers ---------- */
 function curRange() { return C.periodRange(UI.period, UI.anchor + '-01', UI.custom); }
@@ -1062,8 +1198,8 @@ function periodBar() {
 document.addEventListener('change', e => { if (e.target.id === 'pc-from' || e.target.id === 'pc-to') { UI.custom[e.target.id === 'pc-from' ? 'from' : 'to'] = e.target.value; render(); } });
 
 /* ---------- Metrics ---------- */
-function metrics(r) {
-  const cs = camps(), ps = pays(), td = today();
+function metrics(r, o = {}) {
+  const cs = camps(), ps = pays(), td = today(); const allTime = o.allTime ?? (UI.period === 'all');
   const m = { contracted: C.zero(), contractedN: 0, unknownFeeN: 0, cash: C.zero(), undated: C.zero(), undatedN: 0, deposits: C.zero(), outstanding: C.zero(), overdue: C.zero(), overdueN: 0,
     expenses: C.zero(), net: C.zero(), confirmedN: 0, waiting: C.zero(), waitingN: 0, landedKrw: 0, unconfirmedLand: C.zero() };
   for (const c of cs) {
@@ -1077,8 +1213,8 @@ function metrics(r) {
   }
   for (const p of ps) {
     const amt = Number(p.amount) || 0;
-    if (!p.date && p.archived && UI.period !== 'all') continue;
-    if (!p.date) { if (UI.period === 'all') { C.addTo(m.cash, p.currency, amt); if (p.type === 'deposit') C.addTo(m.deposits, p.currency, amt); } C.addTo(m.undated, p.currency, amt); m.undatedN++; }
+    if (!p.date && p.archived && !allTime) continue;
+    if (!p.date) { if (allTime) { C.addTo(m.cash, p.currency, amt); if (p.type === 'deposit') C.addTo(m.deposits, p.currency, amt); } C.addTo(m.undated, p.currency, amt); m.undatedN++; }
     else if (C.inRange(p.date, r)) { C.addTo(m.cash, p.currency, amt); if (p.type === 'deposit') C.addTo(m.deposits, p.currency, amt); }
     if (!p.archived && (p.landStatus === 'held' || p.landStatus === 'transit')) { C.addTo(m.waiting, p.currency, amt); m.waitingN++; }
     if (!p.archived && p.landStatus === 'unknown') C.addTo(m.unconfirmedLand, p.currency, amt);
@@ -1097,16 +1233,17 @@ VIEWS_R.overview = () => {
   const upcomingFilm = camps().filter(c => c.status !== 'Cancelled' && c.filmDate && c.filmDate >= td && c.filmDate <= C.addDays(td, 30)).sort((a, b) => a.filmDate < b.filmDate ? -1 : 1);
   const upcomingPub = camps().filter(c => !['Cancelled', 'Completed', 'Published'].includes(c.status) && c.expPubDate && !c.actPubDate && c.expPubDate <= C.addDays(td, 30)).sort((a, b) => a.expPubDate < b.expPubDate ? -1 : 1);
   const overdueList = liveCamps().map(c => [c, sumOf(c)]).filter(([, s]) => s.overdue.length);
-  const flows = [7, 30, 60].map(d => [d, C.expectedInflows(liveCamps(), pays(), d, td)]);
+  const flows = [7, 30, 60].map(d => [d, C.expectedInflows(liveCamps().map(eff), pays(), d, td)]);
   const counts = Object.fromEntries(C.STATUSES.map(s => [s, 0])); liveCamps().forEach(c => counts[c.status] = (counts[c.status] || 0) + 1);
   const maxCount = Math.max(1, ...Object.values(counts));
   const stColor = { Inquiry: 'var(--faint)', Negotiating: 'var(--info)', Confirmed: 'var(--accent)', Filmed: 'var(--accent-2)', Editing: 'var(--warn)', Published: 'var(--good)', Completed: '#0e9a6a', Cancelled: 'var(--bad)' };
   const li = (c, date, sub, extra = '') => `<div class="it" data-act="open-campaign" data-id="${c.id}"><div class="dt">${fmtDate(date, { short: true }).replace(' ', '<b>').replace(/$/, '</b>')}</div><div class="mn"><div class="b">${esc(D(c, 'brand'))}</div><div class="small muted">${sub}</div></div>${extra}</div>`;
   const flaggedN = camps().filter(c => flagsOf(c).length).length;
-  return `${periodBar()}
-  ${flaggedN ? `<div class="issue" style="margin-bottom:14px"><b>⚑</b><div>${t('ov_review', { n: flaggedN })} <a href="#setup">${t('ov_review_link')}</a></div></div>` : ''}
+  return `${flaggedN ? `<div class="issue" style="margin-bottom:14px"><b>⚑</b><div>${t('ov_review', { n: flaggedN })} <a href="#setup">${t('ov_review_link')}</a></div></div>` : ''}
+  ${todoCard()}
   ${scheduleCard().replace('margin-top:14px', 'margin-bottom:14px')}
   ${milesCard()}
+  ${periodBar()}
   <div class="grid g4">
     ${kpi(t('k_contracted'), multiKpi(m.contracted), t('k_contracted_sub', { n: m.contractedN }) + (m.unknownFeeN ? ` · <span class="flag">${t('k_unknownfee', { n: m.unknownFeeN })}</span>` : ''), 'accent')}
     ${kpi(t('k_cash'), multiKpi(m.cash), UI.period !== 'all' && m.undatedN ? t('k_undated', { n: m.undatedN, v: multi(m.undated, { sep: ' · ' }) }) : t('k_cash_sub'))}
@@ -1135,17 +1272,65 @@ VIEWS_R.overview = () => {
 };
 function scheduleCard() {
   const td = today(); const days = []; for (let i = 0; i < 14; i++) days.push(C.addDays(td, i));
-  const ev = calEvents().filter(e => e.date >= td && e.date <= days[13] && !['book', 'pub'].includes(e.type) && !e.cont);
-  const by = {}; ev.forEach(e => (by[e.date] = by[e.date] || []).push(e));
+  const all = calEvents(true).filter(e => e.date >= td && e.date <= days[13] && !['book', 'pub'].includes(e.type));
+  const dots = {}; all.forEach(e => (dots[e.date] = dots[e.date] || []).push(e));
+  // one agenda line per event; a stay or trip that began before today is listed under today
+  const by = {}; all.filter(e => !e.cont || (e.date === td && e.start < td)).forEach(e => (by[e.date] = by[e.date] || []).push(e));
   const order = ['over', 'flight', 'film', 'stay', 'dep', 'final', 'plan', 'appt'];
-  const strip = days.map(d => { const es = by[d] || []; const dn = new Date(d + 'T00:00:00Z');
+  const strip = days.map(d => { const es = dots[d] || []; const dn = new Date(d + 'T00:00:00Z');
     return `<div class="sd ${d === td ? 'today' : ''}" data-act="cal-day" data-date="${d}"><div class="w">${dn.toLocaleDateString(LANG === 'ko' ? 'ko-KR' : 'en-US', { weekday: 'short', timeZone: 'UTC' })}</div><div class="n">${dn.getUTCDate()}</div><div class="dots">${es.slice(0, 4).map(e => `<i style="background:var(${EVT[e.type][0]})"></i>`).join('')}</div></div>`; }).join('');
-  const agenda = days.filter(d => by[d]).map(d => `<div class="ag-day"><div class="ag-date">${d === td ? t('today') : fmtDate(d, { short: true, wd: true })}</div>${by[d].sort((x, y) => order.indexOf(x.type) - order.indexOf(y.type)).map(e => `<div class="ag-ev" data-act="cal-ev" ${e.id ? `data-id="${e.id}"` : ''} ${e.appt ? `data-appt="${e.appt}"` : ''}><i style="background:var(${EVT[e.type][0]})"></i><span>${esc(e.label)}</span><em>${t(EVT[e.type][1])}</em></div>`).join('')}</div>`).join('');
+  const agenda = days.filter(d => by[d]).map(d => `<div class="ag-day"><div class="ag-date">${d === td ? t('today') : fmtDate(d, { short: true, wd: true })}</div>${by[d].sort((x, y) => order.indexOf(x.type) - order.indexOf(y.type)).map(e => `<div class="ag-ev" data-act="cal-ev" ${e.id ? `data-id="${e.id}"` : ''} ${e.appt ? `data-appt="${e.appt}"` : ''}><i style="background:var(${EVT[e.type][0]})"></i><span>${esc(e.label)}${e.end ? ` <small class="faint">→ ${fmtDate(e.end, { short: true })}</small>` : ''}</span><em>${t(EVT[e.type][1])}</em></div>`).join('')}</div>`).join('');
   return `<div class="card sched" style="margin-top:14px"><h3>📅 ${t('sched_title')}<span class="sp"></span><a class="small" href="#calendar">${t('open_cal')} →</a></h3>
     <div class="sched-btns"><button class="btn sm" data-act="ev-new" data-k="flight">✈️ ${t('k_flight')}</button><button class="btn sm" data-act="ev-new" data-k="shoot">🎬 ${t('k_shoot')}</button><button class="btn sm" data-act="ev-new" data-k="stay">🏨 ${t('k_stay')}</button></div>
     <div class="strip">${strip}</div>
     <div class="agenda">${agenda || `<div class="empty small">${t('sched_empty')}</div>`}</div></div>`;
 }
+
+/* ---------- To do: things that only need a tap ---------- */
+let TD_LOCK = 0;
+function todoItems() {
+  const td = today(); const out = []; const name = c => esc(D(c, 'brand'));
+  const pairs = liveCamps().filter(c => c.status !== 'Cancelled').map(c => [c, sumOf(c)]);
+  for (const [c, s] of pairs) for (const o of s.overdue.filter(o => o.kind === 'balance'))
+    out.push({ icon: '⏰', tone: 'bad', id: c.id, title: name(c), sub: t('td_bal_over', { v: F(o.amount, c.currency), d: fmtDate(o.date, { short: true }) }), btn: t('record'), attrs: `data-act="pay-quick" data-id="${c.id}" data-type="final" data-amt="${o.amount}"` });
+  for (const [c] of pairs.filter(([c]) => c.filmDate && c.filmDate < td && ['Inquiry', 'Negotiating', 'Confirmed'].includes(c.status)).sort((a, b) => a[0].filmDate < b[0].filmDate ? -1 : 1))
+    out.push({ icon: '🎬', id: c.id, title: name(c), sub: t('td_filmed_q', { d: fmtDate(c.filmDate, { short: true }) }), btn: t('td_mark_filmed'), attrs: `data-act="td-status" data-id="${c.id}" data-v="Filmed"` });
+  for (const [c, s] of pairs) { // deposit agreed but nothing like it received yet
+    if (!C.CONFIRMED_SET.has(c.status) || !s.depReq) continue;
+    const short = C.round(Math.min(s.depReq - Math.max(s.depReceived, s.received), s.outstanding ?? Infinity), c.currency); if (!(short > 0)) continue;
+    const since = c.depositDue || (c.bookingDate ? C.addDays(c.bookingDate, 3) : null); if (!since || since > td) continue;
+    out.push({ icon: '💰', id: c.id, title: name(c), sub: t('td_dep', { v: F(short, c.currency) }), btn: t('record'), attrs: `data-act="pay-quick" data-id="${c.id}" data-type="deposit" data-amt="${short}"` });
+  }
+  const held = pays().filter(p => !p.archived && p.currency === 'CNY' && ['held', 'transit'].includes(p.landStatus) && S.data.campaigns[p.campaignId]);
+  const oldest = held.map(p => p.date).filter(Boolean).sort()[0];
+  if (held.length && oldest && C.daysBetween(oldest, td) >= 3)
+    out.push({ icon: '🏦', go: 'goto-landing', title: t('td_held', { v: F(C.round(held.reduce((n, p) => n + Number(p.amount), 0), 'CNY'), 'CNY'), d: fmtDate(oldest, { short: true }) }), sub: t('td_held_sub', { n: held.length }), btn: t('td_land_btn'), attrs: 'data-act="td-land"' });
+  for (const [c, s] of pairs.filter(([c, s]) => ['Published', 'Completed'].includes(c.status) && !c.actPubDate && s.outstanding > 0 && !['none', 'manual'].includes(c.termsType || 'none')))
+    out.push({ icon: '📅', id: c.id, title: name(c), sub: t('td_pubdate'), btn: t('td_setdate'), attrs: `data-act="open-campaign" data-id="${c.id}"` });
+  for (const [c] of pairs.filter(([c]) => ['Filmed', 'Editing'].includes(c.status)).sort((a, b) => (a[0].filmDate || '') < (b[0].filmDate || '') ? -1 : 1))
+    out.push({ icon: '📤', id: c.id, title: name(c), sub: c.filmDate ? t('td_pub_q', { d: fmtDate(c.filmDate, { short: true }) }) : t('td_pub_q0'), btn: t('td_mark_pub'), attrs: `data-act="td-status" data-id="${c.id}" data-v="Published"` });
+  for (const [c] of pairs.filter(([c]) => C.CONFIRMED_SET.has(c.status) && !pkgMain(c) && C.num(c.fee) === null))
+    out.push({ icon: '❓', id: c.id, title: name(c), sub: t('td_fee'), btn: t('td_fee_btn'), attrs: `data-act="open-campaign" data-id="${c.id}"` });
+  const lb = settings().lastBackupAt; const ago = lb ? C.daysBetween(lb.slice(0, 10), td) : null;
+  if (S.mode === 'cloud' && pairs.length && (ago === null || ago >= 7))
+    out.push({ icon: '💾', title: t('td_backup'), sub: lb ? t('backup_last', { d: ago === 0 ? t('today') : t('days_ago', { n: ago }) }) : t('backup_never'), btn: t('td_backup_btn'), attrs: 'data-act="backup"' });
+  return out;
+}
+function todoCard() {
+  const items = todoItems(); if (!items.length) return '';
+  const show = UI.todoAll ? items : items.slice(0, 5);
+  return `<div class="card todo" style="margin-bottom:14px"><h3>✅ ${t('td_title')} <span class="pill acc">${items.length}</span></h3>
+    <div class="tdlist">${show.map(i => `<div class="td-it ${i.tone || ''}"><span class="ic">${i.icon}</span><div class="mn" ${i.id ? `data-act="open-campaign" data-id="${i.id}"` : i.go ? `data-act="${i.go}"` : ''}><b>${i.title}</b><div class="small muted">${i.sub}</div></div><button class="btn sm ${i.tone === 'bad' ? 'danger' : 'primary'}" ${i.attrs}>${i.btn}</button></div>`).join('')}</div>
+    ${items.length > 5 ? `<button class="btn sm ghost" data-act="td-more" style="margin-top:6px">${UI.todoAll ? t('td_less') : t('td_more', { n: items.length })}</button>` : ''}</div>`;
+}
+ACT['td-more'] = () => { UI.todoAll = !UI.todoAll; render(); };
+ACT['td-status'] = async el => {
+  if (Date.now() < TD_LOCK) return; TD_LOCK = Date.now() + 900; // the list moves after a tap — ignore a second tap that lands on the next row
+  const c = S.data.campaigns[el.dataset.id]; if (!c) return; const v = el.dataset.v; const patch = { status: v };
+  if (v === 'Published' && !c.actPubDate) patch.actPubDate = today();
+  try { await put('campaigns', c.id, patch); toast(t(v === 'Published' ? 'td_done_pub' : 'td_done_film', { b: D(c, 'brand') })); } catch {}
+};
+ACT['td-land'] = () => landingModal(pays().filter(p => !p.archived && ['held', 'transit'].includes(p.landStatus) && S.data.campaigns[p.campaignId]).map(p => p.id));
 ACT['ev-new'] = el => apptModal(null, today(), el.dataset.k);
 ACT['fx-save-live'] = async () => { if (!LIVE_FX) return; await put('fx', 'live-' + LIVE_FX.date, { date: LIVE_FX.date, rate: LIVE_FX.rate, source: 'ECB reference rate (Frankfurter)' }, { replace: true }); toast(t('fx_saved')); };
 ACT['goto-landing'] = () => { UI.payTab = 'land'; location.hash = 'payments'; };
@@ -1216,14 +1401,14 @@ VIEWS_R.campaigns = () => {
     <select class="inp" style="width:auto" data-cf="sort">${opts([['film_desc', t('s_film_desc')], ['film_asc', t('s_film_asc')], ['due', t('s_due')], ['out', t('s_out')], ['fee', t('s_fee')], ['brand', t('s_brand')], ['updated', t('s_updated')]], f.sort)}</select>
   </div>
   <div class="chips" style="margin-bottom:14px">${[['active', t('active')], ...C.STATUSES.map(s => [s, tStatus(s)]), ['archived', '🗄 ' + t('archived')], ['all', t('all')]].map(([k, l]) => `<span class="chip ${f.status === k ? 'on' : ''}" data-act="camp-status" data-v="${k}">${l} <span style="opacity:.6">${counts[k] ?? 0}</span></span>`).join('')}</div>
-  ${rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr>
+  ${rows.length && isPhone() ? campCards(rows) : rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr>
     <th>${t('brand')}</th><th>${t('status')}</th><th class="hide-m">${t('platform')}</th><th>${t('filming')}</th><th class="num">${t('fee')}</th><th class="hide-m" style="min-width:130px">${t('received')}</th><th class="num">${t('outstanding')}</th><th class="hide-m">${t('next_due')}</th><th></th></tr></thead><tbody>
     ${rows.map(([c, s]) => `<tr data-act="open-campaign" data-id="${c.id}">
       <td><div class="b">${esc(D(c, 'brand'))}${trMark(c, 'brand')} ${flagsOf(c).length ? `<span class="flag" title="${esc(flagsOf(c).map(x => t('fl_' + x)).join('\n'))}">⚑</span>` : ''}</div><div class="small muted">${esc([D(c, 'city'), c.account].filter(Boolean).join(' · '))}</div></td>
       <td>${statusPill(c.status)}</td>
       <td class="hide-m small">${esc((c.platforms || []).join(', ')) || '<span class="faint">—</span>'}</td>
       <td class="nowrap small">${fmtDate(c.filmDate, { short: true })}${c.filmTime ? ` <span class="faint">${c.filmTime}</span>` : ''}</td>
-      <td class="num b">${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency) + (LIVE_FX && c.currency === 'CNY' ? `<div class="small faint" style="font-weight:400">≈ ${F(fxConv(s.fee, 'CNY'), 'KRW')}</div>` : '')}</td>
+      <td class="num b">${s.inPackage ? `<span class="pill" title="${esc(t('pkg_child_note', { b: D(pkgMain(c), 'brand') }))}">📦 ${esc(D(pkgMain(c), 'brand'))}</span>` : s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency) + (LIVE_FX && c.currency === 'CNY' ? `<div class="small faint" style="font-weight:400">≈ ${F(fxConv(s.fee, 'CNY'), 'KRW')}</div>` : '')}</td>
       <td class="hide-m"><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="prog" style="flex:1"><i style="width:${(s.progress ?? (s.received ? 1 : 0)) * 100}%"></i></div><span class="small nowrap">${F(s.received, c.currency)}</span></div></td>
       <td class="num">${s.outstanding === null ? '<span class="faint">?</span>' : s.outstanding ? F(s.outstanding, c.currency) : '<span class="faint">0</span>'}</td>
       <td class="hide-m small nowrap">${s.overdue.length ? `<span class="pill bad">${t('overdue')}</span>` : s.due && s.outstanding ? `${fmtDate(s.due.date, { short: true })} <span class="faint">${s.due.enforceable ? '' : t('est_short')}</span>` : '<span class="faint">—</span>'}</td>
@@ -1231,20 +1416,41 @@ VIEWS_R.campaigns = () => {
     </tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${all.length ? t('no_match') : t('no_campaigns')}<div style="margin-top:12px"><button class="btn primary" data-act="new-campaign">${ic('plus')}${t('new_campaign')}</button></div></div>`}
   <div class="hint" style="margin-top:10px">${t('showing', { n: rows.length, m: all.length })}</div>`;
 };
+function campCards(rows) { // phone: everything about a campaign fits the screen, no sideways swiping
+  return `<div class="clist">${rows.map(([c, s]) => { const main = s.inPackage ? pkgMain(c) : null;
+    return `<div class="ccard" data-act="open-campaign" data-id="${c.id}">
+      <div class="c1"><b>${esc(D(c, 'brand'))}${trMark(c, 'brand')}</b>${flagsOf(c).length ? ' <span class="flag">⚑</span>' : ''}<span class="sp"></span>${statusPill(c.status)}</div>
+      <div class="c2">${c.filmDate ? '🎬 ' + fmtDate(c.filmDate, { short: true, wd: true }) + (c.filmTime ? ' ' + c.filmTime : '') : `<span class="faint">${t('no_film_date')}</span>`}${D(c, 'city') ? ' · ' + esc(D(c, 'city')) : ''}</div>
+      <div class="c3">${main ? `<span class="pill">📦 ${esc(D(main, 'brand'))}</span>` : `<b>${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency)}</b><div class="prog"><i style="width:${(s.progress ?? (s.received ? 1 : 0)) * 100}%"></i></div><span class="small ${s.overdue.length ? 'bad' : 'muted'}">${s.overdue.length ? t('overdue') + ' ' + F(s.overdue[0].amount, c.currency) : s.outstanding ? t('owed_short', { v: F(s.outstanding, c.currency) }) : s.fee ? '✓ ' + t('pay_paid') : ''}</span>`}</div>
+    </div>`; }).join('')}</div>`;
+}
 ACT['camp-status'] = el => { UI.camp.status = el.dataset.v; render(); };
 document.addEventListener('input', e => { if (e.target.id === 'camp-q') { UI.camp.q = e.target.value; render(); } if (e.target.id === 'tx-q') { UI.txq = e.target.value; render(); } if (e.target.id === 'exp-q') { UI.exp.q = e.target.value; render(); } });
 document.addEventListener('change', e => { const k = e.target.dataset.cf; if (!k) return; UI.camp[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (k === 'sort') savePref('campSort', e.target.value); render(); });
 ACT['dup-campaign'] = async el => {
   const c = S.data.campaigns[el.dataset.id]; const id = uid('c');
-  const copy = { ...c, brand: c.brand + ' ' + t('copy_suffix'), status: 'Inquiry', actPubDate: null, notionUrl: null, notionId: null, flags: [], resolvedFlags: [], source: 'app', notionRaw: null, legacyPaidUnknownAmount: false };
+  const copy = { ...c, brand: c.brand + ' ' + t('copy_suffix'), status: 'Inquiry', actPubDate: null, notionUrl: null, notionId: null, flags: [], resolvedFlags: [], source: 'app', notionRaw: null, legacyPaidUnknownAmount: false, archived: false, bookingDate: today(), tr: null, trOf: null };
   delete copy.id; delete copy.createdAt; await put('campaigns', id, copy, { replace: true }); toast(t('toast_dup')); openCampaign(id);
 };
 ACT['del-campaign'] = async el => {
   const c = S.data.campaigns[el.dataset.id]; const ps = pays().filter(p => p.campaignId === c.id);
   if (!(await confirmBox(t('del_camp_title'), t('del_camp_msg', { b: esc(c.brand), n: ps.length }), t('delete'), true))) return;
-  for (const p of ps) await del('payments', p.id);
-  await del('campaigns', c.id); closeDrawer(); toast(t('toast_deleted'));
+  const batch = uid('b'); // the campaign and its payments go to "Recently deleted" together
+  for (const p of ps) await delPayment(p, { batch });
+  const kids = camps().filter(x => x.packageOf === c.id).map(x => x.id); // un-linked now, linked again if the campaign is restored
+  for (const k of kids) await put('campaigns', k, { packageOf: null });
+  await del('campaigns', c.id, { batch, kids }); closeDrawer(); toast(t('toast_deleted_undo'));
 };
+/* Bank transfers stay honest when a landed payment changes or disappears */
+async function syncTransfer(tid) {
+  const x = S.data.transfers[tid]; if (!x) return;
+  const ps = (x.paymentIds || []).map(i => S.data.payments[i]).filter(p => p && p.transferId === tid && p.landStatus === 'landed');
+  if (!ps.length) { await del('transfers', tid); return; }
+  const total = C.round(ps.reduce((n, p) => n + Number(p.amount), 0), 'CNY');
+  await put('transfers', tid, { paymentIds: ps.map(p => p.id), cnyTotal: total, effRate: total ? x.krwReceived / total : null });
+  for (const a of C.allocateTransfer(ps, x.krwReceived)) if (S.data.payments[a.id] && S.data.payments[a.id].landKrw !== a.landKrw) await put('payments', a.id, { landKrw: a.landKrw });
+}
+async function delPayment(p, opt) { await del('payments', p.id, opt); if (p.transferId) await syncTransfer(p.transferId); }
 
 /* ---------- Quick campaign (under 30 s) ---------- */
 function depositPreview(fee, cur, mode, pct, fixed) {
@@ -1254,13 +1460,15 @@ function depositPreview(fee, cur, mode, pct, fixed) {
   return `${t('deposit')} <b>${F(d, cur)}</b> · ${t('balance')} <b>${F(C.round(Number(fee) - (d || 0), cur), cur)}</b> · ${t('received')} <b>${F(0, cur)}</b>`;
 }
 function quickCampaign(pre = {}) {
-  const st = settings(); const lastCur = PREF.lastCur || 'CNY';
+  const st = settings(); const lastCur = PREF.lastCur || 'CNY'; const newId = uid('c');
+  const defPct = Number(st.defaultDepositPct) || 0; const depDef = !defPct ? 'none' : [20, 30, 50].includes(defPct) ? String(defPct) : 'pct';
+  const mains = pkgChoices(null).slice(0, 30);
   const m = modal(`<header><h2>${t('new_campaign')}</h2><span class="kbd">⌘/Ctrl ↵</span><button class="btn icon ghost" data-close>${ic('x')}</button></header>
   <div class="body">
     <div class="field"><label>${t('brand_req')}</label><input class="inp big" id="q-brand" placeholder="${t('brand_ph')}" autocomplete="off"></div>
     <div class="field"><label>${t('fee_total')}</label><div class="moneyin">${chips('q-cur', [['CNY', '¥ CNY'], ['KRW', '₩ KRW']], lastCur)}<input class="inp" id="q-fee" inputmode="decimal" placeholder="20,000"></div><div class="hint" id="q-feehint"></div></div>
-    <div class="field"><label>${t('deposit')}</label>${chips('q-dep', [['none', t('dep_none')], ['20', '20%'], ['pct', t('dep_pct')], ['fixed', t('dep_fixed')]], st.defaultDepositPct == 20 ? '20' : 'none')}
-      <div class="row" id="q-depx" style="display:none"><input class="inp" id="q-deppct" inputmode="decimal" placeholder="%" style="width:90px"><input class="inp" id="q-depfix" inputmode="decimal" placeholder="${t('amount')}" style="width:140px"></div>
+    <div class="field"><label>${t('deposit')}</label>${chips('q-dep', [['none', t('dep_none')], ['20', '20%'], ['30', '30%'], ['50', '50%'], ['pct', t('dep_pct')], ['fixed', t('dep_fixed')]], depDef)}
+      <div class="row" id="q-depx" style="display:none"><input class="inp" id="q-deppct" inputmode="decimal" placeholder="%" style="width:90px" value="${depDef === 'pct' ? defPct : ''}"><input class="inp" id="q-depfix" inputmode="decimal" placeholder="${t('amount')}" style="width:140px"></div>
       <div class="hint" id="q-prev"></div></div>
     <div class="fgrid">
       <div class="field"><label>${t('film_date')}</label><input type="date" class="inp" id="q-film" value="${pre.filmDate || ''}"></div>
@@ -1269,6 +1477,7 @@ function quickCampaign(pre = {}) {
     <div class="field"><label>${t('platform')}</label>${chips('q-plat', st.platforms.map(p => [p, p]), PREF.lastPlat || [], true)}</div>
     <div class="field"><label>${t('terms')}</label>${chips('q-terms', [['7', '7d'], ['15', '15d'], ['30', '30d'], ['60', '60d'], ['none', t('terms_none')]], st.defaultTerms)}<div class="hint">${t('terms_hint')}</div></div>
     <div class="fgrid"><div class="field"><label>${t('city')}</label><input class="inp" id="q-city"></div><div class="field"><label>${t('wechat')}</label><input class="inp" id="q-wechat"></div></div>
+    ${mains.length ? `<div class="field"><label>📦 ${t('pkg_label')} (${t('optional')})</label><select class="inp" id="q-pkg"><option value="">${t('pkg_none')}</option>${mains.map(c => `<option value="${c.id}">${esc(D(c, 'brand'))}${c.fee ? ' · ' + F(c.fee, c.currency) : ''}</option>`).join('')}</select><div class="hint">${t('pkg_hint')}</div></div>` : ''}
   </div>
   <footer><span class="hint" style="flex:1">${t('qc_more')}</span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="q-save">${t('save')}</button></footer>`);
   const el = m.el;
@@ -1276,22 +1485,24 @@ function quickCampaign(pre = {}) {
     const dep = chipVal(el, 'q-dep'); $('#q-depx', el).style.display = ['pct', 'fixed'].includes(dep) ? 'flex' : 'none';
     $('#q-deppct', el).style.display = dep === 'pct' ? '' : 'none'; $('#q-depfix', el).style.display = dep === 'fixed' ? '' : 'none';
     const fee = C.parseAmount($('#q-fee', el).value); const cur = chipVal(el, 'q-cur');
-    const mode = dep === 'none' ? 'none' : dep === 'fixed' ? 'fixed' : 'pct'; const pct = dep === '20' ? 20 : C.parseAmount($('#q-deppct', el).value);
-    $('#q-prev', el).innerHTML = depositPreview(fee, cur, mode, pct, C.parseAmount($('#q-depfix', el).value));
+    const mode = dep === 'none' ? 'none' : dep === 'fixed' ? 'fixed' : 'pct'; const pct = ['20', '30', '50'].includes(dep) ? Number(dep) : C.parseAmount($('#q-deppct', el).value);
+    const pkg = $('#q-pkg', el)?.value; $('#q-fee', el).disabled = !!pkg; $('[data-chips=q-dep]', el).style.opacity = pkg ? .4 : 1;
+    $('#q-prev', el).innerHTML = pkg ? esc(t('pkg_child_note', { b: D(S.data.campaigns[pkg], 'brand') })) : depositPreview(fee, cur, mode, pct, C.parseAmount($('#q-depfix', el).value));
   };
-  el.addEventListener('input', upd); el.addEventListener('chipchange', upd); upd();
+  el.addEventListener('input', upd); el.addEventListener('change', upd); el.addEventListener('chipchange', upd); upd();
   const save = async () => {
     const brand = $('#q-brand', el).value.trim(); if (!brand) { $('#q-brand', el).focus(); toast(t('brand_needed'), 'bad'); return; }
     const dep = chipVal(el, 'q-dep'); const cur = chipVal(el, 'q-cur'); const plats = chipVal(el, 'q-plat');
     savePref('lastCur', cur); savePref('lastPlat', plats);
-    const id = uid('c');
+    const id = newId; const pkg = $('#q-pkg', el)?.value || null;
     const doc = { brand, status: $('#q-status', el).value, currency: cur, fee: C.parseAmount($('#q-fee', el).value),
-      depositMode: dep === 'none' ? 'none' : dep === 'fixed' ? 'fixed' : 'pct', depositPct: dep === '20' ? 20 : dep === 'pct' ? C.parseAmount($('#q-deppct', el).value) : null,
+      depositMode: dep === 'none' ? 'none' : dep === 'fixed' ? 'fixed' : 'pct', depositPct: ['20', '30', '50'].includes(dep) ? Number(dep) : dep === 'pct' ? C.parseAmount($('#q-deppct', el).value) : null,
       depositFixed: dep === 'fixed' ? C.parseAmount($('#q-depfix', el).value) : null, depositDue: null,
       termsType: chipVal(el, 'q-terms'), termsDays: null, manualDue: null, filmDate: $('#q-film', el).value || null, filmTime: null, filmTz: 'KST',
       platforms: plats, city: $('#q-city', el).value.trim(), wechat: $('#q-wechat', el).value.trim(), bookingDate: today(),
       contact: '', location: '', description: '', notes: '', account: '', expPubDate: null, actPubDate: null, taxCountry: null, taxAmountKrw: null, taxPaid: false,
       notionUrl: null, flags: [], source: 'app' };
+    if (pkg) Object.assign(doc, { packageOf: pkg, fee: null, depositMode: 'none', depositPct: null, depositFixed: null });
     $('#q-save', el).disabled = true;
     try { await put('campaigns', id, doc, { replace: true }); m.close(); toast(t('toast_saved_camp', { b: brand })); } catch { $('#q-save', el).disabled = false; }
   };
@@ -1304,6 +1515,9 @@ const FIELDS_C = ['brand', 'status', 'contact', 'wechat', 'description', 'notes'
   'expPubDate', 'actPubDate', 'depositMode', 'depositPct', 'depositFixed', 'depositDue', 'termsType', 'termsDays', 'manualDue', 'taxCountry', 'taxAmountKrw', 'taxPaid', 'notionUrl', 'platforms', 'reportMonth', 'fxToKrw'];
 
 function moneyBlock(c) {
+  const main = pkgMain(c);
+  if (main) return `<div class="issue ok" style="flex-wrap:wrap"><b>📦</b><div style="flex:1 1 200px">${esc(t('pkg_child_note', { b: D(main, 'brand') }))}</div><button class="btn sm" style="margin-left:auto" data-act="pkg-open" data-id="${main.id}">${esc(t('pkg_open', { b: D(main, 'brand') }))}</button></div>`;
+  const kids = pkgKids(c);
   const s = sumOf(c); const cur = c.currency;
   const dueTxt = s.due ? `${fmtDate(s.due.date)} <span class="pill ${s.due.enforceable ? 'acc' : ''}" style="font-size:10.5px">${t(s.due.enforceable ? (s.due.kind === 'contract' ? 'due_contract' : 'due_terms') : 'due_est')}</span>` : `<span class="faint">${t('due_none')}</span>`;
   return `<div class="moneybox">
@@ -1318,8 +1532,10 @@ function moneyBlock(c) {
   ${s.overpaid ? `<div class="issue bad"><b>!</b>${t('overpaid', { v: F(s.overpaid, cur) })}</div>` : ''}
   ${s.foreign.length ? `<div class="issue"><b>!</b>${t('foreign_pay', { n: s.foreign.length })}</div>` : ''}
   ${c.legacyPaidUnknownAmount ? `<div class="issue"><b>⚑</b>${t('legacy_paid_unknown')}</div>` : ''}
+  ${kids.length ? `<div class="hint">📦 ${esc(t('pkg_covers', { l: kids.map(k => D(k, 'brand')).join(', ') }))}</div>` : ''}
   <div class="row">${quickPayButtons(c, s)}</div>`;
 }
+ACT['pkg-open'] = async el => { if (DRAWER?.dirty && !(await confirmBox(t('discard_title'), t('discard_msg'), t('discard'), true))) return; const id = el.dataset.id; DRAWER = null; closeDrawer(); openCampaign(id); };
 function quickPayButtons(c, s) {
   const b = [];
   if (s.depReq && s.depReceived < s.depReq) b.push(`<button class="btn good" data-act="pay-quick" data-id="${c.id}" data-type="deposit" data-amt="${C.round(s.depReq - s.depReceived, c.currency)}">+ ${t('rec_deposit')} ${F(C.round(s.depReq - s.depReceived, c.currency), c.currency)}</button>`);
@@ -1371,13 +1587,15 @@ function openCampaign(id) {
       <div class="field"><label>${t('act_pub')}</label><input type="date" class="inp" data-f="actPubDate" value="${c.actPubDate || ''}"></div>
     </div></div>
     <div class="card"><h3>${t('contract')}</h3><div class="fgrid">
-      <div class="field"><label>${t('fee_total')}</label><input class="inp" data-f="fee" inputmode="decimal" value="${c.fee ?? ''}" placeholder="${t('unknown')}"></div>
+      ${(() => { const opts = pkgChoices(c.id); const cur = c.packageOf && S.data.campaigns[c.packageOf]; if (cur && !opts.includes(cur)) opts.unshift(cur);
+        return opts.length ? `<div class="field full"><label>📦 ${t('pkg_label')}</label><select class="inp" id="d-pkg"><option value="">${t('pkg_none')}</option>${opts.map(o => `<option value="${o.id}" ${c.packageOf === o.id ? 'selected' : ''}>${esc(D(o, 'brand'))}${o.fee ? ' · ' + F(o.fee, o.currency) : ''}</option>`).join('')}</select><div class="hint">${t('pkg_hint')}</div></div>` : ''; })()}
+      <div class="field" data-pkgoff><label>${t('fee_total')}</label><input class="inp" data-f="fee" inputmode="decimal" value="${c.fee ?? ''}" placeholder="${t('unknown')}"></div>
       <div class="field"><label>${t('currency')}</label>${chips('d-cur', [['CNY', '¥ CNY'], ['KRW', '₩ KRW']], c.currency)}</div>
-      <div class="field full"><label>${t('deposit')}</label>${chips('d-dep', [['none', t('dep_none')], ['pct', t('dep_pct')], ['fixed', t('dep_fixed')]], c.depositMode || 'none')}</div>
+      <div class="field full" data-pkgoff><label>${t('deposit')}</label>${chips('d-dep', [['none', t('dep_none')], ['pct', t('dep_pct')], ['fixed', t('dep_fixed')]], c.depositMode || 'none')}</div>
       <div class="field" data-show="dep-pct"><label>${t('dep_pct_label')}</label><input class="inp" data-f="depositPct" inputmode="decimal" value="${c.depositPct ?? settings().defaultDepositPct}"></div>
       <div class="field" data-show="dep-fixed"><label>${t('dep_fixed_label')}</label><input class="inp" data-f="depositFixed" inputmode="decimal" value="${c.depositFixed ?? ''}"></div>
       <div class="field" data-show="dep-any"><label>${t('dep_due')}</label><input type="date" class="inp" data-f="depositDue" value="${c.depositDue || ''}"><div class="hint">${t('dep_due_hint')}</div></div>
-      <div class="field full"><label>${t('terms')}</label>${chips('d-terms', [['7', '7d'], ['15', '15d'], ['30', '30d'], ['60', '60d'], ['custom', t('terms_custom')], ['manual', t('terms_manual')], ['none', t('terms_none')]], c.termsType || 'none')}</div>
+      <div class="field full" data-pkgoff><label>${t('terms')}</label>${chips('d-terms', [['7', '7d'], ['15', '15d'], ['30', '30d'], ['60', '60d'], ['custom', t('terms_custom')], ['manual', t('terms_manual')], ['none', t('terms_none')]], c.termsType || 'none')}</div>
       <div class="field" data-show="t-custom"><label>${t('terms_days')}</label><input class="inp" data-f="termsDays" inputmode="numeric" value="${c.termsDays ?? ''}"></div>
       <div class="field" data-show="t-manual"><label>${t('manual_due')}</label><input type="date" class="inp" data-f="manualDue" value="${c.manualDue || ''}"></div>
       <div class="field full"><div class="hint">${t('terms_explain')}</div></div>
@@ -1397,13 +1615,16 @@ function openCampaign(id) {
   </div>
   <footer><button class="btn danger" data-act="del-campaign" data-id="${c.id}">${ic('trash')}${t('delete')}</button><button class="btn" data-act="dup-campaign" data-id="${c.id}">${ic('copy')}${t('duplicate')}</button><span style="flex:1"></span><span class="hint" id="d-dirty"></span><button class="btn" data-dclose>${t('close')}</button><button class="btn primary" id="d-save">${t('save')}</button></footer>`);
   DRAWER = { coll: 'campaigns', id, base: JSON.parse(JSON.stringify(c)), dirty: false };
-  const vis = () => { const dep = chipVal(d, 'd-dep'), tm = chipVal(d, 'd-terms');
-    $$('[data-show]', d).forEach(x => { const k = x.dataset.show; x.style.display = (k === 'dep-pct' && dep === 'pct') || (k === 'dep-fixed' && dep === 'fixed') || (k === 'dep-any' && dep !== 'none') || (k === 't-custom' && tm === 'custom') || (k === 't-manual' && tm === 'manual') ? '' : 'none'; });
+  const vis = () => { const dep = chipVal(d, 'd-dep'), tm = chipVal(d, 'd-terms'); const pkg = !!($('#d-pkg', d) && $('#d-pkg', d).value);
+    $$('[data-show]', d).forEach(x => { const k = x.dataset.show; x.style.display = !pkg && ((k === 'dep-pct' && dep === 'pct') || (k === 'dep-fixed' && dep === 'fixed') || (k === 'dep-any' && dep !== 'none') || (k === 't-custom' && tm === 'custom') || (k === 't-manual' && tm === 'manual')) ? '' : 'none'; });
+    $$('[data-pkgoff]', d).forEach(x => { x.style.display = pkg ? 'none' : ''; });
     $('#d-tzhint', d).innerHTML = tzHint($('[data-f=filmTime]', d).value, $('[data-f=filmTz]', d).value); };
   const dirty = () => { DRAWER.dirty = true; $('#d-dirty', d).textContent = t('unsaved'); vis(); };
   d.addEventListener('input', dirty); d.addEventListener('change', dirty); d.addEventListener('chipchange', dirty); vis(); DRAWER.dirty = false;
   if (c.updatedBy && USER) USER.profiles([c.updatedBy]).then(p => { const n = p[c.updatedBy]?.name; if (n && $('#d-editor')) $('#d-editor').textContent = '· ' + n; }).catch(() => {});
-  $('#d-save', d).onclick = () => saveCampaignDrawer(d);
+  // marking it Published fills in today's date, which starts the payment clock (change the date if it went up earlier)
+  d.addEventListener('chipchange', e => { const pub = $('[data-f=actPubDate]', d); if (e.target.dataset && e.target.dataset.chips === 'd-status' && chipVal(d, 'd-status') === 'Published' && pub && !pub.value) { pub.value = today(); toast(t('pub_autofill')); } });
+  guard($('#d-save', d), () => saveCampaignDrawer(d));
 }
 function tzHint(time, tz) {
   if (!time) return '';
@@ -1416,6 +1637,7 @@ async function saveCampaignDrawer(d) {
     if (['fee', 'depositPct', 'depositFixed', 'termsDays', 'taxAmountKrw', 'fxToKrw'].includes(k)) v = C.parseAmount(v);
     else if (v === '' && x.type !== 'checkbox') v = k === 'brand' ? base.brand : (['contact', 'wechat', 'description', 'notes', 'account', 'city', 'location'].includes(k) ? '' : null);
     out[k] = v; });
+  if ($('#d-pkg', d)) out.packageOf = $('#d-pkg', d).value || null;
   out.status = chipVal(d, 'd-status'); out.platforms = chipVal(d, 'd-plat'); out.currency = chipVal(d, 'd-cur'); out.depositMode = chipVal(d, 'd-dep'); out.termsType = chipVal(d, 'd-terms');
   if (out.currency !== base.currency && pays().some(p => p.campaignId === id)) {
     if (!(await confirmBox(t('cur_change_title'), t('cur_change_msg'), t('save')))) return;
@@ -1427,7 +1649,7 @@ async function saveCampaignDrawer(d) {
     const clash = Object.keys(changed).filter(k => JSON.stringify(now[k] ?? null) !== JSON.stringify(base[k] ?? null));
     if (clash.length && !(await confirmBox(t('conflict_title'), t('conflict_msg', { f: clash.map(k => t('f_' + k) || k).join(', ') }), t('overwrite'), true))) return;
   }
-  if (changed.status === 'Published' && !out.actPubDate) toast(t('hint_pubdate'));
+  if (changed.status === 'Published' && !out.actPubDate) changed.actPubDate = today();
   try { await put('campaigns', id, changed); DRAWER.dirty = false; toast(t('toast_saved')); closeDrawer(); } catch {}
 }
 ACT['unarchive'] = async el => { await put('campaigns', el.dataset.id, { archived: false }); toast(t('toast_saved')); closeDrawer(); };
@@ -1440,7 +1662,9 @@ ACT['edit-payment'] = el => paymentModal(S.data.payments[el.dataset.id]);
 /* ---------- Payment modal ---------- */
 function paymentModal(p, pre = {}) {
   const editing = !!p; p = p || { campaignId: pre.campaignId, type: pre.type || 'installment', amount: pre.amount ? Number(pre.amount) : '', date: today(), note: '' };
-  const active = camps().filter(c => c.status !== 'Cancelled').sort((a, b) => a.brand.localeCompare(b.brand));
+  if (!editing && pkgMain(S.data.campaigns[p.campaignId] || {})) p.campaignId = pkgMain(S.data.campaigns[p.campaignId]).id; // package: money is tracked on the main campaign
+  const pid = editing ? p.id : uid('p');
+  const active = camps().filter(c => c.id === p.campaignId || (c.status !== 'Cancelled' && !c.archived && !pkgMain(c))).sort((a, b) => D(a, 'brand').localeCompare(D(b, 'brand')));
   const c0 = S.data.campaigns[p.campaignId];
   const via0 = p.via || (c0?.currency === 'KRW' ? 'krbank' : 'wechat');
   const m = modal(`<header><h2>${editing ? t('edit_payment') : t('record_payment')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
@@ -1465,22 +1689,24 @@ function paymentModal(p, pre = {}) {
     const c = S.data.campaigns[$('#p-camp', el).value]; $('#p-cur', el).textContent = c ? c.currency : '';
     if (!c) { $('#p-prev', el).innerHTML = t('choose_campaign'); return; }
     const amt = C.parseAmount($('#p-amt', el).value) || 0; const others = pays().filter(x => x.campaignId === c.id && x.id !== p.id);
-    const s = C.summarize(c, [...others, { campaignId: c.id, currency: c.currency, amount: amt, type: chipVal(el, 'p-type') }], today());
+    const s = C.summarize(eff(c), [...others, { campaignId: c.id, currency: c.currency, amount: amt, type: chipVal(el, 'p-type') }], today());
     $('#p-prev', el).innerHTML = t('pay_preview', { r: F(s.received, c.currency), f: s.fee === null ? t('unknown') : F(s.fee, c.currency), p: s.progress === null ? '—' : Math.round(s.progress * 100) + '%', o: s.outstanding === null ? '?' : F(s.outstanding, c.currency) }) + (s.overpaid ? ` <b style="color:var(--bad)">${t('overpaid', { v: F(s.overpaid, c.currency) })}</b>` : '');
     $('#p-date', el).disabled = $('#p-nodate', el).checked;
   };
   el.addEventListener('input', upd); el.addEventListener('change', upd); el.addEventListener('chipchange', upd); upd();
-  $('#p-save', el).onclick = async () => {
+  guard($('#p-save', el), async () => {
     const c = S.data.campaigns[$('#p-camp', el).value]; const amt = C.parseAmount($('#p-amt', el).value);
     if (!c) return toast(t('choose_campaign'), 'bad'); if (!amt) return toast(t('amount_needed'), 'bad');
     const land = chipVal(el, 'p-land') || 'unknown';
     const doc = { campaignId: c.id, currency: c.currency, amount: amt, type: chipVal(el, 'p-type'), date: $('#p-nodate', el).checked ? null : ($('#p-date', el).value || null), via: $('#p-via', el).value, note: $('#p-note', el).value.trim(), landStatus: land };
     if (land === 'landed' && !p.landDate) { doc.landDate = doc.date || today(); if (c.currency === 'KRW') doc.landKrw = amt; }
     if (land !== 'landed' && p.landStatus === 'landed') { doc.landDate = null; doc.landKrw = null; doc.transferId = null; }
-    if (land === 'landed' && c.currency === 'CNY' && !p.transferId && !p.landKrw) { m.close(); const id = editing ? p.id : uid('p'); await put('payments', id, { ...doc, landStatus: 'transit' }, { replace: !editing }); landingModal([id]); return; }
-    try { await put('payments', editing ? p.id : uid('p'), doc, { replace: !editing }); m.close(); toast(t('toast_pay_saved')); } catch {}
-  };
-  if (editing) $('#p-del', el).onclick = async () => { if (await confirmBox(t('del_pay_title'), t('del_pay_msg', { v: F(p.amount, p.currency) }), t('delete'), true)) { await del('payments', p.id); m.close(); toast(t('toast_deleted')); } };
+    if (land === 'landed' && c.currency === 'CNY' && !p.transferId && !p.landKrw) { await put('payments', pid, { ...doc, landStatus: 'transit' }, { replace: !editing }); m.close(); landingModal([pid]); return; }
+    await put('payments', pid, doc, { replace: !editing });
+    if (editing && p.transferId && (Number(p.amount) !== amt || land !== 'landed')) { await syncTransfer(p.transferId); toast(t('toast_transfer_synced')); }
+    m.close(); toast(t('toast_pay_saved'));
+  });
+  if (editing) guard($('#p-del', el), async () => { if (await confirmBox(t('del_pay_title'), t('del_pay_msg', { v: F(p.amount, p.currency) }), t('delete'), true)) { await delPayment(p); m.close(); toast(t('toast_deleted_undo')); } });
 }
 
 /* ---------- Bank landing (CNY → KRW) ---------- */
@@ -1528,7 +1754,8 @@ function landingModal(ids) {
 
 /* ---------- Calendar ---------- */
 const EVT = { flight: ['--ev-flight', 'ev_flight'], stay: ['--ev-stay', 'ev_stay'], film: ['--ev-film', 'ev_film'], book: ['--ev-book', 'ev_book'], plan: ['--ev-plan', 'ev_plan'], pub: ['--ev-pub', 'ev_pub'], dep: ['--ev-dep', 'ev_dep'], final: ['--ev-final', 'ev_final'], over: ['--ev-over', 'ev_over'], appt: ['--ev-appt', 'ev_appt'] };
-function calEvents() {
+const calTypes = () => UI.cal.types || PREF.calTypes || Object.keys(EVT).filter(k => k !== 'book'); // the day a campaign was typed in is noise by default
+function calEvents(all) {
   const ev = []; const td = today();
   for (const c of camps()) {
     if (c.status === 'Cancelled') continue; const s = sumOf(c);
@@ -1543,10 +1770,11 @@ function calEvents() {
   for (const a of list('appts')) {
     const type = a.kind === 'flight' ? 'flight' : a.kind === 'stay' ? 'stay' : a.kind === 'shoot' ? 'film' : 'appt';
     const lbl = apptLabel(a);
-    if (a.endDate && a.endDate > a.date) { for (let d = a.date, i = 0; d <= a.endDate && i < 60; d = C.addDays(d, 1), i++) ev.push({ date: d, type, label: i ? (a.kind === 'stay' ? '🏨 ' + D(a, 'title') : lbl) : lbl, appt: a.id, cont: i > 0 }); }
+    if (a.endDate && a.endDate > a.date) { for (let d = a.date, i = 0; d <= a.endDate && i < 60; d = C.addDays(d, 1), i++) ev.push({ date: d, type, label: i ? (a.kind === 'stay' ? '🏨 ' + D(a, 'title') : lbl) : lbl, appt: a.id, cont: i > 0, start: a.date, end: a.endDate }); }
     else ev.push({ date: a.date, type, label: lbl, appt: a.id, time: a.time });
   }
-  const on = UI.cal.types; return on ? ev.filter(e => on.includes(e.type)) : ev;
+  if (all) return ev;
+  const on = calTypes(); return ev.filter(e => on.includes(e.type));
 }
 VIEWS_R.calendar = () => {
   const k = UI.cal; const [y, mo, dd] = k.anchor.split('-').map(Number); const td = today();
@@ -1567,7 +1795,7 @@ VIEWS_R.calendar = () => {
   const dows = [1, 2, 3, 4, 5, 6, 0].map(i => new Date(Date.UTC(2024, 0, 7 + i)).toLocaleDateString(LANG === 'ko' ? 'ko-KR' : 'en-US', { weekday: 'short', timeZone: 'UTC' }));
   const maxShow = k.mode === 'month' ? 3 : 99;
   const evHtml = e => `<div class="ev ${e.est ? 'est' : ''}" style="${e.est ? `border-color:var(${EVT[e.type][0]})` : `background:var(${EVT[e.type][0]})`}" data-act="cal-ev" ${e.id ? `data-id="${e.id}"` : ''} ${e.appt ? `data-appt="${e.appt}"` : ''} title="${esc(t(EVT[e.type][1]) + (e.est ? ' (' + t('estimated') + ')' : '') + ': ' + e.label)}">${esc(e.label)}</div>`;
-  const types = UI.cal.types || Object.keys(EVT);
+  const types = calTypes();
   return `<div class="cal-head">
     <button class="btn icon" data-act="cal-step" data-d="-1">${ic('left')}</button><button class="btn sm" data-act="cal-today">${t('today')}</button><button class="btn icon" data-act="cal-step" data-d="1">${ic('right')}</button>
     <h2>${title}</h2><span style="flex:1"></span>
@@ -1586,67 +1814,106 @@ VIEWS_R.calendar = () => {
 ACT['cal-step'] = el => { const k = UI.cal; const [y, m, d] = k.anchor.split('-').map(Number); k.anchor = k.mode === 'month' ? new Date(Date.UTC(y, m - 1 + Number(el.dataset.d), 1)).toISOString().slice(0, 10) : C.addDays(k.anchor, 7 * el.dataset.d); render(); };
 ACT['cal-today'] = () => { UI.cal.anchor = today(); render(); };
 ACT['cal-mode'] = el => { UI.cal.mode = el.dataset.v; render(); };
-ACT['cal-type'] = el => { const all = Object.keys(EVT); let on = UI.cal.types || all; on = on.includes(el.dataset.v) ? on.filter(x => x !== el.dataset.v) : [...on, el.dataset.v]; UI.cal.types = on.length === all.length ? null : on; render(); };
+ACT['cal-type'] = el => { let on = calTypes(); on = on.includes(el.dataset.v) ? on.filter(x => x !== el.dataset.v) : [...on, el.dataset.v]; UI.cal.types = on; savePref('calTypes', on); render(); };
 ACT['cal-ev'] = el => { if (el.dataset.appt) apptModal(S.data.appts[el.dataset.appt]); else openCampaign(el.dataset.id); };
 ACT['cal-day'] = (el, e) => {
   $('.pop')?.remove(); const date = el.dataset.date; const p = document.createElement('div'); p.className = 'pop';
+  const dayEv = calEvents(true).filter(x => x.date === date && x.type !== 'book');
   p.innerHTML = `<div class="ttl">${fmtDate(date, { wd: true })}</div>
+    ${dayEv.map(x => `<button data-act="cal-ev" ${x.id ? `data-id="${x.id}"` : ''} ${x.appt ? `data-appt="${x.appt}"` : ''}><i class="dot" style="background:var(${EVT[x.type][0]});flex:none"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.label)}</span></button>`).join('')}${dayEv.length ? '<div style="border-top:1px solid var(--border);margin:4px 0"></div>' : ''}
     <button data-pa="flight">✈️ ${t('pop_new_flight')}</button><button data-pa="camp">🎬 ${t('pop_new_camp')}</button><button data-pa="appt">📌 ${t('pop_new_appt')}</button><button data-pa="exp">🧾 ${t('pop_new_exp')}</button>`;
   document.body.appendChild(p); const r = el.getBoundingClientRect();
-  p.style.left = Math.min(r.left, innerWidth - 240) + 'px'; p.style.top = Math.min(r.top + 30, innerHeight - 170) + 'px';
-  p.onclick = ev => { const a = ev.target.closest('[data-pa]')?.dataset.pa; if (!a) return; p.remove();
+  p.style.left = Math.min(r.left, innerWidth - 240) + 'px'; p.style.top = Math.max(8, Math.min(r.top + 30, innerHeight - 190 - dayEv.length * 38)) + 'px';
+  p.onclick = ev => { if (ev.target.closest('[data-act=cal-ev]')) { setTimeout(() => p.remove(), 0); return; } const a = ev.target.closest('[data-pa]')?.dataset.pa; if (!a) return; p.remove();
     if (a === 'camp') quickCampaign({ filmDate: date }); if (a === 'appt') apptModal(null, date, 'other'); if (a === 'flight') apptModal(null, date, 'flight'); if (a === 'exp') expenseModal(null, { date }); };
   setTimeout(() => document.addEventListener('click', function h(ev) { if (!p.contains(ev.target)) { p.remove(); document.removeEventListener('click', h); } }), 0);
 };
 const EV_KINDS = [['flight', '✈️'], ['shoot', '🎬'], ['stay', '🏨'], ['other', '📌']];
-const WHO = [['both', 'who_both'], ['konan', null], ['seohee', null]];
-function whoLabel(w) { const s = settings(); return w === 'konan' ? s.youName : w === 'seohee' ? s.partnerName : t('who_both'); }
 function trHint(x, f) { return x && x.tr && x.tr[f] && x.trOf && x.trOf[f] === x[f] ? `<div class="hint">🌐 ${PREF.showOriginal ? 'English' : t('tr_original')}: ${esc(PREF.showOriginal ? x.tr[f] : x[f])}</div>` : ''; }
 const CITY_IATA = { seoul: 'ICN', incheon: 'ICN', gimpo: 'GMP', busan: 'PUS', jeju: 'CJU', guangzhou: 'CAN', shenzhen: 'SZX', shanghai: 'PVG', pudong: 'PVG', hongqiao: 'SHA', beijing: 'PEK', daxing: 'PKX', chengdu: 'TFU', chongqing: 'CKG', hangzhou: 'HGH', nanjing: 'NKG', dalian: 'DLC', qingdao: 'TAO', shantou: 'SWA', xiamen: 'XMN', wuhan: 'WUH', changsha: 'CSX', xian: 'XIY', "xi'an": 'XIY', kunming: 'KMG', harbin: 'HRB', shenyang: 'SHE', tianjin: 'TSN', sanya: 'SYX', haikou: 'HAK', yanji: 'YNJ', 'hong kong': 'HKG', macau: 'MFM', taipei: 'TPE', tokyo: 'NRT', osaka: 'KIX', '서울': 'ICN', '인천': 'ICN', '김포': 'GMP', '부산': 'PUS', '제주': 'CJU', '광저우': 'CAN', '선전': 'SZX', '심천': 'SZX', '상하이': 'PVG', '베이징': 'PEK', '청두': 'TFU', '충칭': 'CKG', '항저우': 'HGH', '다롄': 'DLC', '칭다오': 'TAO', '산터우': 'SWA', '홍콩': 'HKG', '广州': 'CAN', '深圳': 'SZX', '上海': 'PVG', '北京': 'PEK', '成都': 'TFU', '重庆': 'CKG', '杭州': 'HGH', '大连': 'DLC', '青岛': 'TAO', '汕头': 'SWA', '首尔': 'ICN', '釜山': 'PUS' };
 var AIRPORTS = null, AP_LOADING = null;
+const AP_GENERIC = new Set(['international', 'airport', 'intl', 'regional', 'municipal', 'field', 'base', 'city', 'county', 'national', 'memorial', 'domestic', 'airfield', 'aeropuerto', 'aeroport', 'airpark']);
+const apNorm = v => String(v || '').toLowerCase().replace(/[’'`.]/g, '').replace(/-/g, ' ');
 function loadAirports() {
   if (AIRPORTS || AP_LOADING) return AP_LOADING;
-  AP_LOADING = fetch('airports.txt').then(r => r.text()).then(txt => {
-    AIRPORTS = txt.split('\n').map(l => { const [c, city, name, cc, big, extra] = l.split('|'); return { c, city, name, cc, big: big === '1', extra: extra || '', hay: (city + ' ' + name + ' ' + (extra || '')).toLowerCase() }; });
+  AP_LOADING = fetch('airports.txt').then(r => { if (!r.ok) throw new Error('airports'); return r.text(); }).then(txt => {
+    AIRPORTS = txt.split('\n').filter(Boolean).map(l => { const [c, city, name, cc, big, extra] = l.split('|'); const ex = (extra || '').toLowerCase();
+      return { c, city, name, cc, big: big === '1', extra: extra || '', cityL: apNorm(city), exL: ex, words: ex.split(' ').filter(Boolean), nameWords: apNorm(name).split(' ').filter(w => w.length >= 4 && !AP_GENERIC.has(w)), hay: apNorm(city + ' ' + name) + ' ' + ex }; });
     AIRPORTS.byCode = Object.fromEntries(AIRPORTS.map(a => [a.c, a]));
   }).catch(() => { AP_LOADING = null; });
   return AP_LOADING;
 }
-function searchAirports(q, n = 6) {
+// "Shenzhen T3", "Incheon Airport", "ICN (Seoul)" → the place itself
+const apClean = v => String(v || '').replace(/\(.*?\)/g, ' ').replace(/(국제)?공항|(国际|國際)?(机场|機場)/g, ' ').replace(/\b(terminal\s*\d+|t\d|intl|international|airport)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+function searchAirports(q, n = 6, scored = false) {
   q = String(q || '').trim(); if (!q || !AIRPORTS) return [];
-  const ql = q.toLowerCase(), qu = q.toUpperCase(); const out = [];
+  const ql = apNorm(q), qu = q.toUpperCase(); const qw = ql.split(' ').filter(Boolean); const out = [];
+  // everyday names for the airport people mean: "Shantou" (the airport is listed under Jieyang), "Seoul" → Incheon
+  const alias = CITY_IATA[ql] || CITY_IATA[q.trim()]; const aliasPre = ql.length >= 3 ? new Set(Object.keys(CITY_IATA).filter(k => k.startsWith(ql)).map(k => CITY_IATA[k])) : new Set();
   for (const a of AIRPORTS) {
-    let sc = 0; const city = a.city.toLowerCase();
-    if (a.c === qu) sc = 100;
-    else if (city === ql) sc = 80;
-    else if (a.extra && a.extra.split(' ').some(w => w.toLowerCase() === ql)) sc = 78;
-    else if (city.startsWith(ql)) sc = 60;
-    else if (a.extra.toLowerCase().includes(ql)) sc = 50;
-    else if (a.hay.includes(ql) && ql.length >= 3) sc = 35;
-    if (!sc) continue;
-    sc += (a.big ? 6 : 0) + (a.cc === 'KR' || a.cc === 'CN' ? 8 : 0);
-    out.push([sc, a]);
+    let base = 0;
+    if (a.c === qu) base = 100;
+    else if (alias === a.c) base = 90;
+    else if (a.cityL === ql) base = 80;
+    else if (a.words.includes(ql)) base = 78;                       // exact Korean / Chinese name
+    else if (a.nameWords.includes(ql)) base = 76;                   // "Incheon", "Pudong", "Haneda"
+    else if (qw.length > 1 && qw.every(w => a.cityL.split(' ').includes(w) || a.nameWords.includes(w) || a.words.includes(w))) base = 74;
+    else if (ql.length >= 3 && (a.cityL.startsWith(ql) || aliasPre.has(a.c))) base = 60;
+    else if (ql.length >= 2 && a.exL.includes(ql)) base = 50;
+    else if (ql.length >= 3 && a.hay.includes(ql)) base = 35;       // somewhere in the name: shown in the list, never filled in by itself
+    if (!base) continue;
+    out.push({ a, base, sc: base + (a.big ? 6 : 0) + (a.cc === 'KR' || a.cc === 'CN' ? 8 : 0) });
   }
-  return out.sort((x, y) => y[0] - x[0]).slice(0, n).map(x => x[1]);
+  out.sort((x, y) => y.sc - x.sc);
+  return scored ? out.slice(0, n) : out.slice(0, n).map(x => x.a);
+}
+function lev(a, b, max) { // edit distance, giving up early
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < best) best = cur[j]; }
+    if (best > max) return max + 1; prev = cur; }
+  return prev[b.length];
+}
+function apFuzzy(q) { // likely typos ("Inchen") become suggestions, never automatic changes
+  const ql = apNorm(q); if (!AIRPORTS || !/^[a-z ]{5,}$/.test(ql)) return [];
+  const max = ql.length >= 8 ? 2 : 1; const out = [];
+  for (const a of AIRPORTS) { let d = max + 1; for (const w of [a.cityL, ...a.nameWords]) if (w.length >= 4) d = Math.min(d, lev(ql, w, max));
+    if (d <= max) out.push([d * 20 - (a.big ? 6 : 0) - (a.cc === 'KR' || a.cc === 'CN' ? 8 : 0), a]); }
+  return out.sort((x, y) => x[0] - y[0]).slice(0, 3).map(x => x[1]);
+}
+const AP_REGION = { hainan: ['HAK', 'SYX'], '하이난': ['HAK', 'SYX'], '海南': ['HAK', 'SYX'] }; // a region, not one airport: offer its airports, never pick one
+function apSuggest(q, n = 6) { // what to offer when the text is not certainly one airport: close matches, then likely typos, then loose matches
+  if (!AIRPORTS) return []; const res = searchAirports(q, n, true); const reg = (AP_REGION[apNorm(q)] || AP_REGION[String(q).trim()] || []).map(c => AIRPORTS.byCode[c]).filter(Boolean);
+  const seen = new Set(); return [...reg, ...res.filter(r => r.base >= 50).map(r => r.a), ...apFuzzy(q), ...res.filter(r => r.base < 50).map(r => r.a)].filter(a => !seen.has(a.c) && seen.add(a.c)).slice(0, n);
 }
 const FLAG = cc => cc && cc.length === 2 ? String.fromCodePoint(...[...cc].map(ch => 127397 + ch.charCodeAt(0))) : '';
-function toIATA(v) {
-  v = String(v || '').trim(); if (!v) return null;
-  if (/^[A-Za-z]{3}$/.test(v) && (!AIRPORTS || AIRPORTS.byCode[v.toUpperCase()])) return v.toUpperCase();
-  if (AIRPORTS) { const m = searchAirports(v, 1)[0]; return m ? m.c : null; }
-  return CITY_IATA[v.toLowerCase()] || (/^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : null);
+function apFind(v) { // → { code (only when sure), list (suggestions) }
+  const raw = String(v || '').trim(); if (!raw) return { code: null, list: [] };
+  if (!AIRPORTS) { const c = CITY_IATA[apNorm(apClean(raw))] || (/^[A-Za-z]{3}$/.test(raw) ? raw.toUpperCase() : null); return { code: c, list: [] }; }
+  if (/^[A-Za-z]{3}$/.test(raw) && AIRPORTS.byCode[raw.toUpperCase()]) return { code: raw.toUpperCase(), list: [] };
+  const q = apClean(raw) || raw; const res = searchAirports(q, 6, true); const top = res[0];
+  const sure = !!top && !AP_REGION[apNorm(q)] && !AP_REGION[q.trim()] && (top.base >= 74 || (top.base === 60 && res.filter(r => r.base >= 60).length === 1));
+  return { code: sure ? top.a.c : null, list: sure ? res.map(r => r.a) : apSuggest(q) };
 }
+function toIATA(v) { return apFind(v).code; }
 function apLabel(code) { const a = AIRPORTS && AIRPORTS.byCode[code]; return a ? `${FLAG(a.cc)} ${a.city} — ${a.name}` : ''; }
 function apResolve(inp) {
-  const lbl = inp.parentElement.querySelector('.ap-lbl'); const code = toIATA(inp.value);
-  if (code && inp.value.trim().toUpperCase() !== code) inp.value = code;
-  if (lbl) lbl.textContent = code ? apLabel(code) : (inp.value.trim() ? t('ap_notfound') : '');
+  const lbl = inp.parentElement.querySelector('.ap-lbl'); const raw = inp.value.trim(); const r = apFind(raw);
+  if (r.code && raw.toUpperCase() !== r.code) inp.value = r.code;
+  if (!lbl) return;
+  if (r.code) lbl.textContent = apLabel(r.code);
+  else if (!raw) lbl.textContent = '';
+  else if (r.list.length) lbl.innerHTML = `${t('ap_did_you_mean')} ${r.list.slice(0, 2).map(a => `<a href="#" data-apfix="${a.c}"><b>${a.c}</b> ${esc(a.city)}${a.nameWords[0] && !a.cityL.includes(a.nameWords[0]) ? ' · ' + esc(a.name.replace(/ (International )?Airport$/, '')) : ''}</a>`).join(` ${t('or')} `)}?`;
+  else lbl.textContent = t('ap_notfound');
 }
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-apfix]'); if (!a) return; e.preventDefault();
+  const inp = a.closest('.field').querySelector('[data-ap]'); inp.value = a.dataset.apfix; apResolve(inp); inp.dispatchEvent(new Event('change', { bubbles: true })); });
 document.addEventListener('input', e => {
   const inp = e.target; if (!inp.dataset || !inp.dataset.ap) return;
   loadAirports();
   const box = inp.parentElement.querySelector('.ap-list'); if (!box) return;
-  const show = () => { const res = searchAirports(inp.value);
+  const show = () => { const res = apSuggest(apClean(inp.value) || inp.value);
     box.innerHTML = res.map(a => `<button type="button" data-code="${a.c}"><b>${a.c}</b><span>${FLAG(a.cc)} ${esc(a.city)}<small>${esc(a.name)}</small></span></button>`).join('');
     box.style.display = res.length ? 'block' : 'none'; };
   if (AIRPORTS) show(); else AP_LOADING && AP_LOADING.then(show);
@@ -1676,47 +1943,57 @@ function ctripApp(from, to, date) {
   let b64 = ''; try { b64 = btoa(`https://m.ctrip.com/html5/flight/swift/international/${f}/${tt}/${date}`); } catch (e) { return 'ctrip://wireless/'; }
   return `ctrip://wireless/h5?url=${encodeURIComponent(b64)}&type=1`;
 }
-function priceBoxHtml(pc, a) {
+const pcValid = (pc, from, to, date) => !!(pc && from && to && pc.from === from && pc.to === to && pc.date === date);
+function priceBoxHtml(pc0, a) {
+  const from = toIATA(a?.from) || a?.from, to = toIATA(a?.to) || a?.to;
+  const pc = pcValid(pc0, from, to, a?.date) ? pc0 : null; // a price for another route or date is not shown
   const links = flightLinks(a?.from, a?.to, a?.date, a?.flightNo);
   const opts = pc && pc.options ? pc.options : [];
   const hm = m => m ? `${Math.floor(m / 60)}h ${m % 60}m` : '';
   const tm = s => s ? s.slice(11, 16) : '';
+  const direct = pc ? (pc.cheapestDirect || opts.find(o => !o.stops) || null) : null;
+  const line = (o, tag) => `<div class="fopt ${tag ? 'best' : ''}"><div><b>${F(o.price, pc.currency)}</b>${tag ? ` <span class="pill good">${tag}</span>` : ''}</div><div class="small">${esc(o.airlines)} ${esc(o.flightNos || '')}</div><div class="small muted">${tm(o.dep)} ${esc(o.depAirport)} → ${tm(o.arr)} ${esc(o.arrAirport)} · ${hm(o.durationMin)} · ${o.stops ? t('fp_stops', { n: o.stops }) : t('fp_direct')}</div></div>`;
+  const same = (x, y) => x && y && x.price === y.price && x.flightNos === y.flightNos;
   return `<div class="row" style="justify-content:space-between"><b>💸 ${t('fp_title')}</b><button type="button" class="btn sm primary" data-act="fp-check">${pc ? t('fp_recheck') : t('fp_check')}</button></div>
-    ${pc ? `<div class="hint">${t('fp_checked', { d: new Date(pc.checkedAt).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), r: pc.from + ' → ' + pc.to + ' · ' + fmtDate(pc.date, { short: true }) })}${pc.insights && pc.insights.level ? ` · <span class="pill ${pc.insights.level === 'low' ? 'good' : pc.insights.level === 'high' ? 'bad' : ''}">${t('fp_level_' + pc.insights.level) || pc.insights.level}</span>` : ''}</div>
-      ${opts.length ? `<div class="fopts">${opts.map((o, i) => `<div class="fopt ${i === 0 ? 'best' : ''}"><div><b>${F(o.price, pc.currency)}</b>${i === 0 ? ` <span class="pill good">${t('fp_cheapest')}</span>` : ''}</div><div class="small">${esc(o.airlines)} ${esc(o.flightNos || '')}</div><div class="small muted">${tm(o.dep)} ${esc(o.depAirport)} → ${tm(o.arr)} ${esc(o.arrAirport)} · ${hm(o.durationMin)} · ${o.stops ? t('fp_stops', { n: o.stops }) : t('fp_direct')}</div></div>`).join('')}</div>` : `<div class="hint">${t('fp_none')}</div>`}` : `<div class="hint">${t('fp_hint')}</div>`}
+    <div class="field" style="margin:6px 0 2px"><label>${t('fp_ret')}</label><input type="date" class="inp" id="a-ret" value="${a?.ret || ''}"></div>
+    ${pc ? `<div class="hint">${pc.roundTrip ? `<span class="pill acc">${t('fp_rt')}</span> ` : ''}${t('fp_checked', { d: new Date(pc.checkedAt).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), r: pc.from + ' → ' + pc.to + ' · ' + fmtDate(pc.date, { short: true }) + (pc.roundTrip ? ' ⇄ ' + fmtDate(pc.returnDate, { short: true }) : '') })}${pc.insights && pc.insights.level ? ` · <span class="pill ${pc.insights.level === 'low' ? 'good' : pc.insights.level === 'high' ? 'bad' : ''}">${t('fp_level_' + pc.insights.level) || pc.insights.level}</span>` : ''}</div>
+      ${pc.roundTrip ? `<div class="hint">${t('fp_rt_note')}</div>` : pc.askedReturn ? `<div class="hint">${t('fp_rt_unavail')}</div>` : ''}
+      ${opts.length ? `<div class="fopts">${direct && !same(direct, opts[0]) ? line(direct, t('fp_direct_best')) : ''}${opts.map((o, i) => same(o, direct) && i ? '' : line(o, i === 0 ? (same(o, direct) ? t('fp_cheapest') + ' · ' + t('fp_direct') : t('fp_cheapest')) : '')).join('')}</div>${direct ? '' : `<div class="hint">${t('fp_no_direct')}</div>`}` : `<div class="hint">${t('fp_none')}</div>`}` : `<div class="hint">${t('fp_hint')}</div>`}
     ${links.length ? `<div class="chips" style="margin-top:4px">${(pc && pc.googleUrl ? [['Google Flights', pc.googleUrl], ...links.filter(l => !l[0].includes('Google Flights'))] : links).map(([l, u]) => (l.includes('Ctrip') && IS_PHONE ? `<a class="chip" href="${esc(ctripApp(a?.from, a?.to, a?.date))}">${esc(l)} ↗</a>` : `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`)).join('')}</div>` : ''}`;
 }
-ACT['open-ctrip'] = el => {
-  const web = el.dataset.web;
-  if (!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) { window.open(web, '_blank', 'noopener'); return; }
-  let left = false; const onHide = () => { if (document.hidden) left = true; };
-  document.addEventListener('visibilitychange', onHide);
-  window.location.href = el.dataset.app || 'ctrip://wireless/';
-  setTimeout(() => { document.removeEventListener('visibilitychange', onHide); if (!left && !document.hidden) window.open(web, '_blank', 'noopener'); }, 1800);
-};
 ACT['fp-check'] = async el => {
   const box = el.closest('.pricebox'); const m = el.closest('.modal');
   const from = toIATA($('#a-from', m).value), to = toIATA($('#a-to', m).value), date = $('#a-date', m).value;
   if (!from || !to || !date) return toast(t('fp_need'), 'bad');
+  const ret = $('#a-ret', m) ? $('#a-ret', m).value : ''; if (ret && ret < date) return toast(t('end_before'), 'bad');
   if (!window.API || !API.flightPrices) return toast(t('fp_unavail'), 'bad');
-  el.disabled = true; el.textContent = t('fp_checking');
+  if (el.disabled) return; el.disabled = true; el.textContent = t('fp_checking');
   try {
-    const pc = await API.flightPrices({ from, to, date, currency: 'KRW' });
+    const pc = await API.flightPrices({ from, to, date, currency: 'KRW', ...(ret ? { returnDate: ret } : {}) });
     if (pc.error) throw new Error(pc.error);
-    m._priceCheck = pc;
-    box.innerHTML = priceBoxHtml(pc, { from, to, date, flightNo: $('#a-fno', m).value });
-    if (m._apptId) await put('appts', m._apptId, { priceCheck: pc });
+    if (ret && !pc.roundTrip) pc.askedReturn = ret;
+    m._priceCheck = pc; m._ret = ret;
+    box.innerHTML = priceBoxHtml(pc, { from, to, date, flightNo: $('#a-fno', m).value, ret });
+    if (m._apptId && S.data.appts[m._apptId]) await put('appts', m._apptId, { priceCheck: pc }, { silent: true }).catch(() => {});
   } catch (e) { toast(t('fp_failed') + (e && e.message ? ' (' + e.message + ')' : ''), 'bad'); el.disabled = false; el.textContent = t('fp_check'); }
 };
+/* the ticket as an expense, straight from the flight */
+function ticketRowHtml(apptId) {
+  const linked = list('expenses').filter(e => e.apptId === apptId);
+  return linked.length ? `<span class="small">🧾 ${t('tk_logged')}: ${linked.map(e => `<a href="#" data-act="edit-expense" data-id="${e.id}"><b>${F(e.amount, e.currency)}</b></a>`).join(' + ')}</span> <button type="button" class="btn sm ghost" data-act="tk-log">${ic('plus')}</button>`
+    : `<button type="button" class="btn sm" data-act="tk-log">🧾 ${t('tk_log')}</button>`;
+}
+ACT['tk-log'] = el => { const m = el.closest('.modal'); const from = toIATA($('#a-from', m).value) || $('#a-from', m).value.trim().toUpperCase(), to = toIATA($('#a-to', m).value) || $('#a-to', m).value.trim().toUpperCase(); const fno = $('#a-fno', m).value.trim().toUpperCase();
+  expenseModal(null, { name: t('tk_name', { r: [[from, to].filter(Boolean).join('→'), fno].filter(Boolean).join(' ') }), category: 'flight', date: $('#a-date', m).value || today(), campaignId: $('#a-camp', m).value || null, apptId: m._newId }); };
 function apptLabel(a) {
   const k = a.kind || 'other';
-  if (k === 'flight') return `✈️ ${a.time ? a.time + ' ' : ''}${[a.from, a.to].filter(Boolean).join('→') || D(a, 'title')}${a.flightNo ? ' ' + a.flightNo : ''}${a.priceCheck && a.priceCheck.cheapest ? ' · ' + F(a.priceCheck.cheapest.price, a.priceCheck.currency) : ''}`;
+  if (k === 'flight') return `✈️ ${a.time ? a.time + ' ' : ''}${[a.from, a.to].filter(Boolean).join('→') || D(a, 'title')}${a.flightNo ? ' ' + a.flightNo : ''}${pcValid(a.priceCheck, a.from, a.to, a.date) && a.priceCheck.cheapest ? ' · ' + F(a.priceCheck.cheapest.price, a.priceCheck.currency) : ''}`;
   if (k === 'stay') return `🏨 ${D(a, 'title')}`;
   return `${(EV_KINDS.find(x => x[0] === k) || ['', '📌'])[1]} ${a.time ? a.time + ' ' : ''}${D(a, 'title')}`;
 }
 function apptModal(a, date, kind) {
   const editing = !!a; a = a || { kind: kind || 'shoot', title: '', date, endDate: '', time: '', endTime: '', tz: 'KST', from: '', to: '', flightNo: '', who: 'both', campaignId: '', note: '' };
-  const st = settings();
+  const st = settings(); const id = editing ? a.id : uid('a'); // one id per form: saving twice can only ever write the same record
   const m = modal(`<header><h2>${editing ? t('edit_appt') : t('new_event')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
   <div class="body">
     <div class="field"><label>${t('ev_kind')}</label>${chips('a-kind', EV_KINDS.map(([k, e]) => [k, e + ' ' + t('k_' + k)]), a.kind || 'other')}</div>
@@ -1733,13 +2010,19 @@ function apptModal(a, date, kind) {
     <div data-k="flight" class="fgrid"><div class="field"><label>✈️ ${t('mi_earned')} (${t('optional')})</label><div class="row" style="flex-wrap:nowrap"><input type="number" inputmode="numeric" class="inp" id="a-miles" value="${a.miles && a.miles.amount || ''}" placeholder="e.g. 1500"><select class="inp" id="a-mprog" style="width:130px">${MI_PROGS.map(([k, l]) => `<option value="${k}" ${(a.miles && a.miles.prog || 'skypass') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
       <div class="field"><label>${t('mi_for')}</label>${chips('a-mwho', miWhoOpts(), a.miles && a.miles.who || 'both')}</div></div>
     <div data-k="flight" style="margin:-4px 0 10px"><button type="button" class="btn sm" data-act="mi-claim-form">🎫 ${t('ff_btn')}</button>${claimedNote(a)}<div class="hint" id="a-ffinfo"></div></div>
-    <div data-k="flight" class="pricebox" id="a-price">${priceBoxHtml(a.priceCheck, a)}</div>
+    <div data-k="flight" class="pricebox" id="a-price">${priceBoxHtml(a.priceCheck, { ...a, ret: a.priceCheck && a.priceCheck.returnDate || '' })}</div>
+    <div data-k="flight" id="a-ticket" style="margin:-2px 0 4px">${ticketRowHtml(id)}</div>
     <div class="field"><label>${t('campaign')} (${t('optional')})</label><select class="inp" id="a-camp"><option value="">—</option>${camps().filter(c => !c.archived || c.id === a.campaignId).sort((x, y) => x.brand.localeCompare(y.brand)).map(c => `<option value="${c.id}" ${a.campaignId === c.id ? 'selected' : ''}>${esc(D(c, 'brand'))}</option>`).join('')}</select></div>
     <div class="field"><label>${t('notes')}</label><input class="inp" id="a-note" value="${esc(a.note || '')}" placeholder="${t('ev_note_ph')}">${trHint(a, 'note')}</div>
   </div>
   <footer>${editing ? `<button class="btn danger" id="a-del">${t('delete')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="a-save">${t('save')}</button></footer>`);
-  const el = m.el; $('.modal', el)._apptId = editing ? a.id : null;
+  const el = m.el; const mm = $('.modal', el); mm._apptId = editing ? a.id : null; mm._newId = id; mm._priceCheck = a.priceCheck || null; mm._ret = a.priceCheck && a.priceCheck.returnDate || '';
   loadAirports()?.then(() => $$('[data-ap]', el).forEach(i => { if (i.value) apResolve(i); }));
+  // departure airport decides the clock: leaving China → China time, leaving Korea → Korea time (until you pick one yourself)
+  let tzTouched = editing; $('#a-tz', el).addEventListener('change', () => { tzTouched = true; });
+  $('#a-from', el).addEventListener('change', () => { if (tzTouched || chipVal(el, 'a-kind') !== 'flight' || !AIRPORTS) return; const ap = AIRPORTS.byCode[toIATA($('#a-from', el).value) || '']; const tz = ap && (ap.cc === 'CN' ? 'CST' : ap.cc === 'KR' ? 'KST' : null); if (tz) { $('#a-tz', el).value = tz; vis(); } });
+  const onData = e => { if (!document.contains(el)) return document.removeEventListener('datachange', onData); if (e.detail === 'expenses' && $('#a-ticket', el)) $('#a-ticket', el).innerHTML = ticketRowHtml(id); };
+  document.addEventListener('datachange', onData);
   const vis = () => { const k = chipVal(el, 'a-kind');
     $$('[data-k=flight]', el).forEach(x => x.style.display = k === 'flight' ? '' : 'none');
     $$('[data-k=notflight]', el).forEach(x => x.style.display = k === 'flight' ? 'none' : '');
@@ -1750,23 +2033,25 @@ function apptModal(a, date, kind) {
   const ffi = () => { const x = $('#a-ffinfo', el); if (x) x.innerHTML = ffInfo($('#a-fno', el).value, $('#a-date', el).value).html; };
   el.addEventListener('input', ffi); ffi();
   el.addEventListener('input', vis); el.addEventListener('change', vis); el.addEventListener('chipchange', vis); vis();
-  $('#a-save', el).onclick = async () => {
+  guard($('#a-save', el), async () => {
     const kind = chipVal(el, 'a-kind'); const date = $('#a-date', el).value;
     const fromRaw = $('#a-from', el).value.trim(), toRaw = $('#a-to', el).value.trim(); const from = toIATA(fromRaw) || fromRaw.toUpperCase(), to = toIATA(toRaw) || toRaw.toUpperCase();
     const title = kind === 'flight' ? [from, to].filter(Boolean).join(' → ') : $('#a-title', el).value.trim();
     if (!title || !date) return toast(kind === 'flight' ? t('fl_need') : t('appt_need'), 'bad');
     const end = kind === 'flight' ? null : ($('#a-end', el).value || null);
     if (end && end < date) return toast(t('end_before'), 'bad');
-    await put('appts', editing ? a.id : uid('a'), { kind, title, date, endDate: end, time: $('#a-time', el).value || null, endTime: kind === 'flight' ? ($('#a-etime', el).value || null) : null, tz: $('#a-tz', el).value,
+    const pc = kind === 'flight' && pcValid(mm._priceCheck, from, to, date) ? mm._priceCheck : null; // a price checked for another route or date is dropped
+    await put('appts', id, { kind, title, date, endDate: end, time: $('#a-time', el).value || null, endTime: kind === 'flight' ? ($('#a-etime', el).value || null) : null, tz: $('#a-tz', el).value,
       from: kind === 'flight' ? from : null, to: kind === 'flight' ? to : null, flightNo: kind === 'flight' ? $('#a-fno', el).value.trim().toUpperCase() : null, ticketNo: kind === 'flight' ? ($('#a-tkt', el).value.trim() || null) : null,
-      campaignId: $('#a-camp', el).value || null, note: $('#a-note', el).value.trim(), miles: kind === 'flight' && +$('#a-miles', el).value > 0 ? { amount: Math.round(+$('#a-miles', el).value), prog: $('#a-mprog', el).value, who: chipVal(el, 'a-mwho') || 'both' } : null, ...($('.modal', el)._priceCheck ? { priceCheck: $('.modal', el)._priceCheck } : {}) }, { replace: !editing });
-    m.close(); toast(t('toast_saved')); };
-  if (editing) $('#a-del', el).onclick = async () => { if (await confirmBox(t('delete'), esc(apptLabel(a)), t('delete'), true)) { await del('appts', a.id); m.close(); } };
+      campaignId: $('#a-camp', el).value || null, note: $('#a-note', el).value.trim(), miles: kind === 'flight' && +$('#a-miles', el).value > 0 ? { amount: Math.round(+$('#a-miles', el).value), prog: $('#a-mprog', el).value, who: chipVal(el, 'a-mwho') || 'both' } : null, priceCheck: pc }, { replace: !editing });
+    m.close(); toast(t('toast_saved')); });
+  if (editing) guard($('#a-del', el), async () => { if (await confirmBox(t('delete'), esc(apptLabel(a)), t('delete'), true)) { await del('appts', a.id); m.close(); toast(t('toast_deleted_undo')); } });
 }
 document.addEventListener('change', e => {
-  if (!e.target.matches || !e.target.matches('#a-from,#a-to,#a-date,#a-fno')) return;
+  if (!e.target.matches || !e.target.matches('#a-from,#a-to,#a-date,#a-fno,#a-ret')) return;
   const m = e.target.closest('.modal'); const box = m && $('#a-price', m); if (!box) return;
-  setTimeout(() => { box.innerHTML = priceBoxHtml(m._priceCheck, { from: $('#a-from', m).value, to: $('#a-to', m).value, date: $('#a-date', m).value, flightNo: $('#a-fno', m).value }); }, 50);
+  if (e.target.id === 'a-ret') { m._ret = e.target.value; return; }
+  setTimeout(() => { box.innerHTML = priceBoxHtml(m._priceCheck, { from: $('#a-from', m).value, to: $('#a-to', m).value, date: $('#a-date', m).value, flightNo: $('#a-fno', m).value, ret: m._ret || '' }); }, 50);
 });
 
 /* ---------- Frequent flyer miles ---------- */
@@ -1815,13 +2100,17 @@ function milesModal(m) {
       <div class="field"><label>${t('notes')}</label><input class="inp" id="mi-note" value="${esc(m.note || '')}" placeholder="${t('mi_note_ph')}"></div></div>
   </div>
   <footer>${editing ? `<button class="btn danger" id="mi-del">${t('delete')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="mi-save">${t('save')}</button></footer>`);
-  const el = md.el; const th = () => { $('#mi-th', el).textContent = t('mi_th_' + chipVal(el, 'mi-type')); };
+  const el = md.el; const mid = editing ? m.id : uid('mi'); let whoTouched = editing;
+  $('[data-chips=mi-who]', el).addEventListener('chipchange', () => { whoTouched = true; });
+  const th = () => { const ty = chipVal(el, 'mi-type'); $('#mi-th', el).textContent = t('mi_th_' + ty);
+    // a balance belongs to one person: "Set balance" starts on you, not on both
+    if (ty === 'set' && !whoTouched && chipVal(el, 'mi-who') === 'both') $$('[data-chips=mi-who] .chip', el).forEach(x => x.classList.toggle('on', x.dataset.v === 'you')); };
   el.addEventListener('chipchange', th); th();
-  $('#mi-save', el).onclick = async () => {
+  guard($('#mi-save', el), async () => {
     const amt = Math.round(+$('#mi-amt', el).value); if (!(amt >= 0) || $('#mi-amt', el).value === '') return toast(t('mi_need'), 'bad');
-    await put('miles', editing ? m.id : uid('mi'), { type: chipVal(el, 'mi-type'), who: chipVal(el, 'mi-who') || 'both', prog: $('#mi-prog', el).value, amount: amt, date: $('#mi-date', el).value || today(), note: $('#mi-note', el).value.trim() }, { replace: !editing });
-    md.close(); toast(t('toast_saved')); };
-  if (editing) $('#mi-del', el).onclick = async () => { if (await confirmBox(t('delete'), esc(m.note || t('mi_t_' + m.type)), t('delete'), true)) { await del('miles', m.id); md.close(); } };
+    await put('miles', mid, { type: chipVal(el, 'mi-type'), who: chipVal(el, 'mi-who') || 'both', prog: $('#mi-prog', el).value, amount: amt, date: $('#mi-date', el).value || today(), note: $('#mi-note', el).value.trim() }, { replace: !editing });
+    md.close(); toast(t('toast_saved')); });
+  if (editing) guard($('#mi-del', el), async () => { if (await confirmBox(t('delete'), esc(m.note || t('mi_t_' + m.type)), t('delete'), true)) { await del('miles', m.id); md.close(); toast(t('toast_deleted_undo')); } });
 }
 ACT['mi-new'] = () => milesModal(null);
 ACT['mi-edit'] = el => { const m = S.data.miles[el.dataset.id]; if (m) milesModal({ ...m, id: el.dataset.id }); };
@@ -1878,7 +2167,7 @@ function claimSheet(f, apptId) {
 }
 ACT['ff-save'] = async el => { const k = el.dataset.k; const inp = $(`[data-ffset="${k}"]`, el.closest('.modal')); const v = inp && inp.value.trim(); if (!v) return;
   await put('config', 'main', { [k]: v }); toast(t('toast_saved'));
-  const sc = el.closest('.scrim'); const ctx = sc && sc._ff; if (sc) sc._close(); if (ctx) claimSheet(ctx.apptId ? { ...S.data.appts[ctx.apptId], id: ctx.apptId } : ctx.f, ctx.apptId); };
+  const sc = el.closest('.scrim'); const ctx = sc && sc._ff; if (sc) sc._hardClose(); if (ctx) claimSheet(ctx.apptId ? { ...S.data.appts[ctx.apptId], id: ctx.apptId } : ctx.f, ctx.apptId); };
 ACT['ff-added'] = async el => toggleFlag(el, 'ffAdded');
 ACT['cl-copy'] = async el => { const v = el.dataset.v; if (!v) return; try { await navigator.clipboard.writeText(v); toast(t('copied') + ': ' + v); } catch { toast(v); } };
 ACT['cl-mark'] = async el => toggleFlag(el, 'claimed');
@@ -1890,7 +2179,7 @@ async function toggleFlag(el, field) {
   toast(t('toast_saved')); };
 ACT['mi-claim-form'] = el => {
   const m = el.closest('.modal'); const id = m._apptId; const saved = id ? S.data.appts[id] : null;
-  claimSheet({ flightNo: $('#a-fno', m).value, date: $('#a-date', m).value, from: toIATA($('#a-from', m).value) || $('#a-from', m).value.toUpperCase(), to: toIATA($('#a-to', m).value) || $('#a-to', m).value.toUpperCase(), ticketNo: $('#a-tkt', m).value.trim(), claimed: saved && saved.claimed }, id);
+  claimSheet({ flightNo: $('#a-fno', m).value, date: $('#a-date', m).value, from: toIATA($('#a-from', m).value) || $('#a-from', m).value.toUpperCase(), to: toIATA($('#a-to', m).value) || $('#a-to', m).value.toUpperCase(), ticketNo: $('#a-tkt', m).value.trim(), claimed: saved && saved.claimed, ffAdded: saved && saved.ffAdded }, id);
 };
 ACT['mi-claim'] = el => { const a = S.data.appts[el.dataset.id]; if (a) claimSheet(a, el.dataset.id); };
 // Past flights (last 365 days) not yet marked as claimed by both of you
@@ -1902,18 +2191,6 @@ function toClaim() {
 }
 
 // Open a web page in Google Chrome (iPhone: googlechromes:// scheme; Android: intent). Falls back to the normal browser.
-ACT['open-chrome'] = el => {
-  const url = el.getAttribute('href'); const ua = navigator.userAgent;
-  let chrome = null;
-  if (/iPhone|iPad|iPod/i.test(ua)) chrome = url.replace(/^https:\/\//, 'googlechromes://').replace(/^http:\/\//, 'googlechrome://');
-  else if (/Android/i.test(ua)) chrome = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-  if (!chrome) { window.open(url, '_blank', 'noopener'); return; }
-  let left = false; const onHide = () => { if (document.hidden) left = true; };
-  document.addEventListener('visibilitychange', onHide);
-  window.location.href = chrome;
-  setTimeout(() => { document.removeEventListener('visibilitychange', onHide); if (!left && !document.hidden) window.open(url, '_blank', 'noopener'); }, 1800);
-};
-
 var IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent), IS_PHONE = IS_IOS || /Android/i.test(navigator.userAgent);
 // A plain link (no script) so iOS hands it straight to Chrome — scripted redirects get swallowed in the home-screen app
 function chromeLink(url, label, cls) {
@@ -1931,13 +2208,19 @@ VIEWS_R.payments = () => {
   if (tab === 'recv') {
     const rows = liveCamps().filter(c => c.status !== 'Cancelled').map(c => [c, sumOf(c)]).filter(([c, s]) => s.outstanding || s.fee === null || s.overdue.length)
       .sort((a, b) => (b[1].overdue.length - a[1].overdue.length) || ((a[1].due?.date || '9') > (b[1].due?.date || '9') ? 1 : -1));
-    body = rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('brand')}</th><th class="num">${t('fee')}</th><th class="num hide-m">${t('received')}</th><th class="num">${t('outstanding')}</th><th class="hide-m">${t('deposit')}</th><th>${t('next_due')}</th><th></th></tr></thead><tbody>
+    const recBtn = (c, s) => `<button class="btn sm good" data-act="pay-quick" data-id="${c.id}" data-type="${s.depReq && s.depReceived < s.depReq ? 'deposit' : 'final'}" data-amt="${s.depReq && s.depReceived < s.depReq ? C.round(s.depReq - s.depReceived, c.currency) : (s.outstanding || '')}">+ ${t('record')}</button>`;
+    const dueTxt = s => s.overdue.length ? `<span class="pill bad">${t('overdue')} · ${fmtDate(s.overdue[0].date, { short: true })}</span>` : s.due ? `${fmtDate(s.due.date, { short: true })} <span class="pill ${s.due.enforceable ? 'acc' : ''}">${t(s.due.enforceable ? 'contractual' : 'estimated')}</span>` : `<span class="faint">${t('due_none_short')}</span>`;
+    body = rows.length && isPhone() ? `<div class="clist">${rows.map(([c, s]) => `<div class="ccard" data-act="open-campaign" data-id="${c.id}">
+        <div class="c1"><b>${esc(D(c, 'brand'))}</b><span class="sp"></span><b>${s.outstanding === null ? `<span class="flag">${t('unknown')}</span>` : F(s.outstanding, c.currency)}</b></div>
+        <div class="c2">${tStatus(c.status)} · ${t('fee')} ${s.fee === null ? '?' : F(s.fee, c.currency)} · ${t('received')} ${F(s.received, c.currency)}</div>
+        <div class="c3"><span class="small">${s.overdue.length ? '' : `<span class="muted">${t('due')}:</span> `}${dueTxt(s)}</span><span class="sp"></span>${recBtn(c, s)}</div></div>`).join('')}</div>`
+      : rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('brand')}</th><th class="num">${t('fee')}</th><th class="num hide-m">${t('received')}</th><th class="num">${t('outstanding')}</th><th class="hide-m">${t('deposit')}</th><th>${t('next_due')}</th><th></th></tr></thead><tbody>
       ${rows.map(([c, s]) => `<tr data-act="open-campaign" data-id="${c.id}"><td><div class="b">${esc(D(c, 'brand'))}</div><div class="small muted">${tStatus(c.status)}</div></td>
       <td class="num">${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency)}</td><td class="num hide-m">${F(s.received, c.currency)}</td>
       <td class="num b">${s.outstanding === null ? '?' : F(s.outstanding, c.currency)}</td>
       <td class="hide-m small">${c.depositMode === 'none' ? '<span class="faint">—</span>' : `${F(s.depReceived, c.currency)} / ${F(s.depReq, c.currency)}${c.depositDue ? `<div class="faint">${t('due')} ${fmtDate(c.depositDue, { short: true })}</div>` : ''}`}</td>
       <td class="small nowrap">${s.overdue.length ? `<span class="pill bad">${t('overdue')} · ${fmtDate(s.overdue[0].date, { short: true })}</span>` : s.due ? `${fmtDate(s.due.date)} <span class="pill ${s.due.enforceable ? 'acc' : ''}">${t(s.due.enforceable ? 'contractual' : 'estimated')}</span>` : `<span class="faint">${t('due_none_short')}</span>`}</td>
-      <td><button class="btn sm good" data-act="pay-quick" data-id="${c.id}" data-type="${s.depReq && s.depReceived < s.depReq ? 'deposit' : 'final'}" data-amt="${s.depReq && s.depReceived < s.depReq ? C.round(s.depReq - s.depReceived, c.currency) : (s.outstanding || '')}">+ ${t('record')}</button></td></tr>`).join('')}
+      <td>${recBtn(c, s)}</td></tr>`).join('')}
       </tbody></table></div>` : `<div class="card empty">${t('no_recv')}</div>`;
   }
   if (tab === 'tx') {
@@ -1945,7 +2228,10 @@ VIEWS_R.payments = () => {
     const ps = pays().filter(p => !q || C.norm((S.data.campaigns[p.campaignId]?.brand || '') + ' ' + (p.note || '') + ' ' + p.type).includes(q)).sort((a, b) => (b.date || '0') > (a.date || '0') ? 1 : -1);
     const tot = C.zero(); ps.forEach(p => C.addTo(tot, p.currency, Number(p.amount)));
     body = `<div class="toolbar"><div class="search">${ic('search')}<input class="inp" id="tx-q" placeholder="${t('search')}" value="${esc(UI.txq)}"></div><span class="muted small">${t('total')}: ${multi(tot)}</span></div>
-    ${ps.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('campaign')}</th><th>${t('type')}</th><th class="num">${t('amount')}</th><th class="hide-m">${t('received_via')}</th><th>${t('land_status')}</th><th class="hide-m">${t('notes')}</th></tr></thead><tbody>
+    ${ps.length && isPhone() ? `<div class="clist">${ps.map(p => `<div class="ccard" data-act="edit-payment" data-id="${p.id}">
+        <div class="c1"><b>${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : t('deleted_camp'))}</b><span class="sp"></span><b>${F(Number(p.amount), p.currency)}</b></div>
+        <div class="c3"><span class="small muted">${p.date ? fmtDate(p.date, { short: true }) : `<span class="flag">${t('date_unknown')}</span>`} · ${t('pt_' + p.type)}${p.via ? ' · ' + t('via_' + p.via) : ''}</span><span class="sp"></span>${landPill(p)}</div></div>`).join('')}</div>`
+      : ps.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('campaign')}</th><th>${t('type')}</th><th class="num">${t('amount')}</th><th class="hide-m">${t('received_via')}</th><th>${t('land_status')}</th><th class="hide-m">${t('notes')}</th></tr></thead><tbody>
     ${ps.map(p => `<tr data-act="edit-payment" data-id="${p.id}"><td class="nowrap small">${p.date ? fmtDate(p.date) : `<span class="flag">${t('date_unknown')}</span>`}</td><td>${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : t('deleted_camp'))}</td><td><span class="pill">${t('pt_' + p.type)}</span></td><td class="num b">${F(Number(p.amount), p.currency)}</td><td class="hide-m small">${p.via ? t('via_' + p.via) : '—'}</td><td>${landPill(p)}</td><td class="hide-m small muted">${esc(p.note || '')}</td></tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${t('no_payments')}</div>`}`;
   }
   if (tab === 'land') {
@@ -1955,7 +2241,7 @@ VIEWS_R.payments = () => {
     const trs = list('transfers').sort((a, b) => b.date > a.date ? 1 : -1);
     const landedMonth = ps.filter(p => p.landStatus === 'landed' && (p.landDate || '').slice(0, 7) === today().slice(0, 7)).reduce((s, p) => s + (C.landedKRW(p, S.data.transfers) || 0), 0);
     const totC = trs.reduce((s, x) => s + Number(x.cnyTotal || 0), 0), totK = trs.reduce((s, x) => s + Number(x.krwReceived || 0), 0);
-    const row = p => `<tr><td style="width:30px"><input type="checkbox" data-landsel="${p.id}" ${sel.has(p.id) ? 'checked' : ''}></td><td data-act="edit-payment" data-id="${p.id}" style="cursor:pointer"><div class="b">${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : '?')}</div><div class="small muted">${t('pt_' + p.type)} · ${p.via ? t('via_' + p.via) : ''}</div></td><td class="small">${p.date ? fmtDate(p.date) : t('date_unknown')}</td><td class="num b">${F(Number(p.amount), p.currency)}</td><td>${landPill(p)}</td></tr>`;
+    const row = p => `<tr><td style="width:30px"><input type="checkbox" data-landsel="${p.id}" ${sel.has(p.id) ? 'checked' : ''}></td><td data-act="edit-payment" data-id="${p.id}" style="cursor:pointer"><div class="b">${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : '?')}</div><div class="small muted">${t('pt_' + p.type)}${p.via ? ' · ' + t('via_' + p.via) : ''} · ${p.date ? fmtDate(p.date, { short: true }) : t('date_unknown')}</div></td><td class="num b">${F(Number(p.amount), p.currency)}</td><td class="hide-m">${landPill(p)}</td></tr>`;
     const group = (title, arr, hint) => `<div class="sec-title">${title} <span class="faint">(${arr.length})</span></div>${hint ? `<p class="hint" style="margin-top:-4px">${hint}</p>` : ''}${arr.length ? `<div class="tbl-wrap"><table class="tbl"><tbody>${arr.map(row).join('')}</tbody></table></div>` : `<div class="hint">${t('none')}</div>`}`;
     body = `<div class="card" style="margin-bottom:14px"><div class="landflow"><span class="st on">① ${t('land_held')}</span>→<span class="st on">② ${t('land_transit')}</span>→<span class="st done">③ ${t('land_landed')}</span></div><p class="hint" style="margin-bottom:0">${t('land_explain')}</p></div>
     <div class="grid g4">
@@ -1975,7 +2261,7 @@ VIEWS_R.payments = () => {
     ${trs.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('land_date')}</th><th class="num">CNY</th><th class="num">${t('land_krw_short')}</th><th class="num">${t('rate')}</th><th class="num hide-m">${t('land_fee')}</th><th class="hide-m">${t('land_method')}</th><th></th></tr></thead><tbody>
       ${trs.map(x => `<tr style="cursor:default"><td>${fmtDate(x.date)}</td><td class="num">${F(Number(x.cnyTotal), 'CNY')}</td><td class="num b">${F(Number(x.krwReceived), 'KRW')}</td><td class="num">₩${(Number(x.krwReceived) / Number(x.cnyTotal)).toFixed(2)}</td><td class="num hide-m">${x.feeKrw ? F(x.feeKrw, 'KRW') : '—'}</td><td class="hide-m small">${esc(x.method || '')} <span class="faint">${(x.paymentIds || []).length} ${t('payments_l')}</span></td><td><button class="btn sm ghost danger" data-act="undo-transfer" data-id="${x.id}">${t('undo')}</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="hint">${t('no_transfers')}</div>`}`;
   }
-  return `<div class="tabs">${tabs.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="pay-tab" data-v="${k}">${l}</button>`).join('')}<span style="flex:1"></span><button class="btn sm primary" data-act="pay-new" style="margin:4px">+ ${t('record_payment')}</button></div>${body}`;
+  return `<div class="tabbar"><div class="tabs">${tabs.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="pay-tab" data-v="${k}">${l}</button>`).join('')}</div><button class="btn primary" data-act="pay-new">+ ${t('record_payment')}</button></div>${body}`;
 };
 ACT['pay-tab'] = el => { UI.payTab = el.dataset.v; render(); };
 ACT['pay-new'] = () => paymentModal(null, {});
@@ -2031,7 +2317,8 @@ document.addEventListener('change', e => { const k = e.target.dataset?.ef; if (!
 ACT['edit-expense'] = el => expenseModal(S.data.expenses[el.dataset.id]);
 function expenseModal(x, pre = {}) {
   const editing = !!x; const last = PREF.lastExp || {};
-  x = x || { name: '', amount: '', currency: last.currency || 'CNY', date: pre.date || today(), reportMonth: null, category: last.category || 'meals', paidBy: last.paidBy || 'Seohee', reimbursed: false, reimbKrw: null, fx: null, notes: '', receipt: '', campaignId: pre.campaignId || '' };
+  x = x || { name: pre.name || '', amount: '', currency: last.currency || 'CNY', date: pre.date || today(), reportMonth: null, category: pre.category || last.category || 'meals', paidBy: last.paidBy || 'Seohee', reimbursed: false, reimbKrw: null, fx: null, notes: '', receipt: '', campaignId: pre.campaignId || '', apptId: pre.apptId || null };
+  const eid = editing ? x.id : uid('e');
   const ref = C.rateFor(x.date || today(), rates());
   const fl = editing ? flagsOf(x) : [];
   const m = modal(`<header><h2>${editing ? t('edit_expense') : t('new_expense')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
@@ -2043,9 +2330,9 @@ function expenseModal(x, pre = {}) {
     <div class="field"><label>${t('paid_by')}</label>${chips('e-by', PAYERS.map(p => [p, payerName(p)]), x.paidBy)}</div>
     <div class="fgrid">
       <div class="field"><label>${t('date')}</label><input type="date" class="inp" id="e-date" value="${x.date || ''}"></div>
-      <div class="field"><label>${t('report_month')}</label><input type="month" class="inp" id="e-month" value="${x.reportMonth || ''}" placeholder="auto"><div class="hint">${t('report_month_hint')}</div></div>
+      <div class="field"><label>${t('report_month')}</label><input type="month" class="inp" id="e-month" value="${x.reportMonth && x.reportMonth !== (x.date || '').slice(0, 7) ? x.reportMonth : ''}" placeholder="auto"><div class="hint">${t('report_month_hint')}</div></div>
       <div class="field" id="e-fxw"><label>${t('fx_record')}</label><input class="inp" id="e-fx" inputmode="decimal" value="${x.fx ?? ''}" placeholder="${ref ? t('fx_latest', { r: ref.rate }) : t('fx_ph')}"></div>
-      <div class="field"><label>${t('campaign')} (${t('optional')})</label><select class="inp" id="e-camp"><option value="">—</option>${camps().sort((a, b) => a.brand.localeCompare(b.brand)).map(c => `<option value="${c.id}" ${x.campaignId === c.id ? 'selected' : ''}>${esc(c.brand)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('campaign')} (${t('optional')})</label><select class="inp" id="e-camp"><option value="">—</option>${camps().filter(c => !c.archived || c.id === x.campaignId).sort((a, b) => D(a, 'brand').localeCompare(D(b, 'brand'))).map(c => `<option value="${c.id}" ${x.campaignId === c.id ? 'selected' : ''}>${esc(D(c, 'brand'))}</option>`).join('')}</select></div>
     </div>
     <div class="field" id="e-rbw"><label>${t('reimb')}</label><div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="e-rb" ${x.reimbursed ? 'checked' : ''}>${t('rb_done_q')}</label><input class="inp" id="e-rbk" inputmode="decimal" style="width:170px" placeholder="${t('reimb_krw')}" value="${x.reimbKrw ?? ''}"></div><div class="hint">${t('reimb_hint')}</div></div>
     <div class="field"><label>${t('receipt')}</label><input class="inp" id="e-rcpt" value="${esc(x.receipt || '')}" placeholder="${t('receipt_ph')}"></div>
@@ -2058,14 +2345,15 @@ function expenseModal(x, pre = {}) {
   el.addEventListener('chipchange', vis); vis();
   const collect = () => { const date = $('#e-date', el).value || null; const cur = chipVal(el, 'e-cur');
     return { name: $('#e-name', el).value.trim(), amount: C.parseAmount($('#e-amt', el).value), currency: cur, category: chipVal(el, 'e-cat'), paidBy: chipVal(el, 'e-by'), date,
-      reportMonth: $('#e-month', el).value || (date ? date.slice(0, 7) : x.reportMonth), fx: cur === 'CNY' ? C.parseAmount($('#e-fx', el).value) : null,
+      reportMonth: $('#e-month', el).value || (date ? null : (x.reportMonth || today().slice(0, 7))), apptId: x.apptId || null, fx: cur === 'CNY' ? C.parseAmount($('#e-fx', el).value) : null,
       reimbursed: $('#e-rb', el).checked, reimbKrw: C.parseAmount($('#e-rbk', el).value), campaignId: $('#e-camp', el).value || null, receipt: $('#e-rcpt', el).value.trim(), notes: $('#e-notes', el).value.trim() }; };
-  $('#e-save', el).onclick = async () => { const d = collect(); if (!d.name || d.amount === null) return toast(t('exp_need'), 'bad');
+  guard($('#e-save', el), async () => { const d = collect(); if (!d.name || d.amount === null) return toast(t('exp_need'), 'bad');
     savePref('lastExp', { currency: d.currency, category: d.category, paidBy: d.paidBy });
-    try { await put('expenses', editing ? x.id : uid('e'), editing ? d : { ...d, flags: [], source: 'app' }, { replace: !editing }); m.close(); toast(t('toast_saved')); } catch {} };
+    await put('expenses', eid, editing ? d : { ...d, flags: [], source: 'app' }, { replace: !editing }); m.close(); toast(t('toast_saved')); });
   if (editing) {
-    $('#e-del', el).onclick = async () => { if (await confirmBox(t('del_exp_title'), esc(x.name), t('delete'), true)) { await del('expenses', x.id); m.close(); toast(t('toast_deleted')); } };
-    $('#e-dup', el).onclick = async () => { const d = collect(); await put('expenses', uid('e'), { ...d, date: today(), reportMonth: today().slice(0, 7), reimbursed: false, reimbKrw: null, flags: [], source: 'app' }, { replace: true }); m.close(); toast(t('toast_dup')); };
+    guard($('#e-del', el), async () => { if (await confirmBox(t('del_exp_title'), esc(x.name), t('delete'), true)) { await del('expenses', x.id); m.close(); toast(t('toast_deleted_undo')); } });
+    const dupId = uid('e');
+    guard($('#e-dup', el), async () => { const d = collect(); await put('expenses', dupId, { ...d, date: today(), reportMonth: null, apptId: null, reimbursed: false, reimbKrw: null, flags: [], source: 'app' }, { replace: true }); m.close(); toast(t('toast_dup')); });
   }
 }
 
@@ -2115,7 +2403,7 @@ VIEWS_R.finance = () => {
     </div>
     <div class="card"><h3>${t('fx_rates')}<span class="sp"></span><button class="btn sm" data-act="fx-add">+ ${t('add')}</button></h3>
       <p class="hint" style="margin-top:-6px">${t('fx_hint')}</p>
-      ${fxs.length ? `<div class="list">${fxs.map(x => `<div class="it" data-act="fx-edit" data-id="${x.id}"><div class="mn"><div class="b">1 CNY = ₩${x.rate}</div><div class="small muted">${fmtDate(x.date)} · ${esc(x.source || '')}</div></div></div>`).join('')}</div>` : `<div class="hint">${t('fx_empty')}</div>`}
+      ${fxs.length ? `<div class="list">${(UI.fxAll ? fxs : fxs.slice(0, 6)).map(x => `<div class="it" data-act="fx-edit" data-id="${x.id}"><div class="mn"><div class="b">1 CNY = ₩${x.rate}</div><div class="small muted">${fmtDate(x.date)} · ${esc(x.source || '')}</div></div></div>`).join('')}</div>${fxs.length > 6 ? `<button class="btn sm ghost" data-act="fx-all">${UI.fxAll ? t('td_less') : t('fx_show_all', { n: fxs.length })}</button>` : ''}` : `<div class="hint">${t('fx_empty')}</div>`}
     </div>
   </div>
   <div class="card" style="margin-top:14px"><h3>${t('moim_title')}<span class="sp"></span><input type="month" class="inp" style="width:auto" id="fin-month" value="${mo}"></h3>
@@ -2152,6 +2440,7 @@ document.addEventListener('change', async e => {
   if (e.target.id === 'split-range') await put('config', 'main', { splitPct: Number(e.target.value) });
   if (e.target.id === 'split-who') await put('config', 'main', { splitWho: e.target.value });
 });
+ACT['fx-all'] = () => { UI.fxAll = !UI.fxAll; render(); };
 ACT['fx-add'] = () => fxModal(); ACT['fx-edit'] = el => fxModal(S.data.fx[el.dataset.id]);
 function fxModal(x) {
   const editing = !!x; x = x || { date: today(), rate: '', source: '' };
@@ -2159,9 +2448,10 @@ function fxModal(x) {
   <div class="fgrid"><div class="field"><label>${t('date')}</label><input type="date" class="inp" id="fx-d" value="${x.date}"></div><div class="field"><label>₩ / ¥1</label><input class="inp" id="fx-r" inputmode="decimal" value="${x.rate}" placeholder="200.24"></div></div>
   <div class="field"><label>${t('source_l')}</label><input class="inp" id="fx-s" value="${esc(x.source)}" placeholder="${t('fx_src_ph')}"></div></div>
   <footer>${editing ? `<button class="btn danger" id="fx-del">${t('delete')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="fx-save">${t('save')}</button></footer>`);
-  $('#fx-save', m.el).onclick = async () => { const rate = C.parseAmount($('#fx-r', m.el).value); if (!rate) return toast(t('amount_needed'), 'bad');
-    await put('fx', editing ? x.id : uid('fx'), { date: $('#fx-d', m.el).value, rate, source: $('#fx-s', m.el).value.trim() }, { replace: !editing }); m.close(); };
-  if (editing) $('#fx-del', m.el).onclick = async () => { if (await confirmBox(t('delete'), '', t('delete'), true)) { await del('fx', x.id); m.close(); } };
+  const fxId = editing ? x.id : uid('fx');
+  guard($('#fx-save', m.el), async () => { const rate = C.parseAmount($('#fx-r', m.el).value); if (!rate) return toast(t('amount_needed'), 'bad');
+    await put('fx', fxId, { date: $('#fx-d', m.el).value, rate, source: $('#fx-s', m.el).value.trim() }, { replace: !editing }); m.close(); });
+  if (editing) guard($('#fx-del', m.el), async () => { if (await confirmBox(t('delete'), '', t('delete'), true)) { await del('fx', x.id); m.close(); } });
 }
 ACT['month-edit'] = el => {
   const mo = el.dataset.m; const x = list('months').find(r => r.month === mo) || { month: mo }; const st = settings();
@@ -2170,22 +2460,24 @@ ACT['month-edit'] = el => {
     ${f('moimStart', t('moim_start'))}${f('moimEnd', t('moim_end'))}${f('youWithdrawn', t('withdrawn', { n: esc(st.youName) }))}${f('seoheeWithdrawn', t('withdrawn', { n: esc(st.partnerName) }))}
     <div class="field full"><label>${t('notes')}</label><input class="inp" data-mf="notes" value="${esc(x.notes || '')}"></div></div></div>
     <footer><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="mo-save">${t('save')}</button></footer>`);
-  $('#mo-save', m.el).onclick = async () => { const d = { month: mo }; $$('[data-mf]', m.el).forEach(i => d[i.dataset.mf] = i.dataset.mf === 'notes' ? i.value.trim() : C.parseAmount(i.value));
-    await put('months', x.id || 'm-' + mo, d, { replace: !x.id }); m.close(); toast(t('toast_saved')); };
+  guard($('#mo-save', m.el), async () => { const d = { month: mo }; $$('[data-mf]', m.el).forEach(i => d[i.dataset.mf] = i.dataset.mf === 'notes' ? i.value.trim() : C.parseAmount(i.value));
+    await put('months', x.id || 'm-' + mo, d, { replace: !x.id }); m.close(); toast(t('toast_saved')); });
 };
 
 /* ---------- Reports: monthly table, export, backup, import ---------- */
 VIEWS_R.reports = () => {
   const ms = []; const now = today().slice(0, 7); const [y, mo] = now.split('-').map(Number);
   for (let i = 11; i >= 0; i--) ms.push(new Date(Date.UTC(y, mo - 1 - i, 1)).toISOString().slice(0, 7));
-  const rows = ms.reverse().map(mm => { const r = C.periodRange('month', mm + '-01'); return [mm, metrics(r)]; });
+  const rows = ms.reverse().map(mm => { const r = C.periodRange('month', mm + '-01'); return [mm, metrics(r, { allTime: false })]; });
   return `<div class="card"><h3>${t('rep_monthly')}</h3><div class="tbl-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th style="cursor:default">${t('month')}</th><th class="num" style="cursor:default">${t('k_contracted')}</th><th class="num" style="cursor:default">${t('k_cash')}</th><th class="num hide-m" style="cursor:default">${t('k_deposits')}</th><th class="num" style="cursor:default">${t('k_expenses')}</th><th class="num" style="cursor:default">${t('k_net')}</th><th class="num hide-m" style="cursor:default">${t('land_landed')}</th></tr></thead><tbody>
     ${rows.map(([mm, m]) => `<tr style="cursor:pointer" data-act="rep-month" data-m="${mm}"><td class="nowrap">${fmtMonth(mm)}</td><td class="num">${multi(m.contracted, { sep: '<br>', zero: '<span class="faint">—</span>' })}${m.unknownFeeN ? `<div class="small flag">+${m.unknownFeeN} ?</div>` : ''}</td><td class="num">${multi(m.cash, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num hide-m">${multi(m.deposits, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num">${multi(m.expenses, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num b">${multi(m.net, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num hide-m">${m.landedKrw ? F(m.landedKrw, 'KRW') : '<span class="faint">—</span>'}</td></tr>`).join('')}
     </tbody></table></div><p class="hint">${t('rep_hint')}</p></div>
   <div class="grid g3 stackm" style="margin-top:14px">
     <div class="card"><h3>${t('export_csv')}</h3><div class="stack">${['campaigns', 'payments', 'expenses', 'transfers', 'months'].map(k => `<button class="btn" data-act="csv" data-k="${k}">⬇ ${t('exp_' + k)}</button>`).join('')}</div><p class="hint">${t('csv_hint')}</p></div>
     <div class="card"><h3>${t('backup')}</h3><div class="stack"><button class="btn primary" data-act="backup">⬇ ${t('backup_dl')}</button>
-      <label class="btn" style="justify-content:center">⬆ ${t('restore')}<input type="file" accept=".json,application/json" id="restore-file" hidden></label></div><p class="hint">${t('backup_hint')}</p></div>
+      <label class="btn" style="justify-content:center">⬆ ${t('restore')}<input type="file" accept=".json,application/json" id="restore-file" hidden></label>
+      <button class="btn" data-act="trash-open">🗑 ${t('trash_title')}${trashGroups().length ? ` <span class="pill">${trashGroups().length}</span>` : ''}</button></div>
+      <p class="hint"><b>${(() => { const lb = settings().lastBackupAt; if (!lb) return t('backup_never'); const n = C.daysBetween(lb.slice(0, 10), today()); return t('backup_last', { d: n <= 0 ? t('today') : t('days_ago', { n }) }); })()}</b> · ${t('backup_auto_note')}</p></div>
     <div class="card"><h3>${t('import_notion')}</h3><div class="stack">
       <label class="btn" style="justify-content:center">⬆ Ads CSV<input type="file" accept=".csv,text/csv" id="imp-ads" hidden></label>
       <label class="btn" style="justify-content:center">⬆ Expenses CSV<input type="file" accept=".csv,text/csv" id="imp-exp" hidden></label></div><p class="hint">${t('import_hint')}</p></div>
@@ -2211,7 +2503,40 @@ ACT.csv = el => {
   if (k === 'expenses') rows = rows.map(e => ({ ...e, approxKrw: expenseKRW(e).krw, campaign: S.data.campaigns[e.campaignId]?.brand || '', flags: flagsOf(e).join('; ') }));
   offerFile(`hippo-${k}-${today()}.csv`, C.toCSV(rows, CSV_COLS[k]));
 };
-ACT.backup = () => offerFile(`hippo-backup-${today()}.json`, JSON.stringify({ app: '🤖🦛 Inc. Studio', version: 1, exportedAt: new Date().toISOString(), data: S.data, config: S.config }, null, 1));
+ACT.backup = async () => {
+  const ok = await offerFile(`hippo-backup-${today()}.json`, JSON.stringify({ app: '🤖🦛 Inc. Studio', version: 1, exportedAt: new Date().toISOString(), data: S.data, config: Object.fromEntries(Object.entries(S.config).filter(([k]) => !k.startsWith('trash-'))) }, null, 1));
+  if (ok !== false && S.mode === 'cloud') put('config', 'main', { lastBackupAt: new Date().toISOString() }, { silent: true }).catch(() => {}); // remembered for both of you
+};
+
+/* ---------- Recently deleted (kept 30 days) ---------- */
+const trashDocs = () => Object.entries(S.config).filter(([k, v]) => k.startsWith('trash-') && v && v.coll && v.doc).map(([k, v]) => ({ ...v, id: k }));
+function trashGroups() { // a campaign and the payments deleted with it come back together
+  const g = {}; for (const x of trashDocs()) if (x.coll !== 'transfers') (g[x.batch || x.id] = g[x.batch || x.id] || []).push(x); // bank transfers come back with their payments
+  return Object.entries(g).map(([key, items]) => ({ key, items, main: items.find(i => i.coll === 'campaigns') || items[0], at: items.map(i => i.deletedAt || '').sort().pop() })).sort((a, b) => b.at > a.at ? 1 : -1);
+}
+function trashLabel(x) { const d = x.doc || {};
+  return x.coll === 'campaigns' ? '🎬 ' + (d.brand || '?') : x.coll === 'payments' ? `💰 ${F(Number(d.amount), d.currency)}${x.ctx ? ' — ' + x.ctx : ''}` : x.coll === 'expenses' ? `🧾 ${d.name || '?'} · ${F(Number(d.amount), d.currency)}`
+    : x.coll === 'appts' ? apptLabel(d) : x.coll === 'miles' ? `🎫 ${Number(d.amount || 0).toLocaleString()} ${t('mi_unit')}` : x.coll === 'transfers' ? `🏦 ${F(Number(d.cnyTotal), 'CNY')} → ${F(Number(d.krwReceived), 'KRW')}` : x.coll === 'months' ? '📅 ' + (d.month || '') : x.coll === 'fx' ? `💱 ${d.date || ''} · ₩${d.rate}` : x.coll; }
+ACT['trash-open'] = () => {
+  const gs = trashGroups();
+  modal(`<header><h2>🗑 ${t('trash_title')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
+  <div class="body"><p class="hint" style="margin:0">${t('trash_hint')}</p>
+    ${gs.length ? `<div class="tdlist">${gs.map(g => `<div class="td-it"><div class="mn"><b>${esc(trashLabel(g.main))}</b><div class="small muted">${g.at ? new Date(g.at).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}${g.items.length > 1 ? ' · ' + t('trash_with', { n: g.items.length - 1 }) : ''}</div></div><button class="btn sm" data-act="trash-restore" data-k="${esc(g.key)}">${t('trash_restore')}</button></div>`).join('')}</div>` : `<div class="empty small">${t('trash_empty')}</div>`}
+  </div>`, { plain: true });
+};
+ACT['trash-restore'] = async el => {
+  if (el.dataset.busy) return; const g = trashGroups().find(x => x.key === el.dataset.k); if (!g) return;
+  el.dataset.busy = '1'; el.classList.add('busy');
+  try { for (const x of g.items) { await put(x.coll, x.docId, x.doc, { replace: true }); await del('config', x.id); }
+    for (const x of g.items.filter(i => i.coll === 'payments' && i.doc.transferId)) { // a payment that had landed goes back into its bank transfer
+      const tid = x.doc.transferId; let tr = S.data.transfers[tid];
+      if (!tr) { const old = trashDocs().find(d => d.coll === 'transfers' && d.docId === tid); if (old) { await put('transfers', tid, old.doc, { replace: true }); await del('config', old.id); tr = S.data.transfers[tid]; } }
+      if (tr) { await put('transfers', tid, { paymentIds: [...new Set([...(tr.paymentIds || []), x.docId])] }); await syncTransfer(tid); }
+      else await put('payments', x.docId, { landStatus: 'transit', transferId: null, landKrw: null, landDate: null });
+    }
+    for (const x of g.items.filter(i => i.coll === 'campaigns' && i.kids)) for (const k of x.kids) { const kid = S.data.campaigns[k]; if (kid && !kid.packageOf && C.num(kid.fee) === null) await put('campaigns', k, { packageOf: x.docId }); } // package links return too
+    toast(t('trash_restored')); $$('.scrim').forEach(x => x._hardClose && x._hardClose()); ACT['trash-open'](); } catch {}
+};
 document.addEventListener('change', async e => {
   if (e.target.id === 'restore-file' && e.target.files[0]) {
     let j; try { j = JSON.parse(await e.target.files[0].text()); } catch { return toast(t('bad_file'), 'bad'); }
@@ -2274,12 +2599,12 @@ VIEWS_R.setup = () => {
       <div>${t('can_write')}: <b>${S.canWrite === true ? t('yes') : S.canWrite === false ? t('no') : t('not_told')}</b></div>
       <p class="hint">${t('sharing_hint')}</p></div></div>
     <div class="card"><h3>${t('business')}</h3><div class="fgrid">
-      <div class="field"><label>${t('you_name')}</label><input class="inp" data-sf="youName" value="${esc(st.youName)}"></div>
-      <div class="field"><label>${t('partner_name')}</label><input class="inp" data-sf="partnerName" value="${esc(st.partnerName)}"></div>
-      <div class="field"><label>${t('def_dep')}</label><input class="inp" data-sf="defaultDepositPct" inputmode="decimal" value="${st.defaultDepositPct}"></div>
-      <div class="field"><label>${t('def_terms')}</label><select class="inp" data-sf="defaultTerms">${['7', '15', '30', '60', 'none'].map(v => `<option ${st.defaultTerms === v ? 'selected' : ''} value="${v}">${v === 'none' ? t('terms_none') : v + 'd'}</option>`).join('')}</select></div>
-      <div class="field full"><label>${t('accounts')}</label><input class="inp" data-sf="accounts" value="${esc(st.accounts.join(', '))}" placeholder="${t('accounts_ph')}"></div>
-      <div class="field full"><label>${t('platforms')}</label><input class="inp" data-sf="platforms" value="${esc(st.platforms.join(', '))}"></div>
+      <div class="field"><label>${t('you_name')}</label><input class="inp" id="sf-youName" data-draft="sf-youName" data-sf="youName" value="${esc(draft('sf-youName', st.youName))}"></div>
+      <div class="field"><label>${t('partner_name')}</label><input class="inp" id="sf-partnerName" data-draft="sf-partnerName" data-sf="partnerName" value="${esc(draft('sf-partnerName', st.partnerName))}"></div>
+      <div class="field"><label>${t('def_dep')}</label><input class="inp" id="sf-defaultDepositPct" data-draft="sf-defaultDepositPct" data-sf="defaultDepositPct" inputmode="decimal" value="${esc(draft('sf-defaultDepositPct', st.defaultDepositPct))}"></div>
+      <div class="field"><label>${t('def_terms')}</label><select class="inp" id="sf-defaultTerms" data-draft="sf-defaultTerms" data-sf="defaultTerms">${['7', '15', '30', '60', 'none'].map(v => `<option ${draft('sf-defaultTerms', st.defaultTerms) === v ? 'selected' : ''} value="${v}">${v === 'none' ? t('terms_none') : v + 'd'}</option>`).join('')}</select></div>
+      <div class="field full"><label>${t('accounts')}</label><input class="inp" id="sf-accounts" data-draft="sf-accounts" data-sf="accounts" value="${esc(draft('sf-accounts', st.accounts.join(', ')))}" placeholder="${t('accounts_ph')}"></div>
+      <div class="field full"><label>${t('platforms')}</label><input class="inp" id="sf-platforms" data-draft="sf-platforms" data-sf="platforms" value="${esc(draft('sf-platforms', st.platforms.join(', ')))}"></div>
     </div><div class="row" style="margin-top:10px"><button class="btn primary" data-act="save-settings">${t('save')}</button></div></div>
     <div class="card"><h3>${t('migration')}</h3>${mig ? `<details><summary class="small muted" style="cursor:pointer">${t('mig_archived')}</summary><div class="stack small" style="margin-top:8px">
       <div>${t('mig_when', { d: new Date(mig.at).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US') })}</div>
@@ -2295,7 +2620,8 @@ ACT['set-lang'] = el => { LANG = el.dataset.v; savePref('lang', LANG); render();
 ACT['tr-show'] = el => { savePref('showOriginal', el.dataset.v === 'orig'); render(); };
 ACT['set-theme'] = el => { savePref('theme', el.dataset.v); render(); };
 ACT['save-settings'] = async () => { const d = {}; $$('[data-sf]').forEach(i => { const k = i.dataset.sf; d[k] = ['accounts', 'platforms'].includes(k) ? i.value.split(',').map(s => s.trim()).filter(Boolean) : k === 'defaultDepositPct' ? C.parseAmount(i.value) : i.value.trim(); });
-  await put('config', 'main', d); toast(t('toast_saved')); };
+  if (ACT._savingSettings) return; ACT._savingSettings = true;
+  try { await put('config', 'main', d); clearDrafts('sf-'); toast(t('toast_saved')); render(); } catch {} finally { ACT._savingSettings = false; } };
 
 /* ---------- Boot ---------- */
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => render());
@@ -2343,13 +2669,14 @@ function AUTH_GATE() {
       <div class="stack"><button class="btn primary" data-act="au-check">${t('au_check')}</button><button class="btn" data-act="au-signout">${t('au_signout')}</button></div>`;
   else if (AUTH.state === 'recovery') body = `<h2>${t('au_newpw')}</h2><form class="stack" id="au-form"><input class="inp" type="password" id="au-pw" autocomplete="new-password" placeholder="${t('au_pw2')}" minlength="8" required>
       <button class="btn primary" ${AUTH.busy ? 'disabled' : ''}>${t('au_newpw_save')}</button></form>`;
+  else if (AUTH.mode === 'forgot') body = `<h2>${t('au_forgot')}</h2><p class="muted">${t('au_forgot_help')}</p><div class="stack"><a class="btn primary" style="justify-content:center;text-decoration:none" href="#" data-act="au-mode" data-v="signin">${t('au_to_signin')}</a></div>`;
   else {
     const m = AUTH.mode;
-    body = `<h2>${m === 'signup' ? t('au_signup') : m === 'forgot' ? t('au_forgot') : t('au_title')}</h2><p class="muted small">${t('au_sub')}</p>
+    body = `<h2>${m === 'signup' ? t('au_signup') : t('au_title')}</h2><p class="muted small">${t('au_sub')}</p>
       <form class="stack" id="au-form">
         <div class="field"><label>${t('au_email')}</label><input class="inp" type="email" id="au-email" autocomplete="email" inputmode="email" required value="${esc(AUTH.email)}"></div>
-        ${m !== 'forgot' ? `<div class="field"><label>${t('au_pw')}</label><input class="inp" type="password" id="au-pw" autocomplete="${m === 'signup' ? 'new-password' : 'current-password'}" ${m === 'signup' ? `minlength="8" placeholder="${t('au_pw2')}"` : ''} required></div>` : ''}
-        <button class="btn primary" style="justify-content:center" ${AUTH.busy ? 'disabled' : ''}>${m === 'signup' ? t('au_signup') : m === 'forgot' ? t('au_reset') : t('au_signin')}</button>
+        <div class="field"><label>${t('au_pw')}</label><input class="inp" type="password" id="au-pw" autocomplete="${m === 'signup' ? 'new-password' : 'current-password'}" ${m === 'signup' ? `minlength="8" placeholder="${t('au_pw2')}"` : ''} required></div>
+        <button class="btn primary" style="justify-content:center" ${AUTH.busy ? 'disabled' : ''}>${m === 'signup' ? t('au_signup') : t('au_signin')}</button>
       </form>
       ${AUTH.err ? `<div class="issue bad">${esc(AUTH.err)}</div>` : ''}${AUTH.msg ? `<div class="issue ok">${esc(AUTH.msg)}</div>` : ''}
       <div class="stack small" style="margin-top:6px">
@@ -2363,7 +2690,12 @@ function AUTH_GATE() {
   return true;
 }
 ACT['au-mode'] = el => { AUTH.mode = el.dataset.v; AUTH.err = ''; AUTH.msg = ''; render(); };
-ACT['au-signout'] = async () => { await sbc().auth.signOut(); location.reload(); };
+ACT['au-signout'] = async () => { // also works with no connection: the login and the saved copy are removed from this device either way
+  AUTH.state = 'checking'; dropCache(); let err = null;
+  try { const r = await sbc().auth.signOut(); err = r && r.error; } catch (e) { err = e; }
+  if (err) { try { localStorage.removeItem('hippo-auth'); } catch {} }
+  dropCache(); location.reload();
+};
 ACT['au-check'] = () => afterLogin();
 async function authSubmit() {
   const email = ($('#au-email')?.value || AUTH.email).trim().toLowerCase(); const pw = $('#au-pw')?.value || '';
@@ -2375,11 +2707,10 @@ async function authSubmit() {
     else if (AUTH.mode === 'signup') {
       r = await a.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + location.pathname } });
       if (!r.error) { AUTH.msg = t('au_created'); if (!r.data.session) r = await a.signInWithPassword({ email, password: pw }); }
-    } else { r = await a.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (!r.error) AUTH.msg = t('au_reset_sent'); }
+    }
   } catch (e) { r = { error: { message: navigator.onLine ? (e.message || String(e)) : t('au_offline') } }; }
   AUTH.busy = false;
   if (r && r.error) { AUTH.msg = ''; AUTH.err = /not confirmed/i.test(r.error.message) ? t('au_unconfirmed') : r.error.message; if (/not confirmed/i.test(r.error.message)) AUTH.mode = 'signin'; render(); return; }
-  if (AUTH.mode === 'forgot') { render(); return; }
   afterLogin();
 }
 
@@ -2389,12 +2720,13 @@ function makeDB() {
   const client = sbc();
   const coll = name => ({
     onSnapshot(next, onErr) {
-      const st = LIVE[name] = { map: new Map(), emit: null };
+      const st = LIVE[name] = { map: new Map(), emit: null, failed: false, tries: 0 };
       st.emit = () => next({ docs: [...st.map].map(([id, d]) => ({ id, exists: true, data: () => d, metadata: { fromCache: false, hasPendingWrites: false } })), metadata: { fromCache: false, hasPendingWrites: false } });
       st.load = async () => {
         const { data, error } = await client.from(name).select('id,data');
-        if (error) { onErr && onErr({ code: 'unavailable', message: error.message }); return; }
-        st.map = new Map(data.map(r => [r.id, r.data])); st.emit();
+        if (error) { st.failed = true; onErr && onErr({ code: 'unavailable', message: error.message });
+          clearTimeout(st.retry); if (st.tries < 6) st.retry = setTimeout(st.load, Math.min(30000, 3000 * 2 ** st.tries++)); return; }
+        st.failed = false; st.tries = 0; clearTimeout(st.retry); st.map = new Map(data.map(r => [r.id, r.data])); st.emit();
       };
       st.load();
       client.channel('rt-' + name).on('postgres_changes', { event: '*', schema: 'public', table: name }, p => {
@@ -2417,63 +2749,125 @@ function makeDB() {
   });
   return { collection: coll, doc: p => coll(p.split('/')[0]).doc(p.split('/')[1]) };
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && AUTH.state === 'ok') Object.values(LIVE).forEach(s => s.load && s.load()); });
-window.addEventListener('online', () => { if (AUTH.state === 'ok') Object.values(LIVE).forEach(s => s.load && s.load()); });
+const reloadAll = () => { if (AUTH.state !== 'ok') return; if (S.mode === 'offline') return goOnline(); Object.values(LIVE).forEach(s => { s.tries = 0; s.load && s.load(); }); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reloadAll(); });
+window.addEventListener('online', reloadAll);
 
 /* ---------- boot ---------- */
+var CACHE_KEY = 'hippo-cache-v1';
+const isNetErr = e => !!e && (!navigator.onLine || /fetch|network|load failed|timed? ?out|retryable/i.test(String((e && (e.message || e.name)) || e)));
+const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch { return null; } };
+function saveCache() { // the last synced copy stays on this device so the app can be read without a connection
+  if (S.mode !== 'cloud' || !S.me || AUTH.state !== 'ok') return;
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: new Date().toISOString(), uid: S.me.id, email: S.me.email, role: S.me.role, members: MEMBERS, data: S.data, config: S.config })); } catch {}
+}
+var cacheTimer = null; const queueCache = () => { if (cacheTimer) return; cacheTimer = setTimeout(() => { cacheTimer = null; saveCache(); }, 1500); }; // at most once every 1.5 s, and always after the last change
+window.addEventListener('pagehide', saveCache); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveCache(); });
+function enterOffline(user) {
+  const c = readCache(); if (!c || !c.uid || (user && user.id !== c.uid)) return false;
+  COLLS.forEach(k => { S.data[k] = (c.data && c.data[k]) || {}; S.loaded.add(k); }); S.config = c.config || {}; MEMBERS = c.members || [];
+  S.me = { id: c.uid, name: (c.email || '').split('@')[0], email: c.email, role: c.role, isOwner: c.role === 'owner', canEdit: false };
+  S.readOnly = true; S.canWrite = false; S.mode = 'offline'; S.cacheAt = c.at; AUTH.email = c.email; AUTH.state = 'ok'; render();
+  return true;
+}
+function leaveOffline() { // back to an empty, signed-out state (nothing from the saved copy stays in memory)
+  if (S.mode !== 'offline') return;
+  COLLS.forEach(k => { S.data[k] = {}; }); S.config = {}; S.loaded.clear(); MEMBERS = []; S.me = null; S.mode = 'connecting'; S.readOnly = false; S.canWrite = null; S.cacheAt = null;
+}
+const dropCache = () => { try { localStorage.removeItem(CACHE_KEY); } catch {} };
+const hasStoredLogin = () => { try { return !!localStorage.getItem('hippo-auth'); } catch { return false; } };
+function goOnline() { if (S.mode !== 'offline' || goOnline.busy) return; goOnline.busy = true; afterLogin().finally(() => { goOnline.busy = false; }); }
+ACT['go-online'] = () => { toast(t('retrying')); goOnline(); };
+async function memberRows() {
+  let r = await sbc().from('allowed_emails').select('email, role').order('added_at');
+  if (r.error && /role/.test(r.error.message || '')) r = await sbc().from('allowed_emails').select('email').order('added_at');
+  return r;
+}
 async function initStore() {
   const a = sbc().auth;
-  a.onAuthStateChange((ev, session) => {
+  a.onAuthStateChange((ev) => {
     if (ev === 'PASSWORD_RECOVERY') { AUTH.state = 'recovery'; render(); }
-    if (ev === 'SIGNED_OUT') { AUTH.state = 'signedOut'; render(); }
+    if (ev === 'SIGNED_OUT') { dropCache(); leaveOffline(); AUTH.state = 'signedOut'; render(); }
   });
-  const { data } = await a.getSession();
-  if (!data.session) { AUTH.state = AUTH.state === 'recovery' ? 'recovery' : 'signedOut'; render(); return; }
   if (AUTH.state !== 'recovery') afterLogin();
 }
 var STARTED = false;
 async function afterLogin() {
-  const { data: { user } } = await sbc().auth.getUser();
-  if (!user) { AUTH.state = 'signedOut'; render(); return; }
+  // No connection, or a very slow one, on opening: show the copy saved on this device straight away and keep trying quietly
+  let early = null;
+  if (!STARTED && AUTH.state === 'checking' && S.mode !== 'offline' && hasStoredLogin() && readCache()) {
+    if (navigator.onLine === false) enterOffline(null);
+    else early = setTimeout(() => { if (!STARTED && AUTH.state === 'checking') enterOffline(null); }, 4000);
+  }
+  let user = null, sessErr = null;
+  try { const { data, error } = await sbc().auth.getSession(); user = data && data.session && data.session.user; sessErr = error; } catch (e) { sessErr = e; }
+  clearTimeout(early);
+  if (!user) { // no usable login: either really signed out, or it couldn't be renewed without a connection
+    if (sessErr && isNetErr(sessErr) && enterOffline(null)) return;
+    if (!sessErr) dropCache();
+    leaveOffline();
+    if (AUTH.state !== 'recovery') { AUTH.state = 'signedOut'; render(); } return;
+  }
   AUTH.email = user.email;
-  const { data: rows, error } = await sbc().from('allowed_emails').select('email');
-  if (error || !rows || !rows.length) { AUTH.state = 'notMember'; render(); return; }
-  MEMBERS = rows.map(r => r.email);
+  let rows = null, error = null;
+  try { const r = await memberRows(); rows = r.data; error = r.error; } catch (e) { error = e; }
+  if (error && isNetErr(error)) { if (enterOffline(user)) return; leaveOffline(); AUTH.state = 'signedOut'; AUTH.err = t('au_offline'); render(); return; }
+  if (error || !rows || !rows.length) { if (!error) dropCache(); leaveOffline(); AUTH.state = 'notMember'; render(); return; }
+  MEMBERS = rows.map(r => ({ email: r.email, role: r.role || 'member' }));
+  const mine = MEMBERS.find(m => m.email.toLowerCase() === user.email.toLowerCase());
   AUTH.state = 'ok';
-  S.me = { id: user.id, name: user.email.split('@')[0], email: user.email, isOwner: true, canEdit: true };
-  S.canWrite = true;
-  if (STARTED) { render(); return; }
+  S.me = { id: user.id, name: user.email.split('@')[0], email: user.email, role: mine ? mine.role : 'member', isOwner: !!mine && mine.role === 'owner', canEdit: true };
+  S.canWrite = true; S.readOnly = false;
+  if (STARTED) { render(); Object.values(LIVE).forEach(x => { x.tries = 0; x.load && x.load(); }); return; } // signed in again on the same page: refresh everything
   STARTED = true; S.mode = 'connecting'; render();
   DB = makeDB();
   const timer = setTimeout(() => { if (S.mode === 'connecting') { S.mode = 'timeout'; render(); } }, 10000);
-  let n = 0; const total = COLLS.length + 1; const done = () => { if (++n === total) { clearTimeout(timer); S.mode = 'cloud'; schedule(); setTimeout(translateBacklog, 1500); } };
+  let n = 0; const total = COLLS.length + 1;
+  const done = () => { if (++n === total) { clearTimeout(timer); S.mode = 'cloud'; schedule(); queueCache(); setTimeout(translateBacklog, 1500); setTimeout(() => { purgeTrash(); ensureLiveFx(); autoSaveFx(); }, 2500); } };
+  const stale = () => { S.stale = Object.values(LIVE).some(x => x.failed); };
   COLLS.forEach(c => { let first = true; DB.collection(c).onSnapshot(snap => {
-    const o = {}; snap.docs.forEach(d => { o[d.id] = { ...d.data(), id: d.id }; }); S.data[c] = o; if (first) { first = false; S.loaded.add(c); done(); } onRemoteChange(c); schedule();
-  }, () => { S.stale = true; schedule(); }); });
+    const o = {}; snap.docs.forEach(d => { o[d.id] = { ...d.data(), id: d.id }; }); S.data[c] = o; if (first) { first = false; S.loaded.add(c); done(); } stale(); onRemoteChange(c); schedule(); queueCache();
+  }, () => { stale(); schedule(); }); });
   let cf = true;
-  DB.collection('config').onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S.config = o; if (cf) { cf = false; done(); } schedule(); }, () => {});
+  DB.collection('config').onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S.config = o; if (cf) { cf = false; done(); } stale(); onRemoteChange('config'); schedule(); queueCache(); }, () => { stale(); schedule(); });
 }
 
 /* ---------- partners (allowed emails) in Settings ---------- */
-var MEMBERS = [];
-async function loadMembers() { const { data } = await sbc().from('allowed_emails').select('email').order('added_at'); if (data) { MEMBERS = data.map(r => r.email); schedule(); } }
+var MEMBERS = []; // [{ email, role }]
+async function loadMembers() { const { data } = await memberRows(); if (data) { MEMBERS = data.map(r => ({ email: r.email, role: r.role || 'member' })); schedule(); } }
 const _setup = VIEWS_R.setup;
-VIEWS_R.setup = () => _setup() + `<div class="card" style="margin-top:14px"><h3>👥 ${t('members')}</h3><p class="hint" style="margin-top:-6px">${t('members_hint')}</p>
-  <div class="list">${MEMBERS.map(e => `<div class="it" style="cursor:default"><div class="mn"><div class="b">${esc(e)}</div>${e.toLowerCase() === (S.me?.email || '').toLowerCase() ? `<div class="small muted">${t('m_you')}</div>` : ''}</div>${e.toLowerCase() !== (S.me?.email || '').toLowerCase() ? `<button class="btn sm danger" data-act="m-remove" data-e="${esc(e)}">${t('m_remove')}</button>` : ''}</div>`).join('')}</div>
-  <form class="row" id="m-form" style="margin-top:10px"><input class="inp" style="flex:1;min-width:200px" type="email" id="m-email" placeholder="${t('m_email_ph')}" required><button class="btn primary">${t('m_add')}</button></form>
+VIEWS_R.setup = () => { const me = (S.me?.email || '').toLowerCase(); const off = S.mode === 'offline';
+  return _setup() + `<div class="card" style="margin-top:14px"><h3>👥 ${t('members')}</h3><p class="hint" style="margin-top:-6px">${t('members_hint')}</p>
+  <div class="list">${MEMBERS.map(m => { const mine = m.email.toLowerCase() === me;
+    return `<div class="it" style="cursor:default;flex-wrap:wrap"><div class="mn" style="flex:1 1 220px"><div class="b">${esc(m.email)}</div><div class="small muted">${[mine ? t('m_you') : '', m.role === 'owner' ? t('owner') : ''].filter(Boolean).join(' · ')}</div></div>
+      ${!mine && !off && S.me?.isOwner && m.role !== 'owner' ? `<button class="btn sm" data-act="m-reset" data-e="${esc(m.email)}">🔑 ${t('pw_reset_btn')}</button>` : ''}
+      ${!mine && !off && m.role !== 'owner' ? `<button class="btn sm danger" data-act="m-remove" data-e="${esc(m.email)}">${t('m_remove')}</button>` : ''}</div>`; }).join('')}</div>
+  ${off ? '' : `<form class="row" id="m-form" style="margin-top:10px"><input class="inp" style="flex:1;min-width:200px" type="email" id="m-email" data-draft="m-email" value="${esc(draft('m-email', ''))}" placeholder="${t('m_email_ph')}" required><button class="btn primary">${t('m_add')}</button></form>`}
   <div class="row" style="margin-top:14px"><button class="btn" data-act="au-signout">${t('au_signout')}</button><span class="hint">${esc(S.me?.email || '')}</span></div>
-  <div class="issue" style="margin-top:12px"><b>📱</b><div><b>${t('install_title')}</b><br>${t('install_steps')}</div></div></div>`;
-AFTER.push(() => {});
+  <div class="issue" style="margin-top:12px"><b>📱</b><div><b>${t('install_title')}</b><br>${t('install_steps')}</div></div></div>
+  ${off ? '' : `<div class="card" style="margin-top:14px"><h3>🔑 ${t('pw_title')}</h3><form class="row" id="pw-form"><input class="inp" style="flex:1;min-width:200px" type="password" id="pw-new" autocomplete="new-password" minlength="8" placeholder="${t('pw_new')}" required><button class="btn primary">${t('pw_save')}</button></form><p class="hint">${t('pw_hint')}</p></div>`}`; };
 document.addEventListener('submit', async e => {
-  if (e.target.id !== 'm-form') return; e.preventDefault();
-  const email = $('#m-email').value.trim().toLowerCase(); if (!email) return;
-  const { error } = await sbc().from('allowed_emails').insert({ email });
-  if (error) toast(error.message, 'bad'); else { toast(t('m_added')); loadMembers(); }
+  if (e.target.id === 'm-form') { e.preventDefault(); if (e.target.dataset.busy) return; e.target.dataset.busy = '1';
+    const email = $('#m-email').value.trim().toLowerCase();
+    try { if (email) { const { error } = await sbc().from('allowed_emails').insert({ email }); if (error) toast(error.message, 'bad'); else { clearDrafts('m-email'); toast(t('m_added')); await loadMembers(); } } } finally { delete e.target.dataset.busy; } }
+  if (e.target.id === 'pw-form') { e.preventDefault(); if (e.target.dataset.busy) return; const pw = $('#pw-new').value;
+    if (pw.length < 8) return toast(t('pw_short'), 'bad'); e.target.dataset.busy = '1';
+    try { const { error } = await sbc().auth.updateUser({ password: pw }); if (error) toast(/reauth/i.test(error.message || '') ? t('pw_reauth') : error.message, 'bad'); else { $('#pw-new').value = ''; toast(t('pw_changed')); } } catch (err) { toast(t('toast_savefail') + (err && err.message || ''), 'bad'); } finally { delete e.target.dataset.busy; } }
 });
 ACT['m-remove'] = async el => {
   if (!(await confirmBox(t('m_remove'), esc(el.dataset.e), t('m_remove'), true))) return;
   const { error } = await sbc().from('allowed_emails').delete().eq('email', el.dataset.e);
   if (error) toast(error.message, 'bad'); else { toast(t('m_removed')); loadMembers(); }
+};
+ACT['m-reset'] = async el => { // owner only (the database checks it too): a temporary password for a partner who is locked out
+  const e = el.dataset.e; if (!(await confirmBox(t('pw_reset_btn'), esc(t('pw_reset_q', { e })), t('pw_reset_btn'), true))) return;
+  if (el.dataset.busy) return; el.dataset.busy = '1';
+  try { const { data, error } = await sbc().rpc('reset_partner_password', { target_email: e });
+    if (error || !data) return toast((error && error.message) || t('toast_savefail'), 'bad');
+    modal(`<header><h2>🔑 ${esc(t('pw_reset_done', { e }))}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
+      <div class="body"><div class="cl-rows"><div class="cl-row" data-act="cl-copy" data-v="${esc(data)}"><span class="small muted">${t('au_pw')}</span><b style="font-family:ui-monospace,monospace;font-size:17px;letter-spacing:.04em">${esc(data)}</b><span class="small" style="color:var(--accent)">${t('copy')}</span></div></div><p class="hint">${t('pw_reset_tell')}</p></div>
+      <footer><button class="btn primary" data-close>${t('close')}</button></footer>`, { plain: true });
+  } finally { delete el.dataset.busy; }
 };
 const _setLang = ACT['set-lang']; ACT['set-lang'] = el => { _setLang(el); };
 window.addEventListener('hashchange', () => { if (location.hash === '#setup' && AUTH.state === 'ok') loadMembers(); });
@@ -2483,12 +2877,23 @@ async function offerFile(name, text) {
   try {
     const blob = new Blob([text], { type: name.endsWith('.csv') ? 'text/csv;charset=utf-8' : 'application/json' });
     const file = new File([blob], name, { type: blob.type });
-    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad/.test(navigator.userAgent)) { await navigator.share({ files: [file] }); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad/.test(navigator.userAgent)) { await navigator.share({ files: [file] }); return true; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); toast(t('toast_dl'));
-  } catch (e) { if (e && e.name !== 'AbortError') toast(t('toast_savefail'), 'bad'); }
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); toast(t('toast_dl')); return true;
+  } catch (e) { if (e && e.name !== 'AbortError') toast(t('toast_savefail'), 'bad'); return false; }
 }
 
+/* ---------- deleted records are kept for 30 days (Reports → Recently deleted) ---------- */
+var TRASHABLE = new Set(['campaigns', 'payments', 'expenses', 'appts', 'miles', 'transfers', 'months', 'fx']);
+var _baseDel = del;
+del = async function (coll, id, opt) {
+  const doc = TRASHABLE.has(coll) && DB && !S.readOnly && S.data[coll] && S.data[coll][id];
+  if (doc) { const copy = { ...doc }; delete copy.id;
+    const ctx = coll === 'payments' && S.data.campaigns[doc.campaignId] ? S.data.campaigns[doc.campaignId].brand : null;
+    try { await _rawPut('config', 'trash-' + uid('t'), { kind: 'trash', coll, docId: id, doc: copy, batch: (opt && opt.batch) || null, kids: (opt && opt.kids) || null, ctx, deletedAt: new Date().toISOString() }, { replace: true, silent: true }); } catch (e) { toast(t('toast_savefail'), 'bad'); throw e; } } // no safety copy, no delete
+  return _baseDel(coll, id);
+};
+function purgeTrash() { const cut = Date.now() - 30 * 864e5; for (const [k, v] of Object.entries(S.config || {})) if (k.startsWith('trash-') && v && v.deletedAt && Date.parse(v.deletedAt) < cut && DB && !S.readOnly) DB.collection('config').doc(k).delete().catch(() => {}); } // quietly
 
 /* ---------- auto-translate Korean/Chinese → English via DeepL (edge function) ---------- */
 var TR_FIELDS = { appts: ['title', 'note'], campaigns: ['brand', 'city', 'location', 'contact', 'description', 'notes'], expenses: ['name', 'notes'] };
@@ -2508,7 +2913,7 @@ async function translateDoc(coll, id) {
     if (error || !data || !data.translations) { console.warn('translate failed', error || data); return; }
     const tr = { ...(doc.tr || {}) }, of = { ...trOf };
     need.forEach((f, i) => { tr[f] = data.translations[i].text; of[f] = doc[f]; });
-    await _rawPut(coll, id, { tr, trOf: of });
+    await _rawPut(coll, id, { tr, trOf: of }, { silent: true }); // a background nicety: never shows an error
   } finally { TR_BUSY.delete(key); }
 }
 // Catch up anything typed while offline / before the key existed (runs quietly after data loads)
@@ -2525,8 +2930,31 @@ window.API = {
   async flightPrices(q) { const { data, error } = await sbc().functions.invoke('flight-prices', { body: q }); if (error) { let d = null; try { d = await error.context.json(); } catch {} throw new Error((d && (d.detail || d.error)) || error.message); } return data; }
 };
 
+/* ---------- new version? show an "Update now" banner ---------- */
+var BUILD = window.__BUILD__ || 'dev';
+const hasUnsaved = () => (typeof DRAWER !== 'undefined' && DRAWER && DRAWER.dirty) || $$('.scrim').some(x => x._isDirty && x._isDirty()) || Object.keys(DRAFTS).length > 0;
+async function checkUpdate() {
+  if (window.UPDATE_READY || BUILD === 'dev' || checkUpdate.busy) return; checkUpdate.busy = true;
+  try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json();
+    if (!j || !j.build || j.build === BUILD) return;
+    // the new page must really be reachable, so the button never reloads into the old version
+    const pg = await fetch(location.pathname, { cache: 'no-store' }); if (!pg.ok) return;
+    if ((await pg.text()).includes('__BUILD__="' + j.build + '"')) { window.UPDATE_READY = true; schedule(); }
+  } catch {} finally { checkUpdate.busy = false; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(); }, 15 * 60 * 1000);
+setTimeout(checkUpdate, 8000);
+
 /* ---------- start ---------- */
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update(); }); }).catch(() => {});
-navigator.serviceWorker && navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloaded) { window.__reloaded = true; location.reload(); } });
+if ('serviceWorker' in navigator) {
+  const hadWorker = !!navigator.serviceWorker.controller; // false on the very first visit: nothing to refresh then
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update(); }); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadWorker || window.__reloaded) return;
+    if (hasUnsaved()) { window.UPDATE_READY = true; schedule(); return; } // never reload over something being typed
+    window.__reloaded = true; location.reload();
+  });
+}
 render(); initStore();
 </script></body></html>
