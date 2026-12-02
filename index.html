@@ -301,10 +301,12 @@ a.chip{text-decoration:none;color:inherit}
 .auth-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
 .auth-card h2{margin:4px 0 0;font-size:20px}.auth-card p{margin:0}
 .logo-big{width:64px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-size:22px;letter-spacing:-3px;box-shadow:0 6px 18px rgba(91,91,240,.35)}
+/* iPhone zooms the page in when a text box under 16px is tapped, and stays zoomed: keep box text at 16px on touch screens */
+@media (pointer:coarse){input,select,textarea{font-size:16px}}
 @supports(padding:env(safe-area-inset-top)){.top{padding-top:max(12px,env(safe-area-inset-top))}.side{padding-top:env(safe-area-inset-top)}.content{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.fab{bottom:calc(20px + env(safe-area-inset-bottom))}.drawer header{padding-top:max(16px,env(safe-area-inset-top))}.drawer footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 </style></head>
 <body><div id="app" class="app"></div><div class="toast-wrap" id="toasts"></div>
-<script>window.__BUILD__="44877fb4b3";</script>
+<script>window.__BUILD__="2994594c65";</script>
 <script src="supabase.js"></script>
 <script>/* ===== CORE: pure business logic (no DOM). Tested in Node. ===== */
 const CORE = (() => {
