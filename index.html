@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>🤖🦛 Inc. Studio</title>
+<title>Wonderroom Inc.</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Hippo Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wonderroom">
 <meta name="theme-color" content="#5b5bf0"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>:root{
@@ -32,6 +32,7 @@ a{color:var(--accent)}
 .app.collapsed .side{width:68px}
 .brand{display:flex;align-items:center;gap:10px;padding:18px 16px 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
 .brand .logo{width:42px;height:36px;border-radius:11px;font-size:14px;letter-spacing:-2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-size:17px;flex:none;box-shadow:0 4px 12px rgba(91,91,240,.35)}
+.brand .logo svg,.logo-big svg{width:74%;height:auto;display:block}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px}
 .nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
 .nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden}
@@ -306,7 +307,7 @@ a.chip{text-decoration:none;color:inherit}
 @supports(padding:env(safe-area-inset-top)){.top{padding-top:max(12px,env(safe-area-inset-top))}.side{padding-top:env(safe-area-inset-top)}.content{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.fab{bottom:calc(20px + env(safe-area-inset-bottom))}.drawer header{padding-top:max(16px,env(safe-area-inset-top))}.drawer footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 </style></head>
 <body><div id="app" class="app"></div><div class="toast-wrap" id="toasts"></div>
-<script>window.__BUILD__="2994594c65";</script>
+<script>window.__BUILD__="6b6704d70d";</script>
 <script src="supabase.js"></script>
 <script>/* ===== CORE: pure business logic (no DOM). Tested in Node. ===== */
 const CORE = (() => {
@@ -628,7 +629,7 @@ ch_monthly:'Cash received vs expenses (6 months)', ch_conv:'≈ KRW', ch_in:'Rec
 ov_flow:'Expected cash inflows', ov_flow_hint:'“Contractual” = enforceable deadline (actual publication date + terms, or a fixed due date). “Estimated” = based on a planned publication date.', window:'Window', contractual:'Contractual', estimated:'Estimated', next_days:'Next {n} days',
 ov_film:'Upcoming filming', ov_pub:'Publication deadlines', ov_pub_none:'No planned publications in the next 30 days', none_upcoming:'Nothing in the next 30 days', late:'Past planned date', planned_pub:'Planned publication', ov_overdue:'Overdue receivables', days_late:'{n} days late', deposit_due:'Deposit due', balance_due:'Balance due',
 ov_review:'{n} imported records need review (unknown fees, undated payments, missing currency).', ov_review_link:'Open review queue →',
-disclaimer:'All figures are illustrative management numbers for 🤖🦛 Inc. — not official taxable profit, accounting or legal advice. CNY and KRW are never added together; converted figures use only rates you stored and show which rate was used.',
+disclaimer:'All figures are illustrative management numbers for Wonderroom Inc. — not official taxable profit, accounting or legal advice. CNY and KRW are never added together; converted figures use only rates you stored and show which rate was used.',
 st_Inquiry:'Inquiry', st_Negotiating:'Negotiating', st_Confirmed:'Confirmed', st_Filmed:'Filmed', st_Editing:'Editing', st_Published:'Published', st_Completed:'Completed', st_Cancelled:'Cancelled',
 pay_paid:'Paid', pay_partial:'Partly paid', pay_unpaid:'Unpaid', pay_unknownFee:'Fee unknown', pay_partialUnknownFee:'Received · fee unknown', pay_paidUnknown:'Paid (amount unknown)',
 land_held:'In CNY wallet', land_transit:'Converting / in transit', land_landed:'Landed in Korean bank', land_unknown:'Not confirmed',
@@ -741,7 +742,7 @@ ch_monthly:'입금액 vs 경비 (6개월)', ch_conv:'≈ 원화', ch_in:'입금'
 ov_flow:'예상 입금', ov_flow_hint:'“계약상” = 법적 기한(실제 업로드일 + 지급 조건, 또는 고정 지급일). “예상” = 업로드 예정일 기준.', window:'기간', contractual:'계약상', estimated:'예상', next_days:'향후 {n}일',
 ov_film:'다가오는 촬영', ov_pub:'업로드 마감', ov_pub_none:'향후 30일간 예정된 업로드 없음', none_upcoming:'향후 30일간 일정 없음', late:'예정일 지남', planned_pub:'업로드 예정', ov_overdue:'연체된 미수금', days_late:'{n}일 지연', deposit_due:'계약금 기한', balance_due:'잔금 기한',
 ov_review:'가져온 기록 {n}건 확인 필요(금액 미확인, 날짜 없는 입금, 통화 누락).', ov_review_link:'확인 목록 열기 →',
-disclaimer:'모든 수치는 🤖🦛 Inc.의 참고용 관리 수치이며, 공식 과세 소득·회계·법률 자문이 아닙니다. 위안화와 원화는 절대 합산하지 않으며, 환산 수치는 저장된 환율만 사용하고 어떤 환율을 썼는지 표시합니다.',
+disclaimer:'모든 수치는 Wonderroom Inc.의 참고용 관리 수치이며, 공식 과세 소득·회계·법률 자문이 아닙니다. 위안화와 원화는 절대 합산하지 않으며, 환산 수치는 저장된 환율만 사용하고 어떤 환율을 썼는지 표시합니다.',
 st_Inquiry:'문의', st_Negotiating:'협상 중', st_Confirmed:'확정', st_Filmed:'촬영 완료', st_Editing:'편집 중', st_Published:'업로드 완료', st_Completed:'완료', st_Cancelled:'취소',
 pay_paid:'완납', pay_partial:'일부 입금', pay_unpaid:'미입금', pay_unknownFee:'금액 미확인', pay_partialUnknownFee:'입금됨 · 총액 미확인', pay_paidUnknown:'입금(금액 미확인)',
 land_held:'위안화 지갑 보관 중', land_transit:'환전 / 송금 중', land_landed:'한국 계좌 입금 완료', land_unknown:'미확인',
@@ -1125,7 +1126,7 @@ function render() {
   app.className = 'app' + (PREF.collapsed ? ' collapsed' : '');
   app.innerHTML = `
   <aside class="side">
-    <div class="brand"><div class="logo">🤖🦛</div><div class="bt">🤖🦛 Inc. Studio<small>${t('tagline')}</small></div></div>
+    <div class="brand"><div class="logo"><svg viewBox="100 118 312 292" aria-hidden="true"><path d="M152 396V236a104 104 0 0 1 208 0v160z" fill="#1d1a5c"/><path d="M152 396V236a104 104 0 0 1 208 0v160M112 396h288" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 218c6 54 18 68 72 74-54 6-66 18-72 74-6-56-18-68-72-74 54-6 66-20 72-74z" fill="#ffc83d"/><path d="M318 196c2 16 6 20 22 22-16 2-20 6-22 22-2-16-6-20-22-22 16-2 20-6 22-22z" fill="#fff"/></svg></div><div class="bt">Wonderroom Inc.<small>${t('tagline')}</small></div></div>
     <nav class="nav">${VIEWS.map(v => `<a href="#${v}" class="${VIEW === v ? 'on' : ''}" title="${t('nav_' + v)}">${ic(v)}<span>${t('nav_' + v)}</span>${v === 'payments' && od ? `<b class="badge">${od}</b>` : ''}${v === 'setup' && flagged ? `<b class="badge" style="background:var(--warn)">${flagged}</b>` : ''}</a>`).join('')}</nav>
     <div class="side-foot">
       <button class="btn ghost" data-act="lang" title="Language">${ic('globe')}<span class="lbl">${LANG === 'en' ? '한국어' : 'English'}</span></button>
@@ -2506,7 +2507,7 @@ ACT.csv = el => {
   offerFile(`hippo-${k}-${today()}.csv`, C.toCSV(rows, CSV_COLS[k]));
 };
 ACT.backup = async () => {
-  const ok = await offerFile(`hippo-backup-${today()}.json`, JSON.stringify({ app: '🤖🦛 Inc. Studio', version: 1, exportedAt: new Date().toISOString(), data: S.data, config: Object.fromEntries(Object.entries(S.config).filter(([k]) => !k.startsWith('trash-'))) }, null, 1));
+  const ok = await offerFile(`hippo-backup-${today()}.json`, JSON.stringify({ app: 'Wonderroom Inc.', version: 1, exportedAt: new Date().toISOString(), data: S.data, config: Object.fromEntries(Object.entries(S.config).filter(([k]) => !k.startsWith('trash-'))) }, null, 1));
   if (ok !== false && S.mode === 'cloud') put('config', 'main', { lastBackupAt: new Date().toISOString() }, { silent: true }).catch(() => {}); // remembered for both of you
 };
 
@@ -2637,7 +2638,7 @@ function sbc() { if (!SBC) SBC = supabase.createClient(SB_URL, SB_KEY, { auth: {
 var AUTH = { state: 'checking', mode: 'signin', msg: '', err: '', busy: false, email: '' };
 
 Object.assign(I18N.en, {
-  au_title: 'Sign in to 🤖🦛 Inc. Studio', au_sub: 'Only approved partners can see this business data.', au_email: 'Email', au_pw: 'Password', au_pw2: 'Create a password (8+ characters)',
+  au_title: 'Sign in to Wonderroom Inc.', au_sub: 'Only approved partners can see this business data.', au_email: 'Email', au_pw: 'Password', au_pw2: 'Create a password (8+ characters)',
   au_signin: 'Sign in', au_signup: 'Create account', au_forgot: 'Forgot password?', au_to_signup: 'First time? Create your account', au_to_signin: 'Already have an account? Sign in',
   au_reset: 'Send reset email', au_reset_sent: 'If that email has an account, a reset link is on its way.', au_created: 'Account created — signing you in…',
   au_notmember: 'This email isn’t approved yet', au_notmember_msg: 'Ask your partner to add {e} in Settings → Partners, then tap “Check again”.', au_check: 'Check again', au_signout: 'Sign out',
@@ -2648,7 +2649,7 @@ Object.assign(I18N.en, {
   install_title: 'Install on iPhone', install_steps: 'Open this page in Safari → tap Share → “Add to Home Screen”. It then opens full-screen like an app.'
 });
 Object.assign(I18N.ko, {
-  au_title: '🤖🦛 Inc. Studio 로그인', au_sub: '승인된 파트너만 이 사업 데이터를 볼 수 있습니다.', au_email: '이메일', au_pw: '비밀번호', au_pw2: '비밀번호 만들기 (8자 이상)',
+  au_title: 'Wonderroom Inc. 로그인', au_sub: '승인된 파트너만 이 사업 데이터를 볼 수 있습니다.', au_email: '이메일', au_pw: '비밀번호', au_pw2: '비밀번호 만들기 (8자 이상)',
   au_signin: '로그인', au_signup: '계정 만들기', au_forgot: '비밀번호를 잊으셨나요?', au_to_signup: '처음이신가요? 계정 만들기', au_to_signin: '이미 계정이 있나요? 로그인',
   au_reset: '재설정 이메일 보내기', au_reset_sent: '계정이 있는 이메일이면 재설정 링크가 발송됩니다.', au_created: '계정이 만들어졌습니다 — 로그인 중…',
   au_notmember: '아직 승인되지 않은 이메일입니다', au_notmember_msg: '파트너에게 설정 → 파트너에서 {e}를 추가해 달라고 한 뒤 “다시 확인”을 누르세요.', au_check: '다시 확인', au_signout: '로그아웃',
@@ -2687,7 +2688,7 @@ function AUTH_GATE() {
         ${m === 'signin' ? `<a href="#" data-act="au-mode" data-v="forgot">${t('au_forgot')}</a>` : ''}
       </div>`;
   }
-  app.innerHTML = `${lang}<div class="auth-card"><div class="logo-big">🤖🦛</div>${body}</div>`;
+  app.innerHTML = `${lang}<div class="auth-card"><div class="logo-big"><svg viewBox="100 118 312 292" aria-hidden="true"><path d="M152 396V236a104 104 0 0 1 208 0v160z" fill="#1d1a5c"/><path d="M152 396V236a104 104 0 0 1 208 0v160M112 396h288" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 218c6 54 18 68 72 74-54 6-66 18-72 74-6-56-18-68-72-74 54-6 66-20 72-74z" fill="#ffc83d"/><path d="M318 196c2 16 6 20 22 22-16 2-20 6-22 22-2-16-6-20-22-22 16-2 20-6 22-22z" fill="#fff"/></svg></div>${body}</div>`;
   const f = $('#au-form'); if (f) f.onsubmit = e => { e.preventDefault(); authSubmit(); };
   return true;
 }

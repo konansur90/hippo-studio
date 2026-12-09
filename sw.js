@@ -1,7 +1,7 @@
 // Service worker for the Studio app only. Network first: pages are always fetched fresh so updates show at once,
 // and the copy saved on the device is used only when there is no connection.
 // Other apps on this site live in sub-folders (and may keep their own offline copies): they are left completely alone.
-const C = 'hippo-v3';
+const C = 'hippo-v4';
 const BASE = new URL('./', self.location).pathname;
 const FILES = ['index.html', 'supabase.js', 'manifest.webmanifest', 'airports.txt', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => {}))))); });
