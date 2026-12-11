@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>🤖🦛 Inc. Studio</title>
+<title>Wonderroom Inc.</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Hippo Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wonderroom">
 <meta name="theme-color" content="#5b5bf0"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>:root{
@@ -32,6 +32,7 @@ a{color:var(--accent)}
 .app.collapsed .side{width:68px}
 .brand{display:flex;align-items:center;gap:10px;padding:18px 16px 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
 .brand .logo{width:42px;height:36px;border-radius:11px;font-size:14px;letter-spacing:-2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-size:17px;flex:none;box-shadow:0 4px 12px rgba(91,91,240,.35)}
+.brand .logo svg,.logo-big svg{width:74%;height:auto;display:block}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px}
 .nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
 .nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden}
@@ -178,9 +179,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .issue b{flex:none}
 .avatar{width:26px;height:26px;border-radius:50%;flex:none}
 .stack{display:flex;flex-direction:column;gap:10px}
-.landflow{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
-.landflow .st{padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--faint);font-weight:600;white-space:nowrap}
-.landflow .st.on{background:var(--accent-soft);color:var(--accent)}.landflow .st.done{background:var(--good-soft);color:var(--good)}
 .fab{display:none}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
@@ -218,13 +216,6 @@ a svg,.small svg{width:14px;height:14px;vertical-align:-2px}
 
 .trm{font-size:11px;opacity:.7;cursor:help}
 
-.fxbox{margin-top:12px;border:1px dashed var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
-.fxhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:650;font-size:13px}
-.fxrows{display:grid;gap:4px;font-size:13px}.fxrows>div{display:flex;gap:8px;align-items:baseline}.fxrows .l{color:var(--muted);min-width:110px}.fxrows .eq{color:var(--muted);margin-left:auto}
-.fxcalc{display:flex;gap:6px;align-items:center}.fxcalc .moneyin{flex:1}.fxcalc .pill{align-self:center}
-.pricebox{border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
-.fopts{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
-.fopt{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px}.fopt.best{border-color:var(--good)}
 a.chip{text-decoration:none;color:inherit}
 
 .ap-field{position:relative}
@@ -261,6 +252,17 @@ a.chip{text-decoration:none;color:inherit}
 
 /* phone cards: one record per card, nothing runs off the side of the screen */
 .clist{display:flex;flex-direction:column;gap:10px}
+.ck{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:34px;line-height:1.2}
+.ck i{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;flex:none}
+.ck.on{border-color:var(--good);background:var(--good-soft);color:var(--good)}.ck.on i{background:var(--good);border-color:var(--good);color:#fff}
+.ck.late{border-color:var(--bad);color:var(--bad)}.ck.late i{border-color:var(--bad)}
+.ck.none{cursor:default;color:var(--faint);font-weight:500;border-style:dashed}.ck small{font-weight:500;opacity:.85}
+.ck.big{min-height:46px;font-size:14.5px;padding:8px 16px 8px 10px;flex:1 1 200px;justify-content:flex-start}.ck.big i{width:24px;height:24px;font-size:13px}
+.cks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.moneybox.m3,.app .moneybox.m3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.ck{font-size:12.5px;padding:5px 10px 5px 6px;gap:6px;min-height:32px}.ck i{width:17px;height:17px}.cks{gap:6px}.moneybox.m3 .v{font-size:14.5px}.moneybox.m3>div{padding:9px 10px}}
+.krrow{display:flex;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--border);cursor:pointer}.krrow:first-child{border-top:none}.krrow .sp{flex:1}
+.selbox{display:flex;align-items:flex-start;padding:2px 10px 0 0}.selbox input{width:20px;height:20px}
 .ccard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
 .ccard:active{background:var(--surface-2)}
 .ccard .c1,.ccard .c3{display:flex;align-items:center;gap:8px;min-width:0}
@@ -301,10 +303,12 @@ a.chip{text-decoration:none;color:inherit}
 .auth-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
 .auth-card h2{margin:4px 0 0;font-size:20px}.auth-card p{margin:0}
 .logo-big{width:64px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-size:22px;letter-spacing:-3px;box-shadow:0 6px 18px rgba(91,91,240,.35)}
+/* iPhone zooms the page in when a text box under 16px is tapped, and stays zoomed: keep box text at 16px on touch screens */
+@media (pointer:coarse){input,select,textarea{font-size:16px}}
 @supports(padding:env(safe-area-inset-top)){.top{padding-top:max(12px,env(safe-area-inset-top))}.side{padding-top:env(safe-area-inset-top)}.content{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.fab{bottom:calc(20px + env(safe-area-inset-bottom))}.drawer header{padding-top:max(16px,env(safe-area-inset-top))}.drawer footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 </style></head>
 <body><div id="app" class="app"></div><div class="toast-wrap" id="toasts"></div>
-<script>window.__BUILD__="44877fb4b3";</script>
+<script>window.__BUILD__="308f370c75";</script>
 <script src="supabase.js"></script>
 <script>/* ===== CORE: pure business logic (no DOM). Tested in Node. ===== */
 const CORE = (() => {
@@ -626,7 +630,7 @@ ch_monthly:'Cash received vs expenses (6 months)', ch_conv:'≈ KRW', ch_in:'Rec
 ov_flow:'Expected cash inflows', ov_flow_hint:'“Contractual” = enforceable deadline (actual publication date + terms, or a fixed due date). “Estimated” = based on a planned publication date.', window:'Window', contractual:'Contractual', estimated:'Estimated', next_days:'Next {n} days',
 ov_film:'Upcoming filming', ov_pub:'Publication deadlines', ov_pub_none:'No planned publications in the next 30 days', none_upcoming:'Nothing in the next 30 days', late:'Past planned date', planned_pub:'Planned publication', ov_overdue:'Overdue receivables', days_late:'{n} days late', deposit_due:'Deposit due', balance_due:'Balance due',
 ov_review:'{n} imported records need review (unknown fees, undated payments, missing currency).', ov_review_link:'Open review queue →',
-disclaimer:'All figures are illustrative management numbers for 🤖🦛 Inc. — not official taxable profit, accounting or legal advice. CNY and KRW are never added together; converted figures use only rates you stored and show which rate was used.',
+disclaimer:'All figures are illustrative management numbers for Wonderroom Inc. — not official taxable profit, accounting or legal advice. CNY and KRW are never added together; converted figures use only rates you stored and show which rate was used.',
 st_Inquiry:'Inquiry', st_Negotiating:'Negotiating', st_Confirmed:'Confirmed', st_Filmed:'Filmed', st_Editing:'Editing', st_Published:'Published', st_Completed:'Completed', st_Cancelled:'Cancelled',
 pay_paid:'Paid', pay_partial:'Partly paid', pay_unpaid:'Unpaid', pay_unknownFee:'Fee unknown', pay_partialUnknownFee:'Received · fee unknown', pay_paidUnknown:'Paid (amount unknown)',
 land_held:'In CNY wallet', land_transit:'Converting / in transit', land_landed:'Landed in Korean bank', land_unknown:'Not confirmed',
@@ -739,7 +743,7 @@ ch_monthly:'입금액 vs 경비 (6개월)', ch_conv:'≈ 원화', ch_in:'입금'
 ov_flow:'예상 입금', ov_flow_hint:'“계약상” = 법적 기한(실제 업로드일 + 지급 조건, 또는 고정 지급일). “예상” = 업로드 예정일 기준.', window:'기간', contractual:'계약상', estimated:'예상', next_days:'향후 {n}일',
 ov_film:'다가오는 촬영', ov_pub:'업로드 마감', ov_pub_none:'향후 30일간 예정된 업로드 없음', none_upcoming:'향후 30일간 일정 없음', late:'예정일 지남', planned_pub:'업로드 예정', ov_overdue:'연체된 미수금', days_late:'{n}일 지연', deposit_due:'계약금 기한', balance_due:'잔금 기한',
 ov_review:'가져온 기록 {n}건 확인 필요(금액 미확인, 날짜 없는 입금, 통화 누락).', ov_review_link:'확인 목록 열기 →',
-disclaimer:'모든 수치는 🤖🦛 Inc.의 참고용 관리 수치이며, 공식 과세 소득·회계·법률 자문이 아닙니다. 위안화와 원화는 절대 합산하지 않으며, 환산 수치는 저장된 환율만 사용하고 어떤 환율을 썼는지 표시합니다.',
+disclaimer:'모든 수치는 Wonderroom Inc.의 참고용 관리 수치이며, 공식 과세 소득·회계·법률 자문이 아닙니다. 위안화와 원화는 절대 합산하지 않으며, 환산 수치는 저장된 환율만 사용하고 어떤 환율을 썼는지 표시합니다.',
 st_Inquiry:'문의', st_Negotiating:'협상 중', st_Confirmed:'확정', st_Filmed:'촬영 완료', st_Editing:'편집 중', st_Published:'업로드 완료', st_Completed:'완료', st_Cancelled:'취소',
 pay_paid:'완납', pay_partial:'일부 입금', pay_unpaid:'미입금', pay_unknownFee:'금액 미확인', pay_partialUnknownFee:'입금됨 · 총액 미확인', pay_paidUnknown:'입금(금액 미확인)',
 land_held:'위안화 지갑 보관 중', land_transit:'환전 / 송금 중', land_landed:'한국 계좌 입금 완료', land_unknown:'미확인',
@@ -833,6 +837,44 @@ pw_reset_btn:'비밀번호 재설정', pw_reset_q:'{e}의 임시 비밀번호를
 pw_reset_tell:'직접 전달해 주세요 — 지금 한 번만 표시됩니다. 이 비밀번호로 로그인한 뒤 설정 → 내 비밀번호 변경에서 새 비밀번호를 정하면 됩니다.',
 au_forgot_help:'이 앱은 재설정 이메일을 보내지 않습니다. 파트너에게 설정 → 접근 권한이 있는 파트너에서 내 이메일 옆의 “비밀번호 재설정”을 눌러 달라고 하세요 — 임시 비밀번호를 받아 전달해 줄 수 있습니다. 소유자 계정이 잠긴 경우에는 이 앱을 관리하는 Claude에게 재설정을 요청하세요.',
 }};
+
+/* simple money: deposit tick-off + money that reached the Korean account (no exchange rates, no balance payments) */
+Object.assign(I18N.en, {
+  nav_payments: 'Deposits & KR', contract: 'Contract & deposit', legacy_paid_unknown: 'Notion marked this “Paid” but no amount was recorded.', ck_dep: 'Deposit paid', ck_kr: 'In KR account', ck_kr_on: 'In KR account {v}',
+  k_kr: 'Into KR account', k_kr_sub: '{n} payments in', ch_kr: 'Into KR account by month',
+  td_dep: 'Deposit {v} — not ticked off yet', td_dep0: 'Deposit not ticked off yet', td_dep_btn: 'Paid', td_notin: 'Paid, not in the KR account yet ({n})', td_notin_btn: 'Landed',
+  toast_dep_on: 'Deposit paid ✓ — {b}', toast_dep_off: 'Deposit un-ticked — {b}',
+  all_pay: 'Deposit / KR account', f_dep_open: 'Deposit not paid', f_kr_wait: 'Not in KR account yet', f_kr_done: 'In KR account',
+  kr_title: 'Money in your KR account', kr_edit_title: 'Money in KR account', kr_amt: 'Won that landed (₩)', kr_amt_total: 'Total won that landed (₩)',
+  kr_split_hint: 'One transfer for several campaigns: it’s split by each one’s deposit (or fee).', kr_date: 'Date it landed', kr_note_ph: 'e.g. Wise, Toss',
+  kr_save: 'In KR account', kr_need: 'Enter the won amount that landed', toast_kr: '{v} in KR account ✓', kr_add_more: 'Add another amount',
+  kr_remove: 'Not in KR account', kr_remove_msg: 'Remove {v} from the KR account total?', kr_btn: 'Money landed',
+  kr_sel_btn: 'Landed together', kr_tip: 'Tap a tick to check it off. Several deposits arrived in one transfer? Tick their boxes, then “Landed together”.',
+  kr_recent: 'Latest money into the KR account', kr_none: 'Nothing logged yet.', kr_all_done: 'All caught up — every deposit is paid and in the KR account.',
+  tab_wait: 'To check', k_dep_open: 'Deposits not paid', k_notin: 'Paid, not in KR yet', k_notin_sub: 'Deposit ticked, money not landed', select: 'Select',
+  fin_left: 'Left (₩)', fin_hint: 'Only money that reached the Korean account counts. Expenses paid in ¥ aren’t converted — they’re shown separately.',
+  m_in: 'Into KR account', m_out: 'Expenses (₩)', m_cny_note: '¥ expenses this month ({v}) aren’t subtracted — no exchange rates.',
+  qp_enter_fee: 'Enter the fee to see the deposit', rep_hint: 'Tap a month to open it on the Overview.',
+  disclaimer: 'All figures are illustrative management numbers for Wonderroom Inc. — not official taxable profit, accounting or legal advice. Revenue counts only money that reached the Korean bank account.'
+});
+Object.assign(I18N.ko, {
+  nav_payments: '계약금 & 한국 계좌', contract: '계약 & 계약금', legacy_paid_unknown: '노션에 “Paid”로 표시되었지만 금액 기록이 없습니다.', ck_dep: '계약금 입금', ck_kr: '한국 계좌 입금', ck_kr_on: '한국 계좌 {v}',
+  k_kr: '한국 계좌 입금', k_kr_sub: '입금 {n}건', ch_kr: '월별 한국 계좌 입금',
+  td_dep: '계약금 {v} — 아직 체크 안 됨', td_dep0: '계약금 아직 체크 안 됨', td_dep_btn: '입금됨', td_notin: '입금됐지만 아직 한국 계좌에 없음 ({n})', td_notin_btn: '입금됨',
+  toast_dep_on: '계약금 입금 ✓ — {b}', toast_dep_off: '계약금 체크 해제 — {b}',
+  all_pay: '계약금 / 한국 계좌', f_dep_open: '계약금 미입금', f_kr_wait: '아직 한국 계좌에 없음', f_kr_done: '한국 계좌 입금 완료',
+  kr_title: '한국 계좌 입금', kr_edit_title: '한국 계좌 입금', kr_amt: '입금된 원화 (₩)', kr_amt_total: '입금된 원화 합계 (₩)',
+  kr_split_hint: '여러 캠페인이 한 번에 들어왔다면 각 계약금(또는 금액) 비율로 나눕니다.', kr_date: '입금일', kr_note_ph: '예: Wise, 토스',
+  kr_save: '한국 계좌 입금', kr_need: '입금된 원화 금액을 입력하세요', toast_kr: '{v} 한국 계좌 입금 ✓', kr_add_more: '금액 추가',
+  kr_remove: '한국 계좌에서 빼기', kr_remove_msg: '한국 계좌 합계에서 {v}를 뺄까요?', kr_btn: '입금 기록',
+  kr_sel_btn: '함께 입금됨', kr_tip: '체크를 누르면 바로 표시됩니다. 여러 계약금이 한 번에 들어왔다면 상자를 선택한 뒤 “함께 입금됨”을 누르세요.',
+  kr_recent: '최근 한국 계좌 입금', kr_none: '아직 기록이 없습니다.', kr_all_done: '모두 완료 — 모든 계약금이 입금되어 한국 계좌에 있습니다.',
+  tab_wait: '확인 필요', k_dep_open: '미입금 계약금', k_notin: '입금됨, 한국 계좌 미도착', k_notin_sub: '계약금은 체크됨, 아직 한국 계좌 아님', select: '선택',
+  fin_left: '남은 금액 (₩)', fin_hint: '한국 계좌에 들어온 돈만 계산합니다. 위안화 경비는 환산하지 않고 따로 표시합니다.',
+  m_in: '한국 계좌 입금', m_out: '경비 (₩)', m_cny_note: '이번 달 위안화 경비({v})는 빼지 않았습니다 — 환율 없음.',
+  qp_enter_fee: '금액을 입력하면 계약금이 계산됩니다', rep_hint: '월을 누르면 개요에서 열립니다.',
+  disclaimer: '모든 수치는 Wonderroom Inc.의 참고용 관리 수치이며, 공식 과세 소득·회계·법률 자문이 아닙니다. 수익은 한국 계좌에 들어온 돈만 계산합니다.'
+});
 
 /* ===== APP part 1: store, helpers, shell, overview, campaigns ===== */
 const C = CORE;
@@ -940,48 +982,31 @@ const pays = () => list('payments');
 const camps = () => list('campaigns');
 const sumOf = c => C.summarize(eff(c), pays(), today());
 function payerName(v) { const s = settings(); return v === 'You' ? s.youName : v === 'Seohee' ? s.partnerName : v || t('unknown'); }
-const rates = () => list('fx').map(r => ({ date: r.date, rate: Number(r.rate), source: r.source }));
-function paymentKRW(p) {
-  if (p.currency === 'KRW') return { krw: Number(p.amount), how: 'KRW' };
-  const lk = C.landedKRW(p, S.data.transfers);
-  if (lk !== null) return { krw: lk, how: t('fx_landed'), src: 'landed' };
-  const c = S.data.campaigns[p.campaignId];
-  return C.toKRW(Number(p.amount), 'CNY', { recordRate: c?.fxToKrw, date: p.date, rates: rates() });
-}
-const expenseKRW = e => C.toKRW(Number(e.amount), e.currency, { recordRate: e.fx, date: e.date || (e.reportMonth && e.reportMonth + '-15'), rates: rates() });
 function flagsOf(c) { if (c.archived) return []; return (c.flags || []).filter(f => !(c.resolvedFlags || []).includes(f)); }
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]/;
 function D(x, f) { const v = x ? x[f] : ''; if (!x || PREF.showOriginal || !v) return v ?? ''; const tr = x.tr && x.tr[f]; return tr && x.trOf && x.trOf[f] === v ? tr : v; }
 function trMark(x, f) { return !PREF.showOriginal && x && x.tr && x.tr[f] && x.trOf && x.trOf[f] === x[f] ? ` <span class="trm" title="${esc(x[f])}">🌐</span>` : ''; }
-/* live CNY→KRW reference rate (filled by backend hook API.fxRate) */
-var LIVE_FX = (() => { try { const v = JSON.parse(localStorage.getItem('hippo-livefx') || 'null'); return v && v.fetchedOn === C.todayISO() ? v : (v ? { ...v, stale: true } : null); } catch { return null; } })();
-var FX_LOADING = false;
-function ensureLiveFx() {
-  if (FX_LOADING || (LIVE_FX && !LIVE_FX.stale) || !window.API || !API.fxRate) return;
-  FX_LOADING = true;
-  API.fxRate().then(r => { if (r && r.rate) { LIVE_FX = { rate: r.rate, date: r.date, fetchedOn: C.todayISO() }; try { localStorage.setItem('hippo-livefx', JSON.stringify(LIVE_FX)); } catch {} autoSaveFx(); schedule(); } }).catch(() => {}).finally(() => { FX_LOADING = false; });
-}
-const fxConv = (amt, cur) => !LIVE_FX || amt === null || amt === undefined ? null : cur === 'CNY' ? Math.round(amt * LIVE_FX.rate) : Math.round(amt / LIVE_FX.rate * 100) / 100;
-const fxOther = cur => cur === 'CNY' ? 'KRW' : 'CNY';
-function converterBox(c, s) {
-  ensureLiveFx();
-  if (!LIVE_FX) return `<div class="fxbox"><div class="fxhead">💱 ${t('fx_live')}</div><div class="hint">${t('fx_loading')}</div></div>`;
-  const cur = c.currency, oth = fxOther(cur);
-  const line = (lbl, v) => v === null || v === undefined ? '' : `<div><span class="l">${lbl}</span><b>${F(v, cur)}</b><span class="eq">≈ ${F(fxConv(v, cur), oth)}</span></div>`;
-  return `<div class="fxbox"><div class="fxhead">💱 ${t('fx_live')} <span class="pill acc">¥1 = ₩${LIVE_FX.rate.toFixed(2)}</span><span class="faint small">${t('fx_asof', { d: fmtDate(LIVE_FX.date, { short: true }) })}</span></div>
-    <div class="fxrows">${s.inPackage ? '' : line(t('fee_total'), s.fee) + line(t('received'), s.received) + line(t('outstanding'), s.outstanding)}</div>
-    <div class="fxcalc"><div class="moneyin"><span class="pill">¥</span><input class="inp" inputmode="decimal" id="fx-cny" placeholder="CNY"></div><span>⇄</span><div class="moneyin"><span class="pill">₩</span><input class="inp" inputmode="decimal" id="fx-krw" placeholder="KRW"></div></div>
-    <div class="row" style="justify-content:space-between"><span class="hint">${t('fx_note')}</span><button class="btn sm" data-act="fx-save-live">${t('fx_save')}</button></div></div>`;
-}
-document.addEventListener('input', e => {
-  if (!LIVE_FX) return;
-  if (e.target.id === 'fx-cny') { const v = C.parseAmount(e.target.value); const o = $('#fx-krw'); if (o) o.value = v === null ? '' : Math.round(v * LIVE_FX.rate).toLocaleString(); }
-  if (e.target.id === 'fx-krw') { const v = C.parseAmount(e.target.value); const o = $('#fx-cny'); if (o) o.value = v === null ? '' : (Math.round(v / LIVE_FX.rate * 100) / 100).toLocaleString(); }
-  if (e.target.id === 'q-fee' || e.target.id === 'q-cur') qfeeHint();
-});
-function qfeeHint() { const h = $('#q-feehint'); if (!h) return; ensureLiveFx(); const v = C.parseAmount($('#q-fee')?.value); const cur = chipVal(document, 'q-cur'); h.textContent = v && LIVE_FX ? `≈ ${F(fxConv(v, cur), fxOther(cur))}  (¥1 = ₩${LIVE_FX.rate.toFixed(2)})` : ''; }
-document.addEventListener('chipchange', e => { if (e.target.dataset && e.target.dataset.chips === 'q-cur') qfeeHint(); });
 const liveCamps = () => camps().filter(c => !c.archived);
+/* ---------- Simple money: tick off the deposit, and count only what reached the Korean bank account ---------- */
+const depAmt = c => C.depositRequired(eff(c)); // null = fee unknown · 0 = no deposit
+const depExpected = c => !pkgMain(c) && (c.depositMode || 'none') !== 'none';
+function depPaid(c) { // ticked in the app; older campaigns count as paid once any payment from the brand was recorded
+  if (typeof c.depositPaid === 'boolean') return c.depositPaid;
+  return pays().some(p => p.campaignId === c.id && p.type !== 'kr' && Number(p.amount) > 0);
+}
+const depLate = c => depExpected(c) && !depPaid(c) && !c.archived && c.status !== 'Cancelled' && !!c.depositDue && c.depositDue < today();
+const inKR = p => p.landStatus === 'landed' || (p.currency === 'KRW' && !['held', 'transit'].includes(p.landStatus)); // won paid straight to the Korean account counts too
+const krAmt = p => p.landStatus === 'landed' ? C.landedKRW(p, S.data.transfers) : inKR(p) ? C.num(p.amount) : null;
+const krDate = p => p.landDate || p.date || null;
+const krList = cid => pays().filter(p => (cid === undefined || p.campaignId === cid) && inKR(p)).sort((a, b) => (krDate(b) || '') > (krDate(a) || '') ? 1 : -1);
+const krTotal = c => krList(c.id).reduce((n, p) => n + (krAmt(p) || 0), 0);
+const krDone = c => krList(c.id).length > 0;
+function krIn(r, allTime) { // ₩ that reached the Korean account in a period (undated money only counts in "All time")
+  let v = 0, n = 0, undated = 0;
+  for (const p of krList()) { const d = krDate(p); if (!d) { undated += krAmt(p) || 0; if (!allTime) continue; } else if (!allTime && !C.inRange(d, r)) continue; v += krAmt(p) || 0; n++; }
+  return { v, n, undated };
+}
+const krWaiting = c => !pkgMain(c) && !c.archived && C.CONFIRMED_SET.has(c.status) && ((depExpected(c) && !depPaid(c)) || !krDone(c));
 const isPhone = () => matchMedia('(max-width:760px)').matches;
 /* Package deals: a campaign with packageOf has its fee, deposit and payments counted on the main campaign */
 function pkgMain(c) { const m = c && c.packageOf && c.packageOf !== c.id ? S.data.campaigns[c.packageOf] : null; return m && !m.packageOf ? m : null; }
@@ -995,12 +1020,6 @@ const DRAFTS = {};
 const draft = (k, v) => (k in DRAFTS ? DRAFTS[k] : (v ?? ''));
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.draft; if (k) DRAFTS[k] = e.target.value; });
 const clearDrafts = pre => Object.keys(DRAFTS).forEach(k => { if (!pre || k.startsWith(pre)) delete DRAFTS[k]; });
-/* Keep one stored reference rate per day, so conversions use the rate of that day */
-function autoSaveFx() {
-  if (!LIVE_FX || LIVE_FX.stale || S.readOnly || S.mode !== 'cloud' || !LIVE_FX.date) return;
-  if (list('fx').some(r => r.date === LIVE_FX.date)) return;
-  put('fx', 'live-' + LIVE_FX.date, { date: LIVE_FX.date, rate: LIVE_FX.rate, source: 'ECB reference rate (saved automatically)', auto: true }, { replace: true, silent: true }).catch(() => {});
-}
 
 /* ---------- UI primitives ---------- */
 let renderQueued = false;
@@ -1030,11 +1049,19 @@ document.addEventListener('click', e => {
   box.dispatchEvent(new Event('chipchange', { bubbles: true }));
 });
 const statusPill = s => { const k = { Inquiry: '', Negotiating: 'info', Confirmed: 'acc', Filmed: 'acc', Editing: 'warn', Published: 'good', Completed: 'good', Cancelled: 'bad' }[s] || ''; return `<span class="pill ${k}">${esc(tStatus(s))}</span>`; };
-function payPill(s) {
-  const m = { paid: ['good', 'pay_paid'], partial: ['warn', 'pay_partial'], unpaid: ['', 'pay_unpaid'], unknownFee: ['bad', 'pay_unknownFee'], partialUnknownFee: ['warn', 'pay_partialUnknownFee'], paidUnknown: ['warn', 'pay_paidUnknown'], package: ['', 'pay_package'] }[s.payStatus];
-  return `<span class="pill ${m[0]}">${t(m[1])}</span>`;
+/* Tappable ticks: deposit paid · money in the Korean account */
+function depCheck(c) {
+  if (pkgMain(c)) return '';
+  const on = depPaid(c);
+  if (!depExpected(c) && !on) return `<span class="ck none">${t('dep_none')}</span>`;
+  const a = depAmt(c);
+  return `<button type="button" class="ck ${on ? 'on' : depLate(c) ? 'late' : ''}" data-act="dep-toggle" data-id="${c.id}"><i>${on ? '✓' : ''}</i><span>${t('ck_dep')}${a ? ' ' + F(a, c.currency) : ''}${on && c.depositPaidOn ? `<small> · ${fmtDate(c.depositPaidOn, { short: true })}</small>` : ''}</span></button>`;
 }
-const landPill = p => { const m = { held: ['warn', 'land_held'], transit: ['info', 'land_transit'], landed: ['good', 'land_landed'], unknown: ['', 'land_unknown'] }[p.landStatus || 'unknown']; return `<span class="pill ${m[0]}">${t(m[1])}</span>`; };
+function krCheck(c) {
+  if (pkgMain(c)) return '';
+  const on = krDone(c);
+  return `<button type="button" class="ck ${on ? 'on' : ''}" data-act="kr-tap" data-id="${c.id}"><i>${on ? '✓' : ''}</i><span>${on ? t('ck_kr_on', { v: F(krTotal(c), 'KRW') }) : t('ck_kr')}</span></button>`;
+}
 
 /* ---------- Modal / drawer / confirm ---------- */
 function modal(html, opt = {}) {
@@ -1098,9 +1125,9 @@ window.addEventListener('hashchange', async () => {
   if (v !== VIEW) clearDrafts();
   VIEW = v; closeDrawer(); $$('.scrim').forEach(x => x.remove()); $('.app')?.classList.remove('mobile-open'); render(); window.scrollTo(0, 0);
 });
-const UI = { period: PREF.period || 'month', anchor: C.todayISO().slice(0, 7), custom: { from: '', to: '' }, chartCur: 'KRW',
+const UI = { period: PREF.period || 'month', anchor: C.todayISO().slice(0, 7), custom: { from: '', to: '' },
   camp: { q: '', status: 'active', platform: '', cur: '', pay: '', flag: false, sort: PREF.campSort || 'film_desc' },
-  cal: { mode: 'month', anchor: C.todayISO(), types: null }, payTab: 'recv', exp: { q: '', month: '', cat: '', by: '', reimb: '' }, txq: '', landSel: new Set(), finMonth: C.todayISO().slice(0, 7) };
+  cal: { mode: 'month', anchor: C.todayISO(), types: null }, payTab: 'wait', exp: { q: '', month: '', cat: '', by: '', reimb: '' }, txq: '', krSel: new Set(), finMonth: C.todayISO().slice(0, 7) };
 
 function applyTheme() { const th = PREF.theme || 'system'; const dark = th === 'dark' || (th === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light'; }
 function storageBanner() {
@@ -1113,7 +1140,7 @@ function storageBanner() {
   if (S.stale) return `<div class="banner warn">${t('ban_stale')}</div>`;
   return '';
 }
-function overdueCount() { return liveCamps().filter(c => sumOf(c).overdue.length).length; }
+function overdueCount() { return liveCamps().filter(depLate).length; }
 function render() {
   if (typeof AUTH_GATE === 'function' && AUTH_GATE()) return;
   applyTheme(); document.documentElement.lang = LANG;
@@ -1123,7 +1150,7 @@ function render() {
   app.className = 'app' + (PREF.collapsed ? ' collapsed' : '');
   app.innerHTML = `
   <aside class="side">
-    <div class="brand"><div class="logo">🤖🦛</div><div class="bt">🤖🦛 Inc. Studio<small>${t('tagline')}</small></div></div>
+    <div class="brand"><div class="logo"><svg viewBox="100 118 312 292" aria-hidden="true"><path d="M152 396V236a104 104 0 0 1 208 0v160z" fill="#1d1a5c"/><path d="M152 396V236a104 104 0 0 1 208 0v160M112 396h288" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 218c6 54 18 68 72 74-54 6-66 18-72 74-6-56-18-68-72-74 54-6 66-20 72-74z" fill="#ffc83d"/><path d="M318 196c2 16 6 20 22 22-16 2-20 6-22 22-2-16-6-20-22-22 16-2 20-6 22-22z" fill="#fff"/></svg></div><div class="bt">Wonderroom Inc.<small>${t('tagline')}</small></div></div>
     <nav class="nav">${VIEWS.map(v => `<a href="#${v}" class="${VIEW === v ? 'on' : ''}" title="${t('nav_' + v)}">${ic(v)}<span>${t('nav_' + v)}</span>${v === 'payments' && od ? `<b class="badge">${od}</b>` : ''}${v === 'setup' && flagged ? `<b class="badge" style="background:var(--warn)">${flagged}</b>` : ''}</a>`).join('')}</nav>
     <div class="side-foot">
       <button class="btn ghost" data-act="lang" title="Language">${ic('globe')}<span class="lbl">${LANG === 'en' ? '한국어' : 'English'}</span></button>
@@ -1167,7 +1194,6 @@ const ACT = {
   'open-campaign'(el) { openCampaign(el.dataset.id); },
   period(el) { UI.period = el.dataset.v; savePref('period', UI.period); if (UI.period !== 'custom') UI.anchor = C.todayISO().slice(0, 7); render(); },
   'period-step'(el) { const [y, m] = UI.anchor.split('-').map(Number); const step = UI.period === 'quarter' ? 3 : UI.period === 'year' ? 12 : 1; const d = new Date(Date.UTC(y, m - 1 + Number(el.dataset.d) * step, 1)); UI.anchor = d.toISOString().slice(0, 7); render(); },
-  'chart-cur'(el) { UI.chartCur = el.dataset.v; render(); },
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -1197,43 +1223,13 @@ function periodBar() {
 }
 document.addEventListener('change', e => { if (e.target.id === 'pc-from' || e.target.id === 'pc-to') { UI.custom[e.target.id === 'pc-from' ? 'from' : 'to'] = e.target.value; render(); } });
 
-/* ---------- Metrics ---------- */
-function metrics(r, o = {}) {
-  const cs = camps(), ps = pays(), td = today(); const allTime = o.allTime ?? (UI.period === 'all');
-  const m = { contracted: C.zero(), contractedN: 0, unknownFeeN: 0, cash: C.zero(), undated: C.zero(), undatedN: 0, deposits: C.zero(), outstanding: C.zero(), overdue: C.zero(), overdueN: 0,
-    expenses: C.zero(), net: C.zero(), confirmedN: 0, waiting: C.zero(), waitingN: 0, landedKrw: 0, unconfirmedLand: C.zero() };
-  for (const c of cs) {
-    if (c.status === 'Cancelled') continue;
-    const s = sumOf(c);
-    if (C.CONFIRMED_SET.has(c.status) && C.inRange(C.contractDate(c), r)) { m.contractedN++; if (s.fee === null) m.unknownFeeN++; else C.addTo(m.contracted, c.currency, s.fee); }
-    if (C.CONFIRMED_SET.has(c.status) && c.status !== 'Completed' && C.inRange(C.contractDate(c), r)) m.confirmedN++;
-    if (c.archived) continue;
-    if (s.outstanding) C.addTo(m.outstanding, c.currency, s.outstanding);
-    s.overdue.forEach(o => C.addTo(m.overdue, c.currency, o.amount)); if (s.overdue.length) m.overdueN++;
-  }
-  for (const p of ps) {
-    const amt = Number(p.amount) || 0;
-    if (!p.date && p.archived && !allTime) continue;
-    if (!p.date) { if (allTime) { C.addTo(m.cash, p.currency, amt); if (p.type === 'deposit') C.addTo(m.deposits, p.currency, amt); } C.addTo(m.undated, p.currency, amt); m.undatedN++; }
-    else if (C.inRange(p.date, r)) { C.addTo(m.cash, p.currency, amt); if (p.type === 'deposit') C.addTo(m.deposits, p.currency, amt); }
-    if (!p.archived && (p.landStatus === 'held' || p.landStatus === 'transit')) { C.addTo(m.waiting, p.currency, amt); m.waitingN++; }
-    if (!p.archived && p.landStatus === 'unknown') C.addTo(m.unconfirmedLand, p.currency, amt);
-    if (p.landStatus === 'landed' && C.inRange(p.landDate || p.date, r)) m.landedKrw += C.landedKRW(p, S.data.transfers) || 0;
-  }
-  for (const e of list('expenses')) if (C.expenseInRange(e, r)) C.addTo(m.expenses, e.currency, Number(e.amount) || 0);
-  for (const k of C.CURS) m.net[k] = C.round((m.cash[k] || 0) - (m.expenses[k] || 0), k);
-  return m;
-}
 
 /* ---------- Overview ---------- */
 const VIEWS_R = {};
 VIEWS_R.overview = () => {
-  const r = curRange(); const m = metrics(r); const td = today();
-  const kpi = (lbl, val, sub, cls = '', act = '') => `<div class="card kpi ${cls}" ${act}><div class="lbl">${lbl}</div><div class="val">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+  const r = curRange(); const kr = krIn(r, UI.period === 'all'); const td = today();
   const upcomingFilm = camps().filter(c => c.status !== 'Cancelled' && c.filmDate && c.filmDate >= td && c.filmDate <= C.addDays(td, 30)).sort((a, b) => a.filmDate < b.filmDate ? -1 : 1);
   const upcomingPub = camps().filter(c => !['Cancelled', 'Completed', 'Published'].includes(c.status) && c.expPubDate && !c.actPubDate && c.expPubDate <= C.addDays(td, 30)).sort((a, b) => a.expPubDate < b.expPubDate ? -1 : 1);
-  const overdueList = liveCamps().map(c => [c, sumOf(c)]).filter(([, s]) => s.overdue.length);
-  const flows = [7, 30, 60].map(d => [d, C.expectedInflows(liveCamps().map(eff), pays(), d, td)]);
   const counts = Object.fromEntries(C.STATUSES.map(s => [s, 0])); liveCamps().forEach(c => counts[c.status] = (counts[c.status] || 0) + 1);
   const maxCount = Math.max(1, ...Object.values(counts));
   const stColor = { Inquiry: 'var(--faint)', Negotiating: 'var(--info)', Confirmed: 'var(--accent)', Filmed: 'var(--accent-2)', Editing: 'var(--warn)', Published: 'var(--good)', Completed: '#0e9a6a', Cancelled: 'var(--bad)' };
@@ -1244,30 +1240,15 @@ VIEWS_R.overview = () => {
   ${scheduleCard().replace('margin-top:14px', 'margin-bottom:14px')}
   ${milesCard()}
   ${periodBar()}
-  <div class="grid g4">
-    ${kpi(t('k_contracted'), multiKpi(m.contracted), t('k_contracted_sub', { n: m.contractedN }) + (m.unknownFeeN ? ` · <span class="flag">${t('k_unknownfee', { n: m.unknownFeeN })}</span>` : ''), 'accent')}
-    ${kpi(t('k_cash'), multiKpi(m.cash), UI.period !== 'all' && m.undatedN ? t('k_undated', { n: m.undatedN, v: multi(m.undated, { sep: ' · ' }) }) : t('k_cash_sub'))}
-    ${kpi(t('k_deposits'), multiKpi(m.deposits), t('k_deposits_sub'))}
-    ${kpi(t('k_outstanding'), multiKpi(m.outstanding), t('k_outstanding_sub'))}
-    ${kpi(t('k_overdue'), m.overdueN ? `<span style="color:var(--bad)">${multiKpi(m.overdue)}</span>` : '<span class="faint">0</span>', m.overdueN ? t('k_overdue_n', { n: m.overdueN }) : t('k_overdue_none'))}
-    ${kpi(t('k_expenses'), multiKpi(m.expenses), t('k_expenses_sub'))}
-    ${kpi(t('k_net'), multiKpi(m.net), t('k_net_sub'))}
-    ${kpi(`${ic('bank')} ${t('k_waiting')}`, multiKpi(m.waiting), t('k_waiting_sub', { n: m.waitingN, v: F(m.landedKrw, 'KRW') }), '', `style="cursor:pointer" data-act="goto-landing"`)}
+  <div class="grid g3 stackm">
+    <div class="card kpi accent" style="cursor:pointer" data-act="goto-kr"><div class="lbl">${ic('bank')} ${t('k_kr')} · ${periodLabel()}</div><div class="val" style="font-size:28px">${F(kr.v, 'KRW')}</div><div class="sub">${t('k_kr_sub', { n: kr.n })}</div></div>
+    <div class="card" style="grid-column:span 2"><h3>${t('ch_kr')}</h3>${monthlyChart()}</div>
   </div>
   <div class="grid g3 stackm" style="margin-top:14px">
-    <div class="card" style="grid-column:span 2"><h3>${t('ch_monthly')}<span class="sp"></span><div class="seg">${['CNY', 'KRW', 'CONV'].map(k => `<button class="${UI.chartCur === k ? 'on' : ''}" data-act="chart-cur" data-v="${k}">${k === 'CONV' ? t('ch_conv') : k}</button>`).join('')}</div></h3>${monthlyChart()}</div>
-    <div class="card"><h3>${t('ch_pipeline')}</h3><div class="bars-h">${C.STATUSES.map(s => `<div class="r" style="cursor:pointer" data-act="goto-status" data-v="${s}"><span class="n">${tStatus(s)}</span><span class="t"><i style="width:${counts[s] / maxCount * 100}%;background:${stColor[s]}"></i></span><span class="c">${counts[s]}</span></div>`).join('')}</div>
-      <div class="hint" style="margin-top:8px">${t('k_confirmed', { n: m.confirmedN })}</div></div>
-  </div>
-  <div class="grid g3 stackm" style="margin-top:14px">
-    <div class="card"><h3>${t('ov_flow')}</h3>
-      <table class="tbl" style="font-size:13px"><thead><tr><th style="cursor:default">${t('window')}</th><th class="num" style="cursor:default">${t('contractual')}</th><th class="num" style="cursor:default">${t('estimated')}</th></tr></thead>
-      <tbody>${flows.map(([d, f]) => `<tr style="cursor:default"><td>${t('next_days', { n: d })}</td><td class="num">${multi(f.sure, { sep: '<br>' })}</td><td class="num muted">${multi(f.est, { sep: '<br>' })}</td></tr>`).join('')}</tbody></table>
-      <div class="hint" style="margin-top:8px">${t('ov_flow_hint')}</div></div>
+    <div class="card"><h3>${t('ch_pipeline')}</h3><div class="bars-h">${C.STATUSES.map(s => `<div class="r" style="cursor:pointer" data-act="goto-status" data-v="${s}"><span class="n">${tStatus(s)}</span><span class="t"><i style="width:${counts[s] / maxCount * 100}%;background:${stColor[s]}"></i></span><span class="c">${counts[s]}</span></div>`).join('')}</div></div>
     <div class="card"><h3>🎬 ${t('ov_film')}</h3><div class="list">${upcomingFilm.slice(0, 6).map(c => li(c, c.filmDate, [D(c, 'city'), c.filmTime ? c.filmTime + ' ' + (c.filmTz || '') : ''].filter(Boolean).map(esc).join(' · ') || tStatus(c.status))).join('') || `<div class="empty small">${t('none_upcoming')}</div>`}</div></div>
     <div class="card"><h3>📤 ${t('ov_pub')}</h3><div class="list">${upcomingPub.slice(0, 6).map(c => li(c, c.expPubDate, c.expPubDate < td ? `<span style="color:var(--bad)">${t('late')}</span>` : t('planned_pub'))).join('') || `<div class="empty small">${t('ov_pub_none')}</div>`}</div></div>
   </div>
-  ${overdueList.length ? `<div class="card" style="margin-top:14px"><h3 style="color:var(--bad)">${t('ov_overdue')}</h3><div class="list">${overdueList.map(([c, s]) => s.overdue.map(o => li(c, o.date, t(o.kind === 'deposit' ? 'deposit_due' : 'balance_due') + ' · ' + t('days_late', { n: C.daysBetween(o.date, td) }), `<b style="color:var(--bad)">${F(o.amount, c.currency)}</b>`)).join('')).join('')}</div></div>` : ''}
   <p class="hint" style="margin-top:18px">${t('disclaimer')}</p>`;
 };
 function scheduleCard() {
@@ -1276,7 +1257,7 @@ function scheduleCard() {
   const dots = {}; all.forEach(e => (dots[e.date] = dots[e.date] || []).push(e));
   // one agenda line per event; a stay or trip that began before today is listed under today
   const by = {}; all.filter(e => !e.cont || (e.date === td && e.start < td)).forEach(e => (by[e.date] = by[e.date] || []).push(e));
-  const order = ['over', 'flight', 'film', 'stay', 'dep', 'final', 'plan', 'appt'];
+  const order = ['over', 'flight', 'film', 'stay', 'dep', 'plan', 'appt'];
   const strip = days.map(d => { const es = dots[d] || []; const dn = new Date(d + 'T00:00:00Z');
     return `<div class="sd ${d === td ? 'today' : ''}" data-act="cal-day" data-date="${d}"><div class="w">${dn.toLocaleDateString(LANG === 'ko' ? 'ko-KR' : 'en-US', { weekday: 'short', timeZone: 'UTC' })}</div><div class="n">${dn.getUTCDate()}</div><div class="dots">${es.slice(0, 4).map(e => `<i style="background:var(${EVT[e.type][0]})"></i>`).join('')}</div></div>`; }).join('');
   const agenda = days.filter(d => by[d]).map(d => `<div class="ag-day"><div class="ag-date">${d === td ? t('today') : fmtDate(d, { short: true, wd: true })}</div>${by[d].sort((x, y) => order.indexOf(x.type) - order.indexOf(y.type)).map(e => `<div class="ag-ev" data-act="cal-ev" ${e.id ? `data-id="${e.id}"` : ''} ${e.appt ? `data-appt="${e.appt}"` : ''}><i style="background:var(${EVT[e.type][0]})"></i><span>${esc(e.label)}${e.end ? ` <small class="faint">→ ${fmtDate(e.end, { short: true })}</small>` : ''}</span><em>${t(EVT[e.type][1])}</em></div>`).join('')}</div>`).join('');
@@ -1290,27 +1271,23 @@ function scheduleCard() {
 let TD_LOCK = 0;
 function todoItems() {
   const td = today(); const out = []; const name = c => esc(D(c, 'brand'));
-  const pairs = liveCamps().filter(c => c.status !== 'Cancelled').map(c => [c, sumOf(c)]);
-  for (const [c, s] of pairs) for (const o of s.overdue.filter(o => o.kind === 'balance'))
-    out.push({ icon: '⏰', tone: 'bad', id: c.id, title: name(c), sub: t('td_bal_over', { v: F(o.amount, c.currency), d: fmtDate(o.date, { short: true }) }), btn: t('record'), attrs: `data-act="pay-quick" data-id="${c.id}" data-type="final" data-amt="${o.amount}"` });
-  for (const [c] of pairs.filter(([c]) => c.filmDate && c.filmDate < td && ['Inquiry', 'Negotiating', 'Confirmed'].includes(c.status)).sort((a, b) => a[0].filmDate < b[0].filmDate ? -1 : 1))
+  const live = liveCamps().filter(c => c.status !== 'Cancelled');
+  for (const c of live.filter(c => c.filmDate && c.filmDate < td && ['Inquiry', 'Negotiating', 'Confirmed'].includes(c.status)).sort((a, b) => a.filmDate < b.filmDate ? -1 : 1))
     out.push({ icon: '🎬', id: c.id, title: name(c), sub: t('td_filmed_q', { d: fmtDate(c.filmDate, { short: true }) }), btn: t('td_mark_filmed'), attrs: `data-act="td-status" data-id="${c.id}" data-v="Filmed"` });
-  for (const [c, s] of pairs) { // deposit agreed but nothing like it received yet
-    if (!C.CONFIRMED_SET.has(c.status) || !s.depReq) continue;
-    const short = C.round(Math.min(s.depReq - Math.max(s.depReceived, s.received), s.outstanding ?? Infinity), c.currency); if (!(short > 0)) continue;
+  for (const c of live) { // deposit agreed but not ticked off yet
+    if (!C.CONFIRMED_SET.has(c.status) || !depExpected(c) || depPaid(c)) continue;
     const since = c.depositDue || (c.bookingDate ? C.addDays(c.bookingDate, 3) : null); if (!since || since > td) continue;
-    out.push({ icon: '💰', id: c.id, title: name(c), sub: t('td_dep', { v: F(short, c.currency) }), btn: t('record'), attrs: `data-act="pay-quick" data-id="${c.id}" data-type="deposit" data-amt="${short}"` });
+    const a = depAmt(c);
+    out.push({ icon: '💰', tone: depLate(c) ? 'bad' : '', id: c.id, title: name(c), sub: a ? t('td_dep', { v: F(a, c.currency) }) : t('td_dep0'), btn: '✓ ' + t('td_dep_btn'), attrs: `data-act="dep-toggle" data-id="${c.id}"` });
   }
-  const held = pays().filter(p => !p.archived && p.currency === 'CNY' && ['held', 'transit'].includes(p.landStatus) && S.data.campaigns[p.campaignId]);
-  const oldest = held.map(p => p.date).filter(Boolean).sort()[0];
-  if (held.length && oldest && C.daysBetween(oldest, td) >= 3)
-    out.push({ icon: '🏦', go: 'goto-landing', title: t('td_held', { v: F(C.round(held.reduce((n, p) => n + Number(p.amount), 0), 'CNY'), 'CNY'), d: fmtDate(oldest, { short: true }) }), sub: t('td_held_sub', { n: held.length }), btn: t('td_land_btn'), attrs: 'data-act="td-land"' });
-  for (const [c, s] of pairs.filter(([c, s]) => ['Published', 'Completed'].includes(c.status) && !c.actPubDate && s.outstanding > 0 && !['none', 'manual'].includes(c.termsType || 'none')))
-    out.push({ icon: '📅', id: c.id, title: name(c), sub: t('td_pubdate'), btn: t('td_setdate'), attrs: `data-act="open-campaign" data-id="${c.id}"` });
-  for (const [c] of pairs.filter(([c]) => ['Filmed', 'Editing'].includes(c.status)).sort((a, b) => (a[0].filmDate || '') < (b[0].filmDate || '') ? -1 : 1))
+  const notIn = live.filter(c => !pkgMain(c) && depPaid(c) && !krDone(c) && C.CONFIRMED_SET.has(c.status)).filter(c => { // deposit paid a few days ago, still not in the Korean account
+    const d = c.depositPaidOn || pays().filter(p => p.campaignId === c.id && p.date).map(p => p.date).sort()[0]; return d && C.daysBetween(d, td) >= 3; });
+  if (notIn.length) out.push({ icon: '🏦', go: 'goto-kr', title: t('td_notin', { n: notIn.length }), sub: notIn.slice(0, 3).map(name).join(', ') + (notIn.length > 3 ? ' …' : ''), btn: t('td_notin_btn'), attrs: notIn.length === 1 ? `data-act="kr-add" data-id="${notIn[0].id}"` : 'data-act="goto-kr"' });
+  for (const c of live.filter(c => ['Filmed', 'Editing'].includes(c.status)).sort((a, b) => (a.filmDate || '') < (b.filmDate || '') ? -1 : 1))
     out.push({ icon: '📤', id: c.id, title: name(c), sub: c.filmDate ? t('td_pub_q', { d: fmtDate(c.filmDate, { short: true }) }) : t('td_pub_q0'), btn: t('td_mark_pub'), attrs: `data-act="td-status" data-id="${c.id}" data-v="Published"` });
-  for (const [c] of pairs.filter(([c]) => C.CONFIRMED_SET.has(c.status) && !pkgMain(c) && C.num(c.fee) === null))
+  for (const c of live.filter(c => C.CONFIRMED_SET.has(c.status) && !pkgMain(c) && C.num(c.fee) === null))
     out.push({ icon: '❓', id: c.id, title: name(c), sub: t('td_fee'), btn: t('td_fee_btn'), attrs: `data-act="open-campaign" data-id="${c.id}"` });
+  const pairs = live;
   const lb = settings().lastBackupAt; const ago = lb ? C.daysBetween(lb.slice(0, 10), td) : null;
   if (S.mode === 'cloud' && pairs.length && (ago === null || ago >= 7))
     out.push({ icon: '💾', title: t('td_backup'), sub: lb ? t('backup_last', { d: ago === 0 ? t('today') : t('days_ago', { n: ago }) }) : t('backup_never'), btn: t('td_backup_btn'), attrs: 'data-act="backup"' });
@@ -1330,10 +1307,13 @@ ACT['td-status'] = async el => {
   if (v === 'Published' && !c.actPubDate) patch.actPubDate = today();
   try { await put('campaigns', c.id, patch); toast(t(v === 'Published' ? 'td_done_pub' : 'td_done_film', { b: D(c, 'brand') })); } catch {}
 };
-ACT['td-land'] = () => landingModal(pays().filter(p => !p.archived && ['held', 'transit'].includes(p.landStatus) && S.data.campaigns[p.campaignId]).map(p => p.id));
 ACT['ev-new'] = el => apptModal(null, today(), el.dataset.k);
-ACT['fx-save-live'] = async () => { if (!LIVE_FX) return; await put('fx', 'live-' + LIVE_FX.date, { date: LIVE_FX.date, rate: LIVE_FX.rate, source: 'ECB reference rate (Frankfurter)' }, { replace: true }); toast(t('fx_saved')); };
-ACT['goto-landing'] = () => { UI.payTab = 'land'; location.hash = 'payments'; };
+ACT['goto-kr'] = () => { UI.payTab = 'wait'; location.hash = 'payments'; };
+ACT['dep-toggle'] = async el => {
+  if (Date.now() < TD_LOCK) return; TD_LOCK = Date.now() + 700; // the list can move after a tap — ignore a second tap landing on the next row
+  const c = S.data.campaigns[el.dataset.id]; if (!c) return; const on = !depPaid(c);
+  try { await put('campaigns', c.id, { depositPaid: on, depositPaidOn: on ? today() : null }); toast(t(on ? 'toast_dep_on' : 'toast_dep_off', { b: D(c, 'brand') })); } catch {}
+};
 ACT['goto-status'] = el => { UI.camp.status = el.dataset.v; location.hash = 'campaigns'; };
 
 function compact(v, cur) {
@@ -1343,28 +1323,18 @@ function compact(v, cur) {
   if (v >= 1e3) return sym + (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + 'k';
   return sym + Math.round(v);
 }
-function monthlyChart() {
+function monthlyChart() { // ₩ that reached the Korean account, last 6 months
   const months = []; const [ay, am] = (UI.period === 'month' ? UI.anchor : C.todayISO().slice(0, 7)).split('-').map(Number);
   for (let i = 5; i >= 0; i--) { const d = new Date(Date.UTC(ay, am - 1 - i, 1)); months.push(d.toISOString().slice(0, 7)); }
-  const cur = UI.chartCur;
-  const val = (amt, c, conv) => cur === 'CONV' ? conv : (c === cur ? amt : 0);
-  let unconv = 0;
-  const data = months.map(mo => {
-    let inc = 0, exp = 0;
-    pays().forEach(p => { if (p.date && p.date.slice(0, 7) === mo) { const k = cur === 'CONV' ? paymentKRW(p).krw : null; if (cur === 'CONV' && k === null) unconv++; inc += val(Number(p.amount), p.currency, k || 0); } });
-    list('expenses').forEach(e => { const em = e.reportMonth || (e.date || '').slice(0, 7); if (em === mo) { const k = cur === 'CONV' ? expenseKRW(e).krw : null; if (cur === 'CONV' && k === null) unconv++; exp += val(Number(e.amount), e.currency, k || 0); } });
-    return { mo, inc, exp };
-  });
-  const max = Math.max(1, ...data.flatMap(d => [d.inc, d.exp]));
+  const data = months.map(mo => ({ mo, v: krIn(C.periodRange('month', mo + '-01')).v }));
+  const max = Math.max(1, ...data.map(d => d.v));
   const W = 640, H = 220, pl = 54, pb = 26, bw = (W - pl - 10) / months.length;
   const y = v => H - pb - (v / max) * (H - pb - 14);
-  const ccy = cur === 'CONV' ? 'KRW' : cur;
   const ticks = [0, .5, 1].map(f => max * f);
-  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('ch_monthly')}">
-    ${ticks.map(v => `<line x1="${pl}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"/><text class="ax" x="${pl - 6}" y="${y(v) + 3}" text-anchor="end">${compact(v, ccy)}</text>`).join('')}
-    ${data.map((d, i) => { const x = pl + i * bw + bw * .18, w = bw * .3; return `<rect x="${x}" y="${y(d.inc)}" width="${w}" height="${H - pb - y(d.inc)}" rx="4" fill="var(--accent)"><title>${t('ch_in')} ${F(d.inc, ccy)}</title></rect><rect x="${x + w + 3}" y="${y(d.exp)}" width="${w}" height="${H - pb - y(d.exp)}" rx="4" fill="var(--warn)" opacity=".85"><title>${t('ch_out')} ${F(d.exp, ccy)}</title></rect><text class="ax" x="${pl + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${fmtMonth(d.mo).replace(/\d{4}년?\s?/, '').slice(0, LANG === 'ko' ? 4 : 3)}</text>`; }).join('')}
-  </svg>
-  <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>${t('ch_in')}</span><span><i class="dot" style="background:var(--warn)"></i>${t('ch_out')}</span>${cur === 'CONV' ? `<span>${t('ch_conv_note', { n: unconv })}</span>` : ''}<span>${t('ch_undated_note')}</span></div></div>`;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('ch_kr')}">
+    ${ticks.map(v => `<line x1="${pl}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"/><text class="ax" x="${pl - 6}" y="${y(v) + 3}" text-anchor="end">${compact(v, 'KRW')}</text>`).join('')}
+    ${data.map((d, i) => { const x = pl + i * bw + bw * .22, w = bw * .56; return `<rect x="${x}" y="${y(d.v)}" width="${w}" height="${H - pb - y(d.v)}" rx="5" fill="var(--accent)"><title>${fmtMonth(d.mo)} ${F(d.v, 'KRW')}</title></rect>${d.v ? `<text class="ax" x="${x + w / 2}" y="${y(d.v) - 4}" text-anchor="middle">${compact(d.v, 'KRW')}</text>` : ''}<text class="ax" x="${pl + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${fmtMonth(d.mo).replace(/\d{4}년?\s?/, '').slice(0, LANG === 'ko' ? 4 : 3)}</text>`; }).join('')}
+  </svg></div>`;
 }
 
 /* ---------- Campaigns list ---------- */
@@ -1380,38 +1350,36 @@ VIEWS_R.campaigns = () => {
     if (!['active', 'all', 'archived'].includes(f.status) && c.status !== f.status) return false;
     if (f.platform && !(c.platforms || []).includes(f.platform)) return false;
     if (f.cur && c.currency !== f.cur) return false;
-    if (f.pay === 'overdue' && !s.overdue.length) return false;
-    if (f.pay && f.pay !== 'overdue' && s.payStatus !== f.pay) return false;
+    if (f.pay === 'dep_open' && !(depExpected(c) && !depPaid(c))) return false;
+    if (f.pay === 'kr_wait' && (pkgMain(c) || krDone(c))) return false;
+    if (f.pay === 'kr_done' && !krDone(c)) return false;
     if (f.flag && !flagsOf(c).length) return false;
     if (q && !C.norm([c.brand, c.city, c.location, c.contact, c.wechat, c.notes, c.description, c.account].join(' ')).includes(q)) return false;
     return true;
   });
   const sorters = { film_desc: (a, b) => (b[0].filmDate || '') > (a[0].filmDate || '') ? 1 : -1, film_asc: (a, b) => (a[0].filmDate || '9') > (b[0].filmDate || '9') ? 1 : -1,
-    brand: (a, b) => a[0].brand.localeCompare(b[0].brand), fee: (a, b) => (b[1].fee || 0) - (a[1].fee || 0), out: (a, b) => (b[1].outstanding || 0) - (a[1].outstanding || 0),
-    due: (a, b) => (a[1].due?.date || '9') > (b[1].due?.date || '9') ? 1 : -1, updated: (a, b) => (b[0].updatedAt || '') > (a[0].updatedAt || '') ? 1 : -1 };
+    brand: (a, b) => a[0].brand.localeCompare(b[0].brand), fee: (a, b) => (b[1].fee || 0) - (a[1].fee || 0), updated: (a, b) => (b[0].updatedAt || '') > (a[0].updatedAt || '') ? 1 : -1 };
   rows.sort(sorters[f.sort] || sorters.film_desc);
   const opts = (arr, v) => arr.map(([k, l]) => `<option value="${esc(k)}" ${v === k ? 'selected' : ''}>${esc(l)}</option>`).join('');
   return `<div class="toolbar">
     <div class="search">${ic('search')}<input class="inp" id="camp-q" placeholder="${t('search_camp')}" value="${esc(f.q)}"></div>
     <select class="inp" style="width:auto" data-cf="platform"><option value="">${t('all_platforms')}</option>${opts(settings().platforms.map(p => [p, p]), f.platform)}</select>
     <select class="inp" style="width:auto" data-cf="cur"><option value="">${t('all_cur')}</option>${opts([['CNY', 'CNY ¥'], ['KRW', 'KRW ₩']], f.cur)}</select>
-    <select class="inp" style="width:auto" data-cf="pay"><option value="">${t('all_pay')}</option>${opts([['unpaid', t('pay_unpaid')], ['partial', t('pay_partial')], ['paid', t('pay_paid')], ['overdue', t('overdue')], ['unknownFee', t('pay_unknownFee')], ['partialUnknownFee', t('pay_partialUnknownFee')], ['paidUnknown', t('pay_paidUnknown')]], f.pay)}</select>
+    <select class="inp" style="width:auto" data-cf="pay"><option value="">${t('all_pay')}</option>${opts([['dep_open', t('f_dep_open')], ['kr_wait', t('f_kr_wait')], ['kr_done', t('f_kr_done')]], f.pay)}</select>
     <label class="row small" style="gap:5px"><input type="checkbox" data-cf="flag" ${f.flag ? 'checked' : ''}>⚑ ${t('needs_review')}</label>
     <span style="flex:1"></span>
-    <select class="inp" style="width:auto" data-cf="sort">${opts([['film_desc', t('s_film_desc')], ['film_asc', t('s_film_asc')], ['due', t('s_due')], ['out', t('s_out')], ['fee', t('s_fee')], ['brand', t('s_brand')], ['updated', t('s_updated')]], f.sort)}</select>
+    <select class="inp" style="width:auto" data-cf="sort">${opts([['film_desc', t('s_film_desc')], ['film_asc', t('s_film_asc')], ['fee', t('s_fee')], ['brand', t('s_brand')], ['updated', t('s_updated')]], f.sort)}</select>
   </div>
   <div class="chips" style="margin-bottom:14px">${[['active', t('active')], ...C.STATUSES.map(s => [s, tStatus(s)]), ['archived', '🗄 ' + t('archived')], ['all', t('all')]].map(([k, l]) => `<span class="chip ${f.status === k ? 'on' : ''}" data-act="camp-status" data-v="${k}">${l} <span style="opacity:.6">${counts[k] ?? 0}</span></span>`).join('')}</div>
   ${rows.length && isPhone() ? campCards(rows) : rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr>
-    <th>${t('brand')}</th><th>${t('status')}</th><th class="hide-m">${t('platform')}</th><th>${t('filming')}</th><th class="num">${t('fee')}</th><th class="hide-m" style="min-width:130px">${t('received')}</th><th class="num">${t('outstanding')}</th><th class="hide-m">${t('next_due')}</th><th></th></tr></thead><tbody>
+    <th>${t('brand')}</th><th>${t('status')}</th><th class="hide-m">${t('platform')}</th><th>${t('filming')}</th><th class="num">${t('fee')}</th><th>${t('ck_dep')}</th><th>${t('ck_kr')}</th><th></th></tr></thead><tbody>
     ${rows.map(([c, s]) => `<tr data-act="open-campaign" data-id="${c.id}">
       <td><div class="b">${esc(D(c, 'brand'))}${trMark(c, 'brand')} ${flagsOf(c).length ? `<span class="flag" title="${esc(flagsOf(c).map(x => t('fl_' + x)).join('\n'))}">⚑</span>` : ''}</div><div class="small muted">${esc([D(c, 'city'), c.account].filter(Boolean).join(' · '))}</div></td>
       <td>${statusPill(c.status)}</td>
       <td class="hide-m small">${esc((c.platforms || []).join(', ')) || '<span class="faint">—</span>'}</td>
       <td class="nowrap small">${fmtDate(c.filmDate, { short: true })}${c.filmTime ? ` <span class="faint">${c.filmTime}</span>` : ''}</td>
-      <td class="num b">${s.inPackage ? `<span class="pill" title="${esc(t('pkg_child_note', { b: D(pkgMain(c), 'brand') }))}">📦 ${esc(D(pkgMain(c), 'brand'))}</span>` : s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency) + (LIVE_FX && c.currency === 'CNY' ? `<div class="small faint" style="font-weight:400">≈ ${F(fxConv(s.fee, 'CNY'), 'KRW')}</div>` : '')}</td>
-      <td class="hide-m"><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="prog" style="flex:1"><i style="width:${(s.progress ?? (s.received ? 1 : 0)) * 100}%"></i></div><span class="small nowrap">${F(s.received, c.currency)}</span></div></td>
-      <td class="num">${s.outstanding === null ? '<span class="faint">?</span>' : s.outstanding ? F(s.outstanding, c.currency) : '<span class="faint">0</span>'}</td>
-      <td class="hide-m small nowrap">${s.overdue.length ? `<span class="pill bad">${t('overdue')}</span>` : s.due && s.outstanding ? `${fmtDate(s.due.date, { short: true })} <span class="faint">${s.due.enforceable ? '' : t('est_short')}</span>` : '<span class="faint">—</span>'}</td>
+      <td class="num b">${s.inPackage ? `<span class="pill" title="${esc(t('pkg_child_note', { b: D(pkgMain(c), 'brand') }))}">📦 ${esc(D(pkgMain(c), 'brand'))}</span>` : s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency)}</td>
+      <td>${depCheck(c)}</td><td>${krCheck(c)}</td>
       <td class="nowrap"><button class="btn sm ghost" data-act="dup-campaign" data-id="${c.id}" title="${t('duplicate')}">${ic('copy')}</button><button class="btn sm ghost danger" data-act="del-campaign" data-id="${c.id}" title="${t('delete')}">${ic('trash')}</button></td>
     </tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${all.length ? t('no_match') : t('no_campaigns')}<div style="margin-top:12px"><button class="btn primary" data-act="new-campaign">${ic('plus')}${t('new_campaign')}</button></div></div>`}
   <div class="hint" style="margin-top:10px">${t('showing', { n: rows.length, m: all.length })}</div>`;
@@ -1421,7 +1389,7 @@ function campCards(rows) { // phone: everything about a campaign fits the screen
     return `<div class="ccard" data-act="open-campaign" data-id="${c.id}">
       <div class="c1"><b>${esc(D(c, 'brand'))}${trMark(c, 'brand')}</b>${flagsOf(c).length ? ' <span class="flag">⚑</span>' : ''}<span class="sp"></span>${statusPill(c.status)}</div>
       <div class="c2">${c.filmDate ? '🎬 ' + fmtDate(c.filmDate, { short: true, wd: true }) + (c.filmTime ? ' ' + c.filmTime : '') : `<span class="faint">${t('no_film_date')}</span>`}${D(c, 'city') ? ' · ' + esc(D(c, 'city')) : ''}</div>
-      <div class="c3">${main ? `<span class="pill">📦 ${esc(D(main, 'brand'))}</span>` : `<b>${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency)}</b><div class="prog"><i style="width:${(s.progress ?? (s.received ? 1 : 0)) * 100}%"></i></div><span class="small ${s.overdue.length ? 'bad' : 'muted'}">${s.overdue.length ? t('overdue') + ' ' + F(s.overdue[0].amount, c.currency) : s.outstanding ? t('owed_short', { v: F(s.outstanding, c.currency) }) : s.fee ? '✓ ' + t('pay_paid') : ''}</span>`}</div>
+      <div class="c3">${main ? `<span class="pill">📦 ${esc(D(main, 'brand'))}</span>` : `<b>${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency)}</b><span class="sp"></span><span class="cks">${depCheck(c)}${krCheck(c)}</span>`}</div>
     </div>`; }).join('')}</div>`;
 }
 ACT['camp-status'] = el => { UI.camp.status = el.dataset.v; render(); };
@@ -1441,32 +1409,22 @@ ACT['del-campaign'] = async el => {
   for (const k of kids) await put('campaigns', k, { packageOf: null });
   await del('campaigns', c.id, { batch, kids }); closeDrawer(); toast(t('toast_deleted_undo'));
 };
-/* Bank transfers stay honest when a landed payment changes or disappears */
-async function syncTransfer(tid) {
-  const x = S.data.transfers[tid]; if (!x) return;
-  const ps = (x.paymentIds || []).map(i => S.data.payments[i]).filter(p => p && p.transferId === tid && p.landStatus === 'landed');
-  if (!ps.length) { await del('transfers', tid); return; }
-  const total = C.round(ps.reduce((n, p) => n + Number(p.amount), 0), 'CNY');
-  await put('transfers', tid, { paymentIds: ps.map(p => p.id), cnyTotal: total, effRate: total ? x.krwReceived / total : null });
-  for (const a of C.allocateTransfer(ps, x.krwReceived)) if (S.data.payments[a.id] && S.data.payments[a.id].landKrw !== a.landKrw) await put('payments', a.id, { landKrw: a.landKrw });
-}
-async function delPayment(p, opt) { await del('payments', p.id, opt); if (p.transferId) await syncTransfer(p.transferId); }
+async function delPayment(p, opt) { await del('payments', p.id, opt); }
 
 /* ---------- Quick campaign (under 30 s) ---------- */
 function depositPreview(fee, cur, mode, pct, fixed) {
   const d = C.depositRequired({ fee, currency: cur, depositMode: mode, depositPct: pct, depositFixed: fixed });
-  if (fee === null || fee === '' || isNaN(fee)) return `<span class="faint">${t('qp_enter_fee')}</span>`;
-  if (mode === 'none') return `${t('qp_nodeposit')} · ${t('balance')} <b>${F(Number(fee), cur)}</b>`;
-  return `${t('deposit')} <b>${F(d, cur)}</b> · ${t('balance')} <b>${F(C.round(Number(fee) - (d || 0), cur), cur)}</b> · ${t('received')} <b>${F(0, cur)}</b>`;
-}
-function quickCampaign(pre = {}) {
+  if (mode === 'none') return t('qp_nodeposit');
+  if (d === null) return `<span class="faint">${t('qp_enter_fee')}</span>`;
+  return `${t('deposit')} <b>${F(d, cur)}</b>`;
+}function quickCampaign(pre = {}) {
   const st = settings(); const lastCur = PREF.lastCur || 'CNY'; const newId = uid('c');
   const defPct = Number(st.defaultDepositPct) || 0; const depDef = !defPct ? 'none' : [20, 30, 50].includes(defPct) ? String(defPct) : 'pct';
   const mains = pkgChoices(null).slice(0, 30);
   const m = modal(`<header><h2>${t('new_campaign')}</h2><span class="kbd">⌘/Ctrl ↵</span><button class="btn icon ghost" data-close>${ic('x')}</button></header>
   <div class="body">
     <div class="field"><label>${t('brand_req')}</label><input class="inp big" id="q-brand" placeholder="${t('brand_ph')}" autocomplete="off"></div>
-    <div class="field"><label>${t('fee_total')}</label><div class="moneyin">${chips('q-cur', [['CNY', '¥ CNY'], ['KRW', '₩ KRW']], lastCur)}<input class="inp" id="q-fee" inputmode="decimal" placeholder="20,000"></div><div class="hint" id="q-feehint"></div></div>
+    <div class="field"><label>${t('fee_total')}</label><div class="moneyin">${chips('q-cur', [['CNY', '¥ CNY'], ['KRW', '₩ KRW']], lastCur)}<input class="inp" id="q-fee" inputmode="decimal" placeholder="20,000"></div></div>
     <div class="field"><label>${t('deposit')}</label>${chips('q-dep', [['none', t('dep_none')], ['20', '20%'], ['30', '30%'], ['50', '50%'], ['pct', t('dep_pct')], ['fixed', t('dep_fixed')]], depDef)}
       <div class="row" id="q-depx" style="display:none"><input class="inp" id="q-deppct" inputmode="decimal" placeholder="%" style="width:90px" value="${depDef === 'pct' ? defPct : ''}"><input class="inp" id="q-depfix" inputmode="decimal" placeholder="${t('amount')}" style="width:140px"></div>
       <div class="hint" id="q-prev"></div></div>
@@ -1475,7 +1433,6 @@ function quickCampaign(pre = {}) {
       <div class="field"><label>${t('status')}</label><select class="inp" id="q-status">${C.STATUSES.map(s => `<option ${s === 'Confirmed' ? 'selected' : ''} value="${s}">${tStatus(s)}</option>`).join('')}</select></div>
     </div>
     <div class="field"><label>${t('platform')}</label>${chips('q-plat', st.platforms.map(p => [p, p]), PREF.lastPlat || [], true)}</div>
-    <div class="field"><label>${t('terms')}</label>${chips('q-terms', [['7', '7d'], ['15', '15d'], ['30', '30d'], ['60', '60d'], ['none', t('terms_none')]], st.defaultTerms)}<div class="hint">${t('terms_hint')}</div></div>
     <div class="fgrid"><div class="field"><label>${t('city')}</label><input class="inp" id="q-city"></div><div class="field"><label>${t('wechat')}</label><input class="inp" id="q-wechat"></div></div>
     ${mains.length ? `<div class="field"><label>📦 ${t('pkg_label')} (${t('optional')})</label><select class="inp" id="q-pkg"><option value="">${t('pkg_none')}</option>${mains.map(c => `<option value="${c.id}">${esc(D(c, 'brand'))}${c.fee ? ' · ' + F(c.fee, c.currency) : ''}</option>`).join('')}</select><div class="hint">${t('pkg_hint')}</div></div>` : ''}
   </div>
@@ -1498,7 +1455,7 @@ function quickCampaign(pre = {}) {
     const doc = { brand, status: $('#q-status', el).value, currency: cur, fee: C.parseAmount($('#q-fee', el).value),
       depositMode: dep === 'none' ? 'none' : dep === 'fixed' ? 'fixed' : 'pct', depositPct: ['20', '30', '50'].includes(dep) ? Number(dep) : dep === 'pct' ? C.parseAmount($('#q-deppct', el).value) : null,
       depositFixed: dep === 'fixed' ? C.parseAmount($('#q-depfix', el).value) : null, depositDue: null,
-      termsType: chipVal(el, 'q-terms'), termsDays: null, manualDue: null, filmDate: $('#q-film', el).value || null, filmTime: null, filmTz: 'KST',
+      filmDate: $('#q-film', el).value || null, filmTime: null, filmTz: 'KST',
       platforms: plats, city: $('#q-city', el).value.trim(), wechat: $('#q-wechat', el).value.trim(), bookingDate: today(),
       contact: '', location: '', description: '', notes: '', account: '', expPubDate: null, actPubDate: null, taxCountry: null, taxAmountKrw: null, taxPaid: false,
       notionUrl: null, flags: [], source: 'app' };
@@ -1512,49 +1469,27 @@ function quickCampaign(pre = {}) {
 
 /* ===== APP part 2: campaign drawer, payments, landing, calendar ===== */
 const FIELDS_C = ['brand', 'status', 'contact', 'wechat', 'description', 'notes', 'account', 'city', 'location', 'fee', 'currency', 'bookingDate', 'filmDate', 'filmTime', 'filmTz',
-  'expPubDate', 'actPubDate', 'depositMode', 'depositPct', 'depositFixed', 'depositDue', 'termsType', 'termsDays', 'manualDue', 'taxCountry', 'taxAmountKrw', 'taxPaid', 'notionUrl', 'platforms', 'reportMonth', 'fxToKrw'];
+  'expPubDate', 'actPubDate', 'depositMode', 'depositPct', 'depositFixed', 'depositDue', 'taxCountry', 'taxAmountKrw', 'taxPaid', 'notionUrl', 'platforms', 'reportMonth'];
 
 function moneyBlock(c) {
   const main = pkgMain(c);
   if (main) return `<div class="issue ok" style="flex-wrap:wrap"><b>📦</b><div style="flex:1 1 200px">${esc(t('pkg_child_note', { b: D(main, 'brand') }))}</div><button class="btn sm" style="margin-left:auto" data-act="pkg-open" data-id="${main.id}">${esc(t('pkg_open', { b: D(main, 'brand') }))}</button></div>`;
-  const kids = pkgKids(c);
-  const s = sumOf(c); const cur = c.currency;
-  const dueTxt = s.due ? `${fmtDate(s.due.date)} <span class="pill ${s.due.enforceable ? 'acc' : ''}" style="font-size:10.5px">${t(s.due.enforceable ? (s.due.kind === 'contract' ? 'due_contract' : 'due_terms') : 'due_est')}</span>` : `<span class="faint">${t('due_none')}</span>`;
-  return `<div class="moneybox">
-    <div><div class="l">${t('fee_total')}</div><div class="v">${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, cur)}</div></div>
-    <div><div class="l">${t('received')}</div><div class="v" style="color:var(--good)">${F(s.received, cur)}</div></div>
-    <div><div class="l">${t('outstanding')}</div><div class="v">${s.outstanding === null ? '<span class="faint">?</span>' : F(s.outstanding, cur)}</div></div>
-    <div><div class="l">${t('deposit_req')}</div><div class="v">${c.depositMode === 'none' ? `<span class="faint">${t('dep_none')}</span>` : F(s.depReq, cur)}</div></div>
-    <div><div class="l">${t('deposit_recv')}</div><div class="v">${F(s.depReceived, cur)}</div></div>
-    <div><div class="l">${t('balance_due')}</div><div class="v" style="font-size:13.5px">${dueTxt}</div></div>
+  const kids = pkgKids(c); const fee = C.num(c.fee); const ks = krList(c.id);
+  return `<div class="moneybox m3">
+    <div><div class="l">${t('fee_total')}</div><div class="v">${fee === null ? `<span class="flag">${t('unknown')}</span>` : F(fee, c.currency)}</div></div>
+    <div><div class="l">${t('deposit')}</div><div class="v">${depExpected(c) ? F(depAmt(c), c.currency, '?') : `<span class="faint">${t('dep_none')}</span>`}</div></div>
+    <div><div class="l">${t('k_kr')}</div><div class="v" style="color:var(--good)">${ks.length ? F(krTotal(c), 'KRW') : '<span class="faint">—</span>'}</div></div>
   </div>
-  <div class="row" style="margin-top:4px"><div class="prog" style="flex:1;height:8px"><i style="width:${(s.progress ?? 0) * 100}%"></i></div><b>${s.progress === null ? '—' : Math.round(s.progress * 100) + '%'}</b>${payPill(s)}${s.overdue.length ? `<span class="pill bad">${t('overdue')} ${s.overdue.map(o => F(o.amount, cur)).join(' + ')}</span>` : ''}</div>
-  ${s.overpaid ? `<div class="issue bad"><b>!</b>${t('overpaid', { v: F(s.overpaid, cur) })}</div>` : ''}
-  ${s.foreign.length ? `<div class="issue"><b>!</b>${t('foreign_pay', { n: s.foreign.length })}</div>` : ''}
+  <div class="cks">${depCheck(c).replace('class="ck', 'class="ck big')}${krCheck(c).replace('class="ck', 'class="ck big')}</div>
+  ${ks.length ? `<div>${ks.map(p => `<div class="krrow" data-act="kr-edit" data-id="${p.id}"><span>🏦</span><div><b>${F(krAmt(p), 'KRW', '₩?')}</b><div class="small muted">${krDate(p) ? fmtDate(krDate(p)) : t('date_unknown')}${p.note ? ' · ' + esc(p.note) : ''}</div></div><span class="sp"></span><span class="small" style="color:var(--accent)">${t('edit')}</span></div>`).join('')}</div>
+    <div><button class="btn sm" data-act="kr-add" data-id="${c.id}">${ic('plus')}${t('kr_add_more')}</button></div>` : ''}
   ${c.legacyPaidUnknownAmount ? `<div class="issue"><b>⚑</b>${t('legacy_paid_unknown')}</div>` : ''}
-  ${kids.length ? `<div class="hint">📦 ${esc(t('pkg_covers', { l: kids.map(k => D(k, 'brand')).join(', ') }))}</div>` : ''}
-  <div class="row">${quickPayButtons(c, s)}</div>`;
+  ${kids.length ? `<div class="hint">📦 ${esc(t('pkg_covers', { l: kids.map(k => D(k, 'brand')).join(', ') }))}</div>` : ''}`;
 }
 ACT['pkg-open'] = async el => { if (DRAWER?.dirty && !(await confirmBox(t('discard_title'), t('discard_msg'), t('discard'), true))) return; const id = el.dataset.id; DRAWER = null; closeDrawer(); openCampaign(id); };
-function quickPayButtons(c, s) {
-  const b = [];
-  if (s.depReq && s.depReceived < s.depReq) b.push(`<button class="btn good" data-act="pay-quick" data-id="${c.id}" data-type="deposit" data-amt="${C.round(s.depReq - s.depReceived, c.currency)}">+ ${t('rec_deposit')} ${F(C.round(s.depReq - s.depReceived, c.currency), c.currency)}</button>`);
-  const depShort = s.depReq ? Math.max(s.depReq - s.depReceived, 0) : 0; const bal = s.outstanding ? C.round(s.outstanding - depShort, c.currency) : 0;
-  if (bal > 0) b.push(`<button class="btn ${b.length ? '' : 'good'}" data-act="pay-quick" data-id="${c.id}" data-type="final" data-amt="${bal}">+ ${t('rec_balance')} ${F(bal, c.currency)}</button>`);
-  b.push(`<button class="btn" data-act="pay-quick" data-id="${c.id}" data-type="installment" data-amt="">+ ${t('rec_custom')}</button>`);
-  return b.join('');
-}
-function paymentRows(c) {
-  const ps = pays().filter(p => p.campaignId === c.id).sort((a, b) => (a.date || '0') > (b.date || '0') ? 1 : -1);
-  if (!ps.length) return `<div class="hint">${t('no_payments')}</div>`;
-  return `<div class="tbl-wrap"><table class="tbl"><tbody>${ps.map(p => `<tr data-act="edit-payment" data-id="${p.id}">
-    <td class="small nowrap">${p.date ? fmtDate(p.date) : `<span class="flag">${t('date_unknown')}</span>`}</td><td><span class="pill">${t('pt_' + (p.type || 'installment'))}</span></td>
-    <td class="num b">${F(Number(p.amount), p.currency)}</td><td>${landPill(p)}${p.landStatus === 'landed' && p.currency === 'CNY' ? `<div class="small faint">${F(C.landedKRW(p, S.data.transfers), 'KRW')}</div>` : ''}</td>
-    <td class="small muted" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.note || '')}</td></tr>`).join('')}</tbody></table></div>`;
-}
 function refreshDrawerMoney() {
   if (!DRAWER || DRAWER.coll !== 'campaigns') return; const c = S.data.campaigns[DRAWER.id]; if (!c) return;
-  const mb = $('#d-money'); if (mb) mb.innerHTML = moneyBlock(c); const fx = $('#d-fx'); if (fx && !fx.contains(document.activeElement)) fx.innerHTML = converterBox(c, sumOf(c)); const pr = $('#d-pays'); if (pr) pr.innerHTML = paymentRows(c);
+  const mb = $('#d-money'); if (mb) mb.innerHTML = moneyBlock(c);
 }
 function openCampaign(id) {
   const c = S.data.campaigns[id]; if (!c) return; const st = settings();
@@ -1564,8 +1499,7 @@ function openCampaign(id) {
     <div class="issue remote-note" style="display:none"><b>↻</b><div>${t('remote_changed')} <button class="btn sm" data-act="reload-drawer">${t('reload')}</button></div></div>
     ${c.archived ? `<div class="issue"><b>🗄</b><div style="flex:1">${t('archived_note')}</div><button class="btn sm" data-act="unarchive" data-id="${c.id}">${t('unarchive')}</button></div>` : ''}
     ${fl.length ? `<div class="stack">${fl.map(f => `<div class="issue"><b>⚑</b><div style="flex:1">${t('fl_' + f)}</div><button class="btn sm" data-act="resolve-flag" data-id="${c.id}" data-f="${f}">${t('mark_resolved')}</button></div>`).join('')}</div>` : ''}
-    <div class="card"><h3>${t('money')}</h3><div id="d-money" class="stack">${moneyBlock(c)}</div><div id="d-fx">${converterBox(c, sumOf(c))}</div></div>
-    <div class="card"><h3>${t('payments')}<span class="sp"></span></h3><div id="d-pays">${paymentRows(c)}</div></div>
+    <div class="card"><h3>${t('money')}</h3><div id="d-money" class="stack">${moneyBlock(c)}</div></div>
     <div class="card"><h3>${t('pipeline')}</h3>${chips('d-status', C.STATUSES.map(s => [s, tStatus(s)]), c.status)}</div>
     <div class="card"><h3>${t('details')}</h3><div class="fgrid">
       <div class="field full"><label>${t('brand')}</label><input class="inp" data-f="brand" value="${esc(c.brand)}">${trHint(c, 'brand')}</div>
@@ -1595,15 +1529,10 @@ function openCampaign(id) {
       <div class="field" data-show="dep-pct"><label>${t('dep_pct_label')}</label><input class="inp" data-f="depositPct" inputmode="decimal" value="${c.depositPct ?? settings().defaultDepositPct}"></div>
       <div class="field" data-show="dep-fixed"><label>${t('dep_fixed_label')}</label><input class="inp" data-f="depositFixed" inputmode="decimal" value="${c.depositFixed ?? ''}"></div>
       <div class="field" data-show="dep-any"><label>${t('dep_due')}</label><input type="date" class="inp" data-f="depositDue" value="${c.depositDue || ''}"><div class="hint">${t('dep_due_hint')}</div></div>
-      <div class="field full" data-pkgoff><label>${t('terms')}</label>${chips('d-terms', [['7', '7d'], ['15', '15d'], ['30', '30d'], ['60', '60d'], ['custom', t('terms_custom')], ['manual', t('terms_manual')], ['none', t('terms_none')]], c.termsType || 'none')}</div>
-      <div class="field" data-show="t-custom"><label>${t('terms_days')}</label><input class="inp" data-f="termsDays" inputmode="numeric" value="${c.termsDays ?? ''}"></div>
-      <div class="field" data-show="t-manual"><label>${t('manual_due')}</label><input type="date" class="inp" data-f="manualDue" value="${c.manualDue || ''}"></div>
-      <div class="field full"><div class="hint">${t('terms_explain')}</div></div>
     </div></div>
     <div class="card"><h3>${t('tax')}</h3><div class="fgrid">
       <div class="field"><label>${t('tax_country')}</label><select class="inp" data-f="taxCountry"><option value="">—</option>${['China', 'Korea', 'Both', 'TBD'].map(x => `<option ${c.taxCountry === x ? 'selected' : ''} value="${x}">${t('tc_' + x)}</option>`).join('')}</select></div>
       <div class="field"><label>${t('tax_amount')}</label><input class="inp" data-f="taxAmountKrw" inputmode="decimal" value="${c.taxAmountKrw ?? ''}"></div>
-      <div class="field"><label>${t('fx_record')}</label><input class="inp" data-f="fxToKrw" inputmode="decimal" value="${c.fxToKrw ?? ''}" placeholder="${t('fx_ph')}"></div>
       <label class="row" style="gap:6px;align-self:end"><input type="checkbox" data-f="taxPaid" ${c.taxPaid ? 'checked' : ''}>${t('tax_paid')}</label>
     </div></div>
     <div class="card"><h3>${t('source')}</h3>
@@ -1615,8 +1544,8 @@ function openCampaign(id) {
   </div>
   <footer><button class="btn danger" data-act="del-campaign" data-id="${c.id}">${ic('trash')}${t('delete')}</button><button class="btn" data-act="dup-campaign" data-id="${c.id}">${ic('copy')}${t('duplicate')}</button><span style="flex:1"></span><span class="hint" id="d-dirty"></span><button class="btn" data-dclose>${t('close')}</button><button class="btn primary" id="d-save">${t('save')}</button></footer>`);
   DRAWER = { coll: 'campaigns', id, base: JSON.parse(JSON.stringify(c)), dirty: false };
-  const vis = () => { const dep = chipVal(d, 'd-dep'), tm = chipVal(d, 'd-terms'); const pkg = !!($('#d-pkg', d) && $('#d-pkg', d).value);
-    $$('[data-show]', d).forEach(x => { const k = x.dataset.show; x.style.display = !pkg && ((k === 'dep-pct' && dep === 'pct') || (k === 'dep-fixed' && dep === 'fixed') || (k === 'dep-any' && dep !== 'none') || (k === 't-custom' && tm === 'custom') || (k === 't-manual' && tm === 'manual')) ? '' : 'none'; });
+  const vis = () => { const dep = chipVal(d, 'd-dep'); const pkg = !!($('#d-pkg', d) && $('#d-pkg', d).value);
+    $$('[data-show]', d).forEach(x => { const k = x.dataset.show; x.style.display = !pkg && ((k === 'dep-pct' && dep === 'pct') || (k === 'dep-fixed' && dep === 'fixed') || (k === 'dep-any' && dep !== 'none')) ? '' : 'none'; });
     $$('[data-pkgoff]', d).forEach(x => { x.style.display = pkg ? 'none' : ''; });
     $('#d-tzhint', d).innerHTML = tzHint($('[data-f=filmTime]', d).value, $('[data-f=filmTz]', d).value); };
   const dirty = () => { DRAWER.dirty = true; $('#d-dirty', d).textContent = t('unsaved'); vis(); };
@@ -1638,10 +1567,7 @@ async function saveCampaignDrawer(d) {
     else if (v === '' && x.type !== 'checkbox') v = k === 'brand' ? base.brand : (['contact', 'wechat', 'description', 'notes', 'account', 'city', 'location'].includes(k) ? '' : null);
     out[k] = v; });
   if ($('#d-pkg', d)) out.packageOf = $('#d-pkg', d).value || null;
-  out.status = chipVal(d, 'd-status'); out.platforms = chipVal(d, 'd-plat'); out.currency = chipVal(d, 'd-cur'); out.depositMode = chipVal(d, 'd-dep'); out.termsType = chipVal(d, 'd-terms');
-  if (out.currency !== base.currency && pays().some(p => p.campaignId === id)) {
-    if (!(await confirmBox(t('cur_change_title'), t('cur_change_msg'), t('save')))) return;
-  }
+  out.status = chipVal(d, 'd-status'); out.platforms = chipVal(d, 'd-plat'); out.currency = chipVal(d, 'd-cur'); out.depositMode = chipVal(d, 'd-dep');
   const changed = {}; for (const k of Object.keys(out)) if (JSON.stringify(out[k] ?? null) !== JSON.stringify(base[k] ?? null)) changed[k] = out[k];
   if (!Object.keys(changed).length) { DRAWER.dirty = false; closeDrawer(); return; }
   const now = S.data.campaigns[id];
@@ -1656,116 +1582,83 @@ ACT['unarchive'] = async el => { await put('campaigns', el.dataset.id, { archive
 ACT['reload-drawer'] = () => { const id = DRAWER?.id; DRAWER = null; closeDrawer(); openCampaign(id); };
 ACT['resolve-flag'] = async el => { const c = S.data.campaigns[el.dataset.id] || S.data.expenses[el.dataset.id]; const coll = S.data.campaigns[el.dataset.id] ? 'campaigns' : 'expenses';
   await put(coll, c.id, { resolvedFlags: [...(c.resolvedFlags || []), el.dataset.f] }); el.closest('.issue').remove(); toast(t('toast_resolved')); };
-ACT['pay-quick'] = el => paymentModal(null, { campaignId: el.dataset.id, type: el.dataset.type, amount: el.dataset.amt });
-ACT['edit-payment'] = el => paymentModal(S.data.payments[el.dataset.id]);
 
-/* ---------- Payment modal ---------- */
-function paymentModal(p, pre = {}) {
-  const editing = !!p; p = p || { campaignId: pre.campaignId, type: pre.type || 'installment', amount: pre.amount ? Number(pre.amount) : '', date: today(), note: '' };
-  if (!editing && pkgMain(S.data.campaigns[p.campaignId] || {})) p.campaignId = pkgMain(S.data.campaigns[p.campaignId]).id; // package: money is tracked on the main campaign
-  const pid = editing ? p.id : uid('p');
-  const active = camps().filter(c => c.id === p.campaignId || (c.status !== 'Cancelled' && !c.archived && !pkgMain(c))).sort((a, b) => D(a, 'brand').localeCompare(D(b, 'brand')));
-  const c0 = S.data.campaigns[p.campaignId];
-  const via0 = p.via || (c0?.currency === 'KRW' ? 'krbank' : 'wechat');
-  const m = modal(`<header><h2>${editing ? t('edit_payment') : t('record_payment')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
+/* ---------- Money in the Korean bank account ---------- */
+ACT['kr-add'] = el => krModal(el.dataset.id ? [el.dataset.id] : []);
+ACT['kr-edit'] = el => { const p = S.data.payments[el.dataset.id]; if (p) krEdit(p); };
+ACT['kr-tap'] = el => { // not in yet → log it · in once → edit that one · more than one → open the campaign
+  const c = S.data.campaigns[el.dataset.id]; if (!c) return; const ks = krList(c.id);
+  if (!ks.length) return krModal([c.id]); if (ks.length === 1) return krEdit(ks[0]);
+  if (DRAWER && DRAWER.id === c.id) return; openCampaign(c.id);
+};
+// What a campaign's share of a combined transfer is based on: the ¥ it paid that hasn't reached Korea yet, else its deposit or fee
+const krOpen = c => pays().filter(p => p.campaignId === c.id && p.type !== 'kr' && !inKR(p) && Number(p.amount) > 0);
+function krWeight(c) { const o = krOpen(c); if (o.length) return o.reduce((n, p) => n + Number(p.amount), 0); return (depPaid(c) && depAmt(c)) || C.num(c.fee) || 1; }
+function krModal(ids) {
+  let cs = [...new Set(ids.map(i => S.data.campaigns[i]).filter(Boolean).map(c => pkgMain(c) || c))];
+  const pick = !cs.length; const choices = liveCamps().filter(c => c.status !== 'Cancelled' && !pkgMain(c)).sort((a, b) => (krWaiting(b) - krWaiting(a)) || D(a, 'brand').localeCompare(D(b, 'brand')));
+  const one = cs.length === 1 ? cs[0] : null;
+  const m = modal(`<header><h2>🏦 ${t('kr_title')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
   <div class="body">
-    <div class="field"><label>${t('campaign')}</label><select class="inp" id="p-camp" ${editing ? 'disabled' : ''}>${!p.campaignId ? `<option value="">${t('choose')}</option>` : ''}${active.map(c => `<option value="${c.id}" ${c.id === p.campaignId ? 'selected' : ''}>${esc(D(c, 'brand'))} (${c.currency})</option>`).join('')}</select></div>
-    <div class="field"><label>${t('amount')} <span id="p-cur" class="pill"></span></label><input class="inp big" id="p-amt" inputmode="decimal" value="${p.amount ?? ''}"></div>
-    <div class="field"><label>${t('type')}</label>${chips('p-type', ['deposit', 'installment', 'final', 'full', 'adjustment'].map(x => [x, t('pt_' + x)]), p.type)}<div class="hint">${t('adj_hint')}</div></div>
-    <div class="fgrid"><div class="field"><label>${t('date_received')}</label><input type="date" class="inp" id="p-date" value="${p.date || ''}"><label class="row small" style="gap:5px"><input type="checkbox" id="p-nodate" ${editing && !p.date ? 'checked' : ''}>${t('date_unknown')}</label></div>
-    <div class="field"><label>${t('received_via')}</label><select class="inp" id="p-via">${['krbank', 'wechat', 'alipay', 'cnbank', 'mcn', 'other'].map(v => `<option value="${v}" ${via0 === v ? 'selected' : ''}>${t('via_' + v)}</option>`).join('')}</select></div></div>
-    <div class="field"><label>${t('land_status')}</label>${chips('p-land', [['held', t('land_held')], ['transit', t('land_transit')], ['landed', t('land_landed')], ['unknown', t('land_unknown')]], p.landStatus || '')}<div class="hint">${t('land_hint')}</div></div>
-    <div class="field"><label>${t('notes')}</label><input class="inp" id="p-note" value="${esc(p.note || '')}"></div>
-    <div class="issue ok" id="p-prev"></div>
+    ${pick ? `<div class="field"><label>${t('campaign')}</label><select class="inp" id="k-camp"><option value="">${t('choose')}</option>${choices.map(c => `<option value="${c.id}">${esc(D(c, 'brand'))}${c.fee ? ' · ' + F(c.fee, c.currency) : ''}</option>`).join('')}</select></div>`
+      : `<div class="tbl-wrap"><table class="tbl"><tbody>${cs.map(c => `<tr style="cursor:default"><td><b>${esc(D(c, 'brand'))}</b><div class="small muted">${[c.fee ? t('fee') + ' ' + F(c.fee, c.currency) : '', depExpected(c) && depAmt(c) ? t('deposit') + ' ' + F(depAmt(c), c.currency) + (depPaid(c) ? ' ✓' : '') : ''].filter(Boolean).join(' · ')}</div></td>${cs.length > 1 ? `<td class="num small" data-share="${c.id}"></td>` : ''}</tr>`).join('')}</tbody></table></div>`}
+    <div class="field"><label>${t(cs.length > 1 ? 'kr_amt_total' : 'kr_amt')}</label><div class="moneyin"><span class="pill">₩</span><input class="inp big" id="k-amt" inputmode="numeric" placeholder="${one && one.currency === 'KRW' && one.fee ? Number(one.fee).toLocaleString() : '0'}"></div>${cs.length > 1 ? `<div class="hint">${t('kr_split_hint')}</div>` : ''}</div>
+    <div class="fgrid"><div class="field"><label>${t('kr_date')}</label><input type="date" class="inp" id="k-date" value="${today()}"></div>
+    <div class="field"><label>${t('notes')} (${t('optional')})</label><input class="inp" id="k-note" placeholder="${t('kr_note_ph')}"></div></div>
   </div>
-  <footer>${editing ? `<button class="btn danger" id="p-del">${ic('trash')}${t('delete')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="p-save">${t('save')}</button></footer>`);
-  const el = m.el; let landTouched = !!p.landStatus;
-  const defLand = () => { const via = $('#p-via', el).value; return via === 'krbank' ? 'landed' : 'held'; };
-  const setLand = v => { $$('[data-chips=p-land] .chip', el).forEach(x => x.classList.toggle('on', x.dataset.v === v)); };
-  if (!landTouched) setLand(defLand());
-  $('[data-chips=p-land]', el).addEventListener('chipchange', () => landTouched = true);
-  $('#p-via', el).addEventListener('change', () => { if (!landTouched) setLand(defLand()); });
-  const upd = () => {
-    const c = S.data.campaigns[$('#p-camp', el).value]; $('#p-cur', el).textContent = c ? c.currency : '';
-    if (!c) { $('#p-prev', el).innerHTML = t('choose_campaign'); return; }
-    const amt = C.parseAmount($('#p-amt', el).value) || 0; const others = pays().filter(x => x.campaignId === c.id && x.id !== p.id);
-    const s = C.summarize(eff(c), [...others, { campaignId: c.id, currency: c.currency, amount: amt, type: chipVal(el, 'p-type') }], today());
-    $('#p-prev', el).innerHTML = t('pay_preview', { r: F(s.received, c.currency), f: s.fee === null ? t('unknown') : F(s.fee, c.currency), p: s.progress === null ? '—' : Math.round(s.progress * 100) + '%', o: s.outstanding === null ? '?' : F(s.outstanding, c.currency) }) + (s.overpaid ? ` <b style="color:var(--bad)">${t('overpaid', { v: F(s.overpaid, c.currency) })}</b>` : '');
-    $('#p-date', el).disabled = $('#p-nodate', el).checked;
-  };
-  el.addEventListener('input', upd); el.addEventListener('change', upd); el.addEventListener('chipchange', upd); upd();
-  guard($('#p-save', el), async () => {
-    const c = S.data.campaigns[$('#p-camp', el).value]; const amt = C.parseAmount($('#p-amt', el).value);
-    if (!c) return toast(t('choose_campaign'), 'bad'); if (!amt) return toast(t('amount_needed'), 'bad');
-    const land = chipVal(el, 'p-land') || 'unknown';
-    const doc = { campaignId: c.id, currency: c.currency, amount: amt, type: chipVal(el, 'p-type'), date: $('#p-nodate', el).checked ? null : ($('#p-date', el).value || null), via: $('#p-via', el).value, note: $('#p-note', el).value.trim(), landStatus: land };
-    if (land === 'landed' && !p.landDate) { doc.landDate = doc.date || today(); if (c.currency === 'KRW') doc.landKrw = amt; }
-    if (land !== 'landed' && p.landStatus === 'landed') { doc.landDate = null; doc.landKrw = null; doc.transferId = null; }
-    if (land === 'landed' && c.currency === 'CNY' && !p.transferId && !p.landKrw) { await put('payments', pid, { ...doc, landStatus: 'transit' }, { replace: !editing }); m.close(); landingModal([pid]); return; }
-    await put('payments', pid, doc, { replace: !editing });
-    if (editing && p.transferId && (Number(p.amount) !== amt || land !== 'landed')) { await syncTransfer(p.transferId); toast(t('toast_transfer_synced')); }
-    m.close(); toast(t('toast_pay_saved'));
-  });
-  if (editing) guard($('#p-del', el), async () => { if (await confirmBox(t('del_pay_title'), t('del_pay_msg', { v: F(p.amount, p.currency) }), t('delete'), true)) { await delPayment(p); m.close(); toast(t('toast_deleted_undo')); } });
-}
-
-/* ---------- Bank landing (CNY → KRW) ---------- */
-function landingModal(ids) {
-  const ps = ids.map(i => S.data.payments[i]).filter(Boolean);
-  const cny = ps.filter(p => p.currency === 'CNY'); const krw = ps.filter(p => p.currency === 'KRW');
-  const total = C.round(cny.reduce((s, p) => s + Number(p.amount), 0), 'CNY');
-  const ref = C.rateFor(today(), rates());
-  const m = modal(`<header><h2>🏦 ${t('land_title')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
-  <div class="body">
-    <div class="tbl-wrap"><table class="tbl"><tbody>${ps.map(p => `<tr style="cursor:default"><td>${esc(S.data.campaigns[p.campaignId]?.brand || '?')}</td><td class="small">${p.date ? fmtDate(p.date) : t('date_unknown')}</td><td class="num b">${F(Number(p.amount), p.currency)}</td></tr>`).join('')}</tbody></table></div>
-    ${cny.length ? `<div class="fgrid">
-      <div class="field"><label>${t('land_cny_total')}</label><div class="inp" style="background:var(--surface-2)">${F(total, 'CNY')}</div></div>
-      <div class="field"><label>${t('land_krw')}</label><input class="inp big" id="l-krw" inputmode="decimal" placeholder="${ref ? Math.round(total * ref.rate).toLocaleString() : ''}"></div>
-      <div class="field"><label>${t('land_date')}</label><input type="date" class="inp" id="l-date" value="${today()}"></div>
-      <div class="field"><label>${t('land_fee')}</label><input class="inp" id="l-fee" inputmode="decimal" placeholder="0"></div>
-      <div class="field full"><label>${t('land_method')}</label><input class="inp" id="l-method" list="l-methods" placeholder="${t('land_method_ph')}"><datalist id="l-methods">${['Wise', 'WeChat → Toss', 'Alipay → bank', 'Bank wire (SWIFT)', 'MCN transfer'].map(x => `<option value="${x}">`).join('')}</datalist></div>
-    </div><div class="issue ok" id="l-prev">${t('land_enter')}</div>` : ''}
-    ${krw.length ? `<div class="field"><label>${t('land_date')} (KRW)</label><input type="date" class="inp" id="l-date2" value="${today()}"><div class="hint">${t('land_krw_hint')}</div></div>` : ''}
-    <div class="field"><label>${t('notes')}</label><input class="inp" id="l-note"></div>
-  </div>
-  <footer><button class="btn" data-close>${t('cancel')}</button><button class="btn good" id="l-save">${t('land_confirm')}</button></footer>`);
+  <footer><button class="btn" data-close>${t('cancel')}</button><button class="btn good" id="k-save">✓ ${t('kr_save')}</button></footer>`);
   const el = m.el;
-  const upd = () => { const k = C.parseAmount($('#l-krw', el)?.value); if (!cny.length) return;
-    if (!k) { $('#l-prev', el).innerHTML = t('land_enter'); return; }
-    const eff = k / total; let s = t('land_eff', { r: eff.toFixed(2) });
-    if (ref) { const exp = total * ref.rate; const diff = Math.round(k - exp); s += ' · ' + t('land_vs', { r: ref.rate, d: (diff >= 0 ? '+' : '') + F(diff, 'KRW') }); }
-    $('#l-prev', el).innerHTML = s; };
-  el.addEventListener('input', upd);
-  $('#l-save', el).onclick = async () => {
-    $('#l-save', el).disabled = true;
-    try {
-      const note = $('#l-note', el).value.trim();
-      if (cny.length) {
-        const k = C.parseAmount($('#l-krw', el).value); if (!k) { toast(t('land_need_krw'), 'bad'); $('#l-save', el).disabled = false; return; }
-        const tid = uid('t'); const date = $('#l-date', el).value || today();
-        await put('transfers', tid, { date, cnyTotal: total, krwReceived: k, feeKrw: C.parseAmount($('#l-fee', el).value), method: $('#l-method', el).value.trim(), note, paymentIds: cny.map(p => p.id), effRate: k / total }, { replace: true });
-        for (const a of C.allocateTransfer(cny, k)) await put('payments', a.id, { landStatus: 'landed', transferId: tid, landKrw: a.landKrw, landDate: date });
-      }
-      for (const p of krw) await put('payments', p.id, { landStatus: 'landed', landDate: $('#l-date2', el).value || today(), landKrw: Number(p.amount) });
-      UI.landSel.clear(); m.close(); toast(t('toast_landed'));
-    } catch { $('#l-save', el).disabled = false; }
-  };
+  const shares = v => { const ws = cs.map(c => ({ id: c.id, amount: krWeight(c) })); return Object.fromEntries(C.allocateTransfer(ws, v).map(a => [a.id, a.landKrw])); };
+  if (cs.length > 1) el.addEventListener('input', () => { const v = C.parseAmount($('#k-amt', el).value); const sh = v ? shares(v) : {}; $$('[data-share]', el).forEach(td => { td.textContent = v ? F(sh[td.dataset.share], 'KRW') : ''; }); });
+  guard($('#k-save', el), async () => {
+    if (pick) { const c = S.data.campaigns[$('#k-camp', el).value]; if (!c) return toast(t('choose_campaign'), 'bad'); cs = [c]; }
+    const v = Math.round(C.parseAmount($('#k-amt', el).value) || 0); if (!(v > 0)) { $('#k-amt', el).focus(); return toast(t('kr_need'), 'bad'); }
+    const date = $('#k-date', el).value || today(); const note = $('#k-note', el).value.trim(); const sh = shares(v);
+    for (const c of cs) {
+      const share = sh[c.id]; const open = krOpen(c);
+      if (open.length) { for (const a of C.allocateTransfer(open, share)) await put('payments', a.id, { landStatus: 'landed', landKrw: a.landKrw, landDate: date, transferId: null, ...(note ? { note } : {}) }); }
+      else await put('payments', uid('p'), { campaignId: c.id, type: 'kr', currency: 'KRW', amount: share, date, landStatus: 'landed', landKrw: share, landDate: date, via: 'krbank', note }, { replace: true });
+    }
+    UI.krSel.clear(); m.close(); toast(t('toast_kr', { v: F(v, 'KRW') }));
+  });
+}
+function krEdit(p) {
+  const c = S.data.campaigns[p.campaignId];
+  const m = modal(`<header><h2>🏦 ${t('kr_edit_title')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
+  <div class="body">
+    <div class="b">${esc(c ? D(c, 'brand') : t('deleted_camp'))}</div>
+    <div class="field"><label>${t('kr_amt')}</label><div class="moneyin"><span class="pill">₩</span><input class="inp big" id="k-amt" inputmode="numeric" value="${krAmt(p) ?? ''}"></div></div>
+    <div class="fgrid"><div class="field"><label>${t('kr_date')}</label><input type="date" class="inp" id="k-date" value="${krDate(p) || ''}"></div>
+    <div class="field"><label>${t('notes')}</label><input class="inp" id="k-note" value="${esc(p.note || '')}"></div></div>
+  </div>
+  <footer><button class="btn danger" id="k-del">${t('kr_remove')}</button><span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="k-save">${t('save')}</button></footer>`);
+  const el = m.el;
+  guard($('#k-save', el), async () => {
+    const v = Math.round(C.parseAmount($('#k-amt', el).value) || 0); if (!(v > 0)) return toast(t('kr_need'), 'bad');
+    const date = $('#k-date', el).value || null; const note = $('#k-note', el).value.trim();
+    await put('payments', p.id, p.type === 'kr' ? { amount: v, landKrw: v, date, landDate: date, note } : { landStatus: 'landed', landKrw: v, landDate: date, note });
+    m.close(); toast(t('toast_saved'));
+  });
+  guard($('#k-del', el), async () => {
+    if (!(await confirmBox(t('kr_remove'), t('kr_remove_msg', { v: F(krAmt(p), 'KRW') }), t('kr_remove'), true))) return;
+    if (p.type === 'kr') await del('payments', p.id); // logged here: goes to Recently deleted
+    else await put('payments', p.id, { landStatus: 'held', landKrw: null, landDate: null, transferId: null }); // a brand payment stays on record, just not in Korea yet
+    m.close(); toast(t('toast_saved'));
+  });
 }
 
 /* ---------- Calendar ---------- */
-const EVT = { flight: ['--ev-flight', 'ev_flight'], stay: ['--ev-stay', 'ev_stay'], film: ['--ev-film', 'ev_film'], book: ['--ev-book', 'ev_book'], plan: ['--ev-plan', 'ev_plan'], pub: ['--ev-pub', 'ev_pub'], dep: ['--ev-dep', 'ev_dep'], final: ['--ev-final', 'ev_final'], over: ['--ev-over', 'ev_over'], appt: ['--ev-appt', 'ev_appt'] };
+const EVT = { flight: ['--ev-flight', 'ev_flight'], stay: ['--ev-stay', 'ev_stay'], film: ['--ev-film', 'ev_film'], book: ['--ev-book', 'ev_book'], plan: ['--ev-plan', 'ev_plan'], pub: ['--ev-pub', 'ev_pub'], dep: ['--ev-dep', 'ev_dep'], over: ['--ev-over', 'ev_over'], appt: ['--ev-appt', 'ev_appt'] };
 const calTypes = () => UI.cal.types || PREF.calTypes || Object.keys(EVT).filter(k => k !== 'book'); // the day a campaign was typed in is noise by default
 function calEvents(all) {
   const ev = []; const td = today();
   for (const c of camps()) {
-    if (c.status === 'Cancelled') continue; const s = sumOf(c);
+    if (c.status === 'Cancelled') continue;
     if (c.filmDate) ev.push({ date: c.filmDate, type: 'film', label: (c.filmTime ? c.filmTime + ' ' : '') + D(c, 'brand'), id: c.id });
     if (c.bookingDate && C.CONFIRMED_SET.has(c.status)) ev.push({ date: c.bookingDate, type: 'book', label: D(c, 'brand'), id: c.id });
     if (c.expPubDate && !c.actPubDate) ev.push({ date: c.expPubDate, type: 'plan', label: D(c, 'brand'), id: c.id });
     if (c.actPubDate) ev.push({ date: c.actPubDate, type: 'pub', label: D(c, 'brand'), id: c.id });
-    const depShort = s.depReq ? s.depReq - s.depReceived : 0;
-    if (c.depositDue && depShort > 0) ev.push({ date: c.depositDue, type: c.depositDue < td ? 'over' : 'dep', label: `${D(c, 'brand')} ${F(depShort, c.currency)}`, id: c.id });
-    if (s.due && s.outstanding > 0) ev.push({ date: s.due.date, type: s.due.enforceable && s.due.date < td ? 'over' : 'final', est: !s.due.enforceable, label: `${D(c, 'brand')} ${F(s.outstanding, c.currency)}`, id: c.id });
+    if (c.depositDue && depExpected(c) && !depPaid(c)) ev.push({ date: c.depositDue, type: c.depositDue < td ? 'over' : 'dep', label: `${D(c, 'brand')}${depAmt(c) ? ' ' + F(depAmt(c), c.currency) : ''}`, id: c.id });
   }
   for (const a of list('appts')) {
     const type = a.kind === 'flight' ? 'flight' : a.kind === 'stay' ? 'stay' : a.kind === 'shoot' ? 'film' : 'appt';
@@ -1779,7 +1672,7 @@ function calEvents(all) {
 VIEWS_R.calendar = () => {
   const k = UI.cal; const [y, mo, dd] = k.anchor.split('-').map(Number); const td = today();
   const ev = calEvents(); const byDay = {}; ev.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
-  const order = ['over', 'flight', 'film', 'stay', 'dep', 'final', 'plan', 'pub', 'book', 'appt'];
+  const order = ['over', 'flight', 'film', 'stay', 'dep', 'plan', 'pub', 'book', 'appt'];
   Object.values(byDay).forEach(a => a.sort((p, q) => order.indexOf(p.type) - order.indexOf(q.type)));
   let days = [], title;
   if (k.mode === 'month') {
@@ -1808,7 +1701,7 @@ VIEWS_R.calendar = () => {
   </div>
   ${k.mode === 'month' ? (() => { const md = days.filter(d => d.slice(5, 7) === C.pad(mo) && (byDay[d] || []).some(e => !e.cont));
     return `<div class="card cal-agenda" style="margin-top:12px"><h3>${title}</h3>${md.length ? `<div class="agenda">${md.map(d => `<div class="ag-day"><div class="ag-date">${d === td ? t('today') + ' · ' : ''}${fmtDate(d, { short: true, wd: true })}</div>${byDay[d].filter(e => !e.cont).map(e => `<div class="ag-ev" data-act="cal-ev" ${e.id ? `data-id="${e.id}"` : ''} ${e.appt ? `data-appt="${e.appt}"` : ''}><i style="background:var(${EVT[e.type][0]})"></i><span>${esc(e.label)}</span><em>${t(EVT[e.type][1])}</em></div>`).join('')}</div>`).join('')}</div>` : `<div class="empty small">${t('sched_empty_m')}</div>`}</div>`; })() : ''}
-  <div class="legend">${Object.entries(EVT).map(([key, [v, l]]) => `<span style="cursor:pointer;opacity:${types.includes(key) ? 1 : .35}" data-act="cal-type" data-v="${key}"><i class="dot" style="background:var(${v})"></i>${t(l)}</span>`).join('')}<span><i class="dot" style="border:1.5px dashed var(--muted)"></i>${t('ev_est_note')}</span></div>
+  <div class="legend">${Object.entries(EVT).map(([key, [v, l]]) => `<span style="cursor:pointer;opacity:${types.includes(key) ? 1 : .35}" data-act="cal-type" data-v="${key}"><i class="dot" style="background:var(${v})"></i>${t(l)}</span>`).join('')}</div>
   <p class="hint">${t('cal_hint')}</p>`;
 };
 ACT['cal-step'] = el => { const k = UI.cal; const [y, m, d] = k.anchor.split('-').map(Number); k.anchor = k.mode === 'month' ? new Date(Date.UTC(y, m - 1 + Number(el.dataset.d), 1)).toISOString().slice(0, 10) : C.addDays(k.anchor, 7 * el.dataset.d); render(); };
@@ -1924,59 +1817,6 @@ document.addEventListener('mousedown', e => {
 });
 document.addEventListener('focusout', e => { const inp = e.target; if (!inp.dataset || !inp.dataset.ap) return;
   setTimeout(() => { const box = inp.parentElement.querySelector('.ap-list'); if (box) box.style.display = 'none'; if (AIRPORTS) apResolve(inp); else loadAirports()?.then(() => apResolve(inp)); }, 150); });
-function flightLinks(from, to, date, fno) {
-  const f = toIATA(from), tt = toIATA(to); const out = [];
-  if (f && tt && date) {
-    out.push(['Google Flights', `https://www.google.com/travel/flights?q=${encodeURIComponent(`one way flights from ${f} to ${tt} on ${date}`)}&curr=KRW&hl=en`]);
-    out.push(['Skyscanner', `https://www.skyscanner.co.kr/transport/flights/${f.toLowerCase()}/${tt.toLowerCase()}/${date.slice(2, 4)}${date.slice(5, 7)}${date.slice(8, 10)}/?adultsv2=1&cabinclass=economy&rtn=0`]);
-    out.push(['Ctrip', `https://flights.ctrip.com/online/list/oneway-${f.toLowerCase()}-${tt.toLowerCase()}?depdate=${date}&cabin=y_s&adult=1`]);
-    out.push(['Trip.com', `https://www.trip.com/flights/showfarefirst?dcity=${f.toLowerCase()}&acity=${tt.toLowerCase()}&ddate=${date}&triptype=ow&class=y&quantity=1&curr=KRW`]);
-  }
-  const n = String(fno || '').replace(/\s+/g, '').toUpperCase();
-  if (/^[A-Z0-9]{2}\d{1,4}$/.test(n)) { out.push(['Flightradar24', `https://www.flightradar24.com/data/flights/${n.toLowerCase()}`]); out.push(['FlightAware', `https://www.flightaware.com/live/flight/${n}`]); }
-  return out;
-}
-var CTRIP_CITY = { ICN: 'SEL', GMP: 'SEL', PVG: 'SHA', SHA: 'SHA', PEK: 'BJS', PKX: 'BJS', NRT: 'TYO', HND: 'TYO', KIX: 'OSA', ITM: 'OSA', TFU: 'CTU', CTU: 'CTU', BKK: 'BKK', DMK: 'BKK' };
-function ctripApp(from, to, date) {
-  const f0 = toIATA(from), t0 = toIATA(to); if (!f0 || !t0 || !date) return 'ctrip://wireless/';
-  const f = CTRIP_CITY[f0] || f0, tt = CTRIP_CITY[t0] || t0;
-  let b64 = ''; try { b64 = btoa(`https://m.ctrip.com/html5/flight/swift/international/${f}/${tt}/${date}`); } catch (e) { return 'ctrip://wireless/'; }
-  return `ctrip://wireless/h5?url=${encodeURIComponent(b64)}&type=1`;
-}
-const pcValid = (pc, from, to, date) => !!(pc && from && to && pc.from === from && pc.to === to && pc.date === date);
-function priceBoxHtml(pc0, a) {
-  const from = toIATA(a?.from) || a?.from, to = toIATA(a?.to) || a?.to;
-  const pc = pcValid(pc0, from, to, a?.date) ? pc0 : null; // a price for another route or date is not shown
-  const links = flightLinks(a?.from, a?.to, a?.date, a?.flightNo);
-  const opts = pc && pc.options ? pc.options : [];
-  const hm = m => m ? `${Math.floor(m / 60)}h ${m % 60}m` : '';
-  const tm = s => s ? s.slice(11, 16) : '';
-  const direct = pc ? (pc.cheapestDirect || opts.find(o => !o.stops) || null) : null;
-  const line = (o, tag) => `<div class="fopt ${tag ? 'best' : ''}"><div><b>${F(o.price, pc.currency)}</b>${tag ? ` <span class="pill good">${tag}</span>` : ''}</div><div class="small">${esc(o.airlines)} ${esc(o.flightNos || '')}</div><div class="small muted">${tm(o.dep)} ${esc(o.depAirport)} → ${tm(o.arr)} ${esc(o.arrAirport)} · ${hm(o.durationMin)} · ${o.stops ? t('fp_stops', { n: o.stops }) : t('fp_direct')}</div></div>`;
-  const same = (x, y) => x && y && x.price === y.price && x.flightNos === y.flightNos;
-  return `<div class="row" style="justify-content:space-between"><b>💸 ${t('fp_title')}</b><button type="button" class="btn sm primary" data-act="fp-check">${pc ? t('fp_recheck') : t('fp_check')}</button></div>
-    <div class="field" style="margin:6px 0 2px"><label>${t('fp_ret')}</label><input type="date" class="inp" id="a-ret" value="${a?.ret || ''}"></div>
-    ${pc ? `<div class="hint">${pc.roundTrip ? `<span class="pill acc">${t('fp_rt')}</span> ` : ''}${t('fp_checked', { d: new Date(pc.checkedAt).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), r: pc.from + ' → ' + pc.to + ' · ' + fmtDate(pc.date, { short: true }) + (pc.roundTrip ? ' ⇄ ' + fmtDate(pc.returnDate, { short: true }) : '') })}${pc.insights && pc.insights.level ? ` · <span class="pill ${pc.insights.level === 'low' ? 'good' : pc.insights.level === 'high' ? 'bad' : ''}">${t('fp_level_' + pc.insights.level) || pc.insights.level}</span>` : ''}</div>
-      ${pc.roundTrip ? `<div class="hint">${t('fp_rt_note')}</div>` : pc.askedReturn ? `<div class="hint">${t('fp_rt_unavail')}</div>` : ''}
-      ${opts.length ? `<div class="fopts">${direct && !same(direct, opts[0]) ? line(direct, t('fp_direct_best')) : ''}${opts.map((o, i) => same(o, direct) && i ? '' : line(o, i === 0 ? (same(o, direct) ? t('fp_cheapest') + ' · ' + t('fp_direct') : t('fp_cheapest')) : '')).join('')}</div>${direct ? '' : `<div class="hint">${t('fp_no_direct')}</div>`}` : `<div class="hint">${t('fp_none')}</div>`}` : `<div class="hint">${t('fp_hint')}</div>`}
-    ${links.length ? `<div class="chips" style="margin-top:4px">${(pc && pc.googleUrl ? [['Google Flights', pc.googleUrl], ...links.filter(l => !l[0].includes('Google Flights'))] : links).map(([l, u]) => (l.includes('Ctrip') && IS_PHONE ? `<a class="chip" href="${esc(ctripApp(a?.from, a?.to, a?.date))}">${esc(l)} ↗</a>` : `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`)).join('')}</div>` : ''}`;
-}
-ACT['fp-check'] = async el => {
-  const box = el.closest('.pricebox'); const m = el.closest('.modal');
-  const from = toIATA($('#a-from', m).value), to = toIATA($('#a-to', m).value), date = $('#a-date', m).value;
-  if (!from || !to || !date) return toast(t('fp_need'), 'bad');
-  const ret = $('#a-ret', m) ? $('#a-ret', m).value : ''; if (ret && ret < date) return toast(t('end_before'), 'bad');
-  if (!window.API || !API.flightPrices) return toast(t('fp_unavail'), 'bad');
-  if (el.disabled) return; el.disabled = true; el.textContent = t('fp_checking');
-  try {
-    const pc = await API.flightPrices({ from, to, date, currency: 'KRW', ...(ret ? { returnDate: ret } : {}) });
-    if (pc.error) throw new Error(pc.error);
-    if (ret && !pc.roundTrip) pc.askedReturn = ret;
-    m._priceCheck = pc; m._ret = ret;
-    box.innerHTML = priceBoxHtml(pc, { from, to, date, flightNo: $('#a-fno', m).value, ret });
-    if (m._apptId && S.data.appts[m._apptId]) await put('appts', m._apptId, { priceCheck: pc }, { silent: true }).catch(() => {});
-  } catch (e) { toast(t('fp_failed') + (e && e.message ? ' (' + e.message + ')' : ''), 'bad'); el.disabled = false; el.textContent = t('fp_check'); }
-};
 /* the ticket as an expense, straight from the flight */
 function ticketRowHtml(apptId) {
   const linked = list('expenses').filter(e => e.apptId === apptId);
@@ -1987,7 +1827,7 @@ ACT['tk-log'] = el => { const m = el.closest('.modal'); const from = toIATA($('#
   expenseModal(null, { name: t('tk_name', { r: [[from, to].filter(Boolean).join('→'), fno].filter(Boolean).join(' ') }), category: 'flight', date: $('#a-date', m).value || today(), campaignId: $('#a-camp', m).value || null, apptId: m._newId }); };
 function apptLabel(a) {
   const k = a.kind || 'other';
-  if (k === 'flight') return `✈️ ${a.time ? a.time + ' ' : ''}${[a.from, a.to].filter(Boolean).join('→') || D(a, 'title')}${a.flightNo ? ' ' + a.flightNo : ''}${pcValid(a.priceCheck, a.from, a.to, a.date) && a.priceCheck.cheapest ? ' · ' + F(a.priceCheck.cheapest.price, a.priceCheck.currency) : ''}`;
+  if (k === 'flight') return `✈️ ${a.time ? a.time + ' ' : ''}${[a.from, a.to].filter(Boolean).join('→') || D(a, 'title')}${a.flightNo ? ' ' + a.flightNo : ''}`;
   if (k === 'stay') return `🏨 ${D(a, 'title')}`;
   return `${(EV_KINDS.find(x => x[0] === k) || ['', '📌'])[1]} ${a.time ? a.time + ' ' : ''}${D(a, 'title')}`;
 }
@@ -2010,13 +1850,12 @@ function apptModal(a, date, kind) {
     <div data-k="flight" class="fgrid"><div class="field"><label>✈️ ${t('mi_earned')} (${t('optional')})</label><div class="row" style="flex-wrap:nowrap"><input type="number" inputmode="numeric" class="inp" id="a-miles" value="${a.miles && a.miles.amount || ''}" placeholder="e.g. 1500"><select class="inp" id="a-mprog" style="width:130px">${MI_PROGS.map(([k, l]) => `<option value="${k}" ${(a.miles && a.miles.prog || 'skypass') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
       <div class="field"><label>${t('mi_for')}</label>${chips('a-mwho', miWhoOpts(), a.miles && a.miles.who || 'both')}</div></div>
     <div data-k="flight" style="margin:-4px 0 10px"><button type="button" class="btn sm" data-act="mi-claim-form">🎫 ${t('ff_btn')}</button>${claimedNote(a)}<div class="hint" id="a-ffinfo"></div></div>
-    <div data-k="flight" class="pricebox" id="a-price">${priceBoxHtml(a.priceCheck, { ...a, ret: a.priceCheck && a.priceCheck.returnDate || '' })}</div>
     <div data-k="flight" id="a-ticket" style="margin:-2px 0 4px">${ticketRowHtml(id)}</div>
     <div class="field"><label>${t('campaign')} (${t('optional')})</label><select class="inp" id="a-camp"><option value="">—</option>${camps().filter(c => !c.archived || c.id === a.campaignId).sort((x, y) => x.brand.localeCompare(y.brand)).map(c => `<option value="${c.id}" ${a.campaignId === c.id ? 'selected' : ''}>${esc(D(c, 'brand'))}</option>`).join('')}</select></div>
     <div class="field"><label>${t('notes')}</label><input class="inp" id="a-note" value="${esc(a.note || '')}" placeholder="${t('ev_note_ph')}">${trHint(a, 'note')}</div>
   </div>
   <footer>${editing ? `<button class="btn danger" id="a-del">${t('delete')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="a-save">${t('save')}</button></footer>`);
-  const el = m.el; const mm = $('.modal', el); mm._apptId = editing ? a.id : null; mm._newId = id; mm._priceCheck = a.priceCheck || null; mm._ret = a.priceCheck && a.priceCheck.returnDate || '';
+  const el = m.el; const mm = $('.modal', el); mm._apptId = editing ? a.id : null; mm._newId = id;
   loadAirports()?.then(() => $$('[data-ap]', el).forEach(i => { if (i.value) apResolve(i); }));
   // departure airport decides the clock: leaving China → China time, leaving Korea → Korea time (until you pick one yourself)
   let tzTouched = editing; $('#a-tz', el).addEventListener('change', () => { tzTouched = true; });
@@ -2040,19 +1879,12 @@ function apptModal(a, date, kind) {
     if (!title || !date) return toast(kind === 'flight' ? t('fl_need') : t('appt_need'), 'bad');
     const end = kind === 'flight' ? null : ($('#a-end', el).value || null);
     if (end && end < date) return toast(t('end_before'), 'bad');
-    const pc = kind === 'flight' && pcValid(mm._priceCheck, from, to, date) ? mm._priceCheck : null; // a price checked for another route or date is dropped
     await put('appts', id, { kind, title, date, endDate: end, time: $('#a-time', el).value || null, endTime: kind === 'flight' ? ($('#a-etime', el).value || null) : null, tz: $('#a-tz', el).value,
       from: kind === 'flight' ? from : null, to: kind === 'flight' ? to : null, flightNo: kind === 'flight' ? $('#a-fno', el).value.trim().toUpperCase() : null, ticketNo: kind === 'flight' ? ($('#a-tkt', el).value.trim() || null) : null,
-      campaignId: $('#a-camp', el).value || null, note: $('#a-note', el).value.trim(), miles: kind === 'flight' && +$('#a-miles', el).value > 0 ? { amount: Math.round(+$('#a-miles', el).value), prog: $('#a-mprog', el).value, who: chipVal(el, 'a-mwho') || 'both' } : null, priceCheck: pc }, { replace: !editing });
+      campaignId: $('#a-camp', el).value || null, note: $('#a-note', el).value.trim(), miles: kind === 'flight' && +$('#a-miles', el).value > 0 ? { amount: Math.round(+$('#a-miles', el).value), prog: $('#a-mprog', el).value, who: chipVal(el, 'a-mwho') || 'both' } : null }, { replace: !editing });
     m.close(); toast(t('toast_saved')); });
   if (editing) guard($('#a-del', el), async () => { if (await confirmBox(t('delete'), esc(apptLabel(a)), t('delete'), true)) { await del('appts', a.id); m.close(); toast(t('toast_deleted_undo')); } });
 }
-document.addEventListener('change', e => {
-  if (!e.target.matches || !e.target.matches('#a-from,#a-to,#a-date,#a-fno,#a-ret')) return;
-  const m = e.target.closest('.modal'); const box = m && $('#a-price', m); if (!box) return;
-  if (e.target.id === 'a-ret') { m._ret = e.target.value; return; }
-  setTimeout(() => { box.innerHTML = priceBoxHtml(m._priceCheck, { from: $('#a-from', m).value, to: $('#a-to', m).value, date: $('#a-date', m).value, flightNo: $('#a-fno', m).value, ret: m._ret || '' }); }, 50);
-});
 
 /* ---------- Frequent flyer miles ---------- */
 var MI_PROGS = [['skypass', 'SKYPASS'], ['asiana', 'Asiana Club'], ['trip', 'Ctrip / Trip Coins'], ['other', 'Other']];
@@ -2201,77 +2033,40 @@ function chromeLink(url, label, cls) {
 }
 
 /* ===== APP part 3: payments view, expenses, finance, reports, setup, boot ===== */
-VIEWS_R.payments = () => {
-  const tab = UI.payTab;
-  const tabs = [['recv', t('tab_recv')], ['tx', t('tab_tx')], ['land', '🏦 ' + t('tab_land')]];
-  let body = '';
-  if (tab === 'recv') {
-    const rows = liveCamps().filter(c => c.status !== 'Cancelled').map(c => [c, sumOf(c)]).filter(([c, s]) => s.outstanding || s.fee === null || s.overdue.length)
-      .sort((a, b) => (b[1].overdue.length - a[1].overdue.length) || ((a[1].due?.date || '9') > (b[1].due?.date || '9') ? 1 : -1));
-    const recBtn = (c, s) => `<button class="btn sm good" data-act="pay-quick" data-id="${c.id}" data-type="${s.depReq && s.depReceived < s.depReq ? 'deposit' : 'final'}" data-amt="${s.depReq && s.depReceived < s.depReq ? C.round(s.depReq - s.depReceived, c.currency) : (s.outstanding || '')}">+ ${t('record')}</button>`;
-    const dueTxt = s => s.overdue.length ? `<span class="pill bad">${t('overdue')} · ${fmtDate(s.overdue[0].date, { short: true })}</span>` : s.due ? `${fmtDate(s.due.date, { short: true })} <span class="pill ${s.due.enforceable ? 'acc' : ''}">${t(s.due.enforceable ? 'contractual' : 'estimated')}</span>` : `<span class="faint">${t('due_none_short')}</span>`;
-    body = rows.length && isPhone() ? `<div class="clist">${rows.map(([c, s]) => `<div class="ccard" data-act="open-campaign" data-id="${c.id}">
-        <div class="c1"><b>${esc(D(c, 'brand'))}</b><span class="sp"></span><b>${s.outstanding === null ? `<span class="flag">${t('unknown')}</span>` : F(s.outstanding, c.currency)}</b></div>
-        <div class="c2">${tStatus(c.status)} · ${t('fee')} ${s.fee === null ? '?' : F(s.fee, c.currency)} · ${t('received')} ${F(s.received, c.currency)}</div>
-        <div class="c3"><span class="small">${s.overdue.length ? '' : `<span class="muted">${t('due')}:</span> `}${dueTxt(s)}</span><span class="sp"></span>${recBtn(c, s)}</div></div>`).join('')}</div>`
-      : rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('brand')}</th><th class="num">${t('fee')}</th><th class="num hide-m">${t('received')}</th><th class="num">${t('outstanding')}</th><th class="hide-m">${t('deposit')}</th><th>${t('next_due')}</th><th></th></tr></thead><tbody>
-      ${rows.map(([c, s]) => `<tr data-act="open-campaign" data-id="${c.id}"><td><div class="b">${esc(D(c, 'brand'))}</div><div class="small muted">${tStatus(c.status)}</div></td>
-      <td class="num">${s.fee === null ? `<span class="flag">${t('unknown')}</span>` : F(s.fee, c.currency)}</td><td class="num hide-m">${F(s.received, c.currency)}</td>
-      <td class="num b">${s.outstanding === null ? '?' : F(s.outstanding, c.currency)}</td>
-      <td class="hide-m small">${c.depositMode === 'none' ? '<span class="faint">—</span>' : `${F(s.depReceived, c.currency)} / ${F(s.depReq, c.currency)}${c.depositDue ? `<div class="faint">${t('due')} ${fmtDate(c.depositDue, { short: true })}</div>` : ''}`}</td>
-      <td class="small nowrap">${s.overdue.length ? `<span class="pill bad">${t('overdue')} · ${fmtDate(s.overdue[0].date, { short: true })}</span>` : s.due ? `${fmtDate(s.due.date)} <span class="pill ${s.due.enforceable ? 'acc' : ''}">${t(s.due.enforceable ? 'contractual' : 'estimated')}</span>` : `<span class="faint">${t('due_none_short')}</span>`}</td>
-      <td>${recBtn(c, s)}</td></tr>`).join('')}
-      </tbody></table></div>` : `<div class="card empty">${t('no_recv')}</div>`;
-  }
-  if (tab === 'tx') {
-    const q = C.norm(UI.txq);
-    const ps = pays().filter(p => !q || C.norm((S.data.campaigns[p.campaignId]?.brand || '') + ' ' + (p.note || '') + ' ' + p.type).includes(q)).sort((a, b) => (b.date || '0') > (a.date || '0') ? 1 : -1);
-    const tot = C.zero(); ps.forEach(p => C.addTo(tot, p.currency, Number(p.amount)));
-    body = `<div class="toolbar"><div class="search">${ic('search')}<input class="inp" id="tx-q" placeholder="${t('search')}" value="${esc(UI.txq)}"></div><span class="muted small">${t('total')}: ${multi(tot)}</span></div>
-    ${ps.length && isPhone() ? `<div class="clist">${ps.map(p => `<div class="ccard" data-act="edit-payment" data-id="${p.id}">
-        <div class="c1"><b>${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : t('deleted_camp'))}</b><span class="sp"></span><b>${F(Number(p.amount), p.currency)}</b></div>
-        <div class="c3"><span class="small muted">${p.date ? fmtDate(p.date, { short: true }) : `<span class="flag">${t('date_unknown')}</span>`} · ${t('pt_' + p.type)}${p.via ? ' · ' + t('via_' + p.via) : ''}</span><span class="sp"></span>${landPill(p)}</div></div>`).join('')}</div>`
-      : ps.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('campaign')}</th><th>${t('type')}</th><th class="num">${t('amount')}</th><th class="hide-m">${t('received_via')}</th><th>${t('land_status')}</th><th class="hide-m">${t('notes')}</th></tr></thead><tbody>
-    ${ps.map(p => `<tr data-act="edit-payment" data-id="${p.id}"><td class="nowrap small">${p.date ? fmtDate(p.date) : `<span class="flag">${t('date_unknown')}</span>`}</td><td>${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : t('deleted_camp'))}</td><td><span class="pill">${t('pt_' + p.type)}</span></td><td class="num b">${F(Number(p.amount), p.currency)}</td><td class="hide-m small">${p.via ? t('via_' + p.via) : '—'}</td><td>${landPill(p)}</td><td class="hide-m small muted">${esc(p.note || '')}</td></tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${t('no_payments')}</div>`}`;
-  }
-  if (tab === 'land') {
-    const ps = pays().filter(p => !p.archived); const sel = UI.landSel;
-    const held = ps.filter(p => p.landStatus === 'held'), transit = ps.filter(p => p.landStatus === 'transit'), unk = ps.filter(p => !p.landStatus || p.landStatus === 'unknown');
-    const sumC = a => { const z = C.zero(); a.forEach(p => C.addTo(z, p.currency, Number(p.amount))); return z; };
-    const trs = list('transfers').sort((a, b) => b.date > a.date ? 1 : -1);
-    const landedMonth = ps.filter(p => p.landStatus === 'landed' && (p.landDate || '').slice(0, 7) === today().slice(0, 7)).reduce((s, p) => s + (C.landedKRW(p, S.data.transfers) || 0), 0);
-    const totC = trs.reduce((s, x) => s + Number(x.cnyTotal || 0), 0), totK = trs.reduce((s, x) => s + Number(x.krwReceived || 0), 0);
-    const row = p => `<tr><td style="width:30px"><input type="checkbox" data-landsel="${p.id}" ${sel.has(p.id) ? 'checked' : ''}></td><td data-act="edit-payment" data-id="${p.id}" style="cursor:pointer"><div class="b">${esc(S.data.campaigns[p.campaignId] ? D(S.data.campaigns[p.campaignId], 'brand') : '?')}</div><div class="small muted">${t('pt_' + p.type)}${p.via ? ' · ' + t('via_' + p.via) : ''} · ${p.date ? fmtDate(p.date, { short: true }) : t('date_unknown')}</div></td><td class="num b">${F(Number(p.amount), p.currency)}</td><td class="hide-m">${landPill(p)}</td></tr>`;
-    const group = (title, arr, hint) => `<div class="sec-title">${title} <span class="faint">(${arr.length})</span></div>${hint ? `<p class="hint" style="margin-top:-4px">${hint}</p>` : ''}${arr.length ? `<div class="tbl-wrap"><table class="tbl"><tbody>${arr.map(row).join('')}</tbody></table></div>` : `<div class="hint">${t('none')}</div>`}`;
-    body = `<div class="card" style="margin-bottom:14px"><div class="landflow"><span class="st on">① ${t('land_held')}</span>→<span class="st on">② ${t('land_transit')}</span>→<span class="st done">③ ${t('land_landed')}</span></div><p class="hint" style="margin-bottom:0">${t('land_explain')}</p></div>
-    <div class="grid g4">
-      <div class="card kpi"><div class="lbl">${t('land_held')}</div><div class="val">${multiKpi(sumC(held))}</div><div class="sub">${held.length} ${t('payments_l')}</div></div>
-      <div class="card kpi"><div class="lbl">${t('land_transit')}</div><div class="val">${multiKpi(sumC(transit))}</div><div class="sub">${transit.length} ${t('payments_l')}</div></div>
-      <div class="card kpi"><div class="lbl">${t('land_this_month')}</div><div class="val">${F(landedMonth, 'KRW')}</div><div class="sub">${t('land_kr_bank')}</div></div>
-      <div class="card kpi"><div class="lbl">${t('land_avg_rate')}</div><div class="val">${totC ? '₩' + (totK / totC).toFixed(2) : '—'}</div><div class="sub">${t('land_avg_sub', { n: trs.length })}</div></div>
-    </div>
-    <div class="toolbar" style="margin-top:16px;position:sticky;top:58px;z-index:5;background:var(--bg);padding:8px 0">
-      <b>${t('selected', { n: sel.size })}</b>
-      <button class="btn" data-act="land-transit" ${sel.size ? '' : 'disabled'}>→ ${t('mark_transit')}</button>
-      <button class="btn good" data-act="land-open" ${sel.size ? '' : 'disabled'}>🏦 ${t('mark_landed')}</button>
-      <button class="btn ghost" data-act="land-clear" ${sel.size ? '' : 'disabled'}>${t('clear')}</button>
-    </div>
-    ${group(t('land_held'), held)}${group(t('land_transit'), transit)}${group(t('land_unknown'), unk, t('land_unknown_hint'))}
-    <div class="sec-title">${t('transfers')}</div>
-    ${trs.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('land_date')}</th><th class="num">CNY</th><th class="num">${t('land_krw_short')}</th><th class="num">${t('rate')}</th><th class="num hide-m">${t('land_fee')}</th><th class="hide-m">${t('land_method')}</th><th></th></tr></thead><tbody>
-      ${trs.map(x => `<tr style="cursor:default"><td>${fmtDate(x.date)}</td><td class="num">${F(Number(x.cnyTotal), 'CNY')}</td><td class="num b">${F(Number(x.krwReceived), 'KRW')}</td><td class="num">₩${(Number(x.krwReceived) / Number(x.cnyTotal)).toFixed(2)}</td><td class="num hide-m">${x.feeKrw ? F(x.feeKrw, 'KRW') : '—'}</td><td class="hide-m small">${esc(x.method || '')} <span class="faint">${(x.paymentIds || []).length} ${t('payments_l')}</span></td><td><button class="btn sm ghost danger" data-act="undo-transfer" data-id="${x.id}">${t('undo')}</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="hint">${t('no_transfers')}</div>`}`;
-  }
-  return `<div class="tabbar"><div class="tabs">${tabs.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="pay-tab" data-v="${k}">${l}</button>`).join('')}</div><button class="btn primary" data-act="pay-new">+ ${t('record_payment')}</button></div>${body}`;
+VIEWS_R.payments = () => { // a simple checklist: deposit paid? money in the Korean account?
+  const tab = UI.payTab === 'all' ? 'all' : 'wait'; const sel = UI.krSel; const td = today();
+  const live = liveCamps().filter(c => c.status !== 'Cancelled' && !pkgMain(c));
+  const waiting = live.filter(krWaiting);
+  const rows = (tab === 'all' ? live : waiting).sort((a, b) => (depLate(b) - depLate(a)) || ((b.filmDate || '') > (a.filmDate || '') ? 1 : -1));
+  [...sel].forEach(id => { if (!S.data.campaigns[id] || krDone(S.data.campaigns[id])) sel.delete(id); });
+  const mon = krIn(C.periodRange('month', td.slice(0, 7) + '-01'));
+  const depOpen = live.filter(c => C.CONFIRMED_SET.has(c.status) && depExpected(c) && !depPaid(c)); const depTot = C.zero(); depOpen.forEach(c => C.addTo(depTot, c.currency, depAmt(c) || 0));
+  const notIn = live.filter(c => C.CONFIRMED_SET.has(c.status) && depPaid(c) && !krDone(c));
+  const selBox = c => krDone(c) ? '' : `<label class="selbox"><input type="checkbox" data-krsel="${c.id}" ${sel.has(c.id) ? 'checked' : ''} aria-label="${t('select')}"></label>`;
+  const info = c => [c.filmDate ? '🎬 ' + fmtDate(c.filmDate, { short: true }) : '', C.num(c.fee) !== null ? t('fee') + ' ' + F(c.fee, c.currency) : ''].filter(Boolean).join(' · ');
+  const list_ = rows.length ? (isPhone() ? `<div class="clist">${rows.map(c => `<div class="ccard" style="flex-direction:row;cursor:default">${selBox(c)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:7px">
+      <div class="c1" data-act="open-campaign" data-id="${c.id}" style="cursor:pointer"><b>${esc(D(c, 'brand'))}</b><span class="sp"></span>${statusPill(c.status)}</div>
+      ${info(c) ? `<div class="c2" data-act="open-campaign" data-id="${c.id}" style="cursor:pointer">${info(c)}</div>` : ''}
+      <div class="cks">${depCheck(c)}${krCheck(c)}</div></div></div>`).join('')}</div>`
+    : `<div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:34px"></th><th>${t('brand')}</th><th>${t('filming')}</th><th class="num">${t('fee')}</th><th>${t('ck_dep')}</th><th>${t('ck_kr')}</th></tr></thead><tbody>
+      ${rows.map(c => `<tr style="cursor:default"><td>${selBox(c)}</td><td data-act="open-campaign" data-id="${c.id}" style="cursor:pointer"><div class="b">${esc(D(c, 'brand'))}</div><div class="small muted">${tStatus(c.status)}</div></td><td class="small nowrap">${fmtDate(c.filmDate, { short: true })}</td><td class="num">${C.num(c.fee) === null ? `<span class="flag">${t('unknown')}</span>` : F(c.fee, c.currency)}</td><td>${depCheck(c)}</td><td>${krCheck(c)}</td></tr>`).join('')}</tbody></table></div>`)
+    : `<div class="card empty">${t(tab === 'all' ? 'no_campaigns' : 'kr_all_done')}</div>`;
+  const recent = krList().slice(0, 15);
+  return `<div class="grid g3">
+    <div class="card kpi accent" style="cursor:pointer" data-act="kr-month"><div class="lbl">${ic('bank')} ${t('k_kr')} · ${fmtMonth(td.slice(0, 7))}</div><div class="val">${F(mon.v, 'KRW')}</div><div class="sub">${t('k_kr_sub', { n: mon.n })}</div></div>
+    <div class="card kpi"><div class="lbl">💰 ${t('k_dep_open')}</div><div class="val">${depOpen.length}</div><div class="sub">${depOpen.length ? multi(depTot) : t('none')}</div></div>
+    <div class="card kpi"><div class="lbl">🏦 ${t('k_notin')}</div><div class="val">${notIn.length}</div><div class="sub">${t('k_notin_sub')}</div></div>
+  </div>
+  <div class="tabbar" style="margin-top:16px"><div class="tabs"><button class="${tab === 'wait' ? 'on' : ''}" data-act="pay-tab" data-v="wait">${t('tab_wait')} <span class="faint">${waiting.length}</span></button><button class="${tab === 'all' ? 'on' : ''}" data-act="pay-tab" data-v="all">${t('all')} <span class="faint">${live.length}</span></button></div><button class="btn primary" data-act="kr-add">+ ${t('kr_btn')}</button></div>
+  ${sel.size ? `<div class="toolbar" style="position:sticky;top:58px;z-index:5;background:var(--bg);padding:8px 0"><b>${t('selected', { n: sel.size })}</b><button class="btn good" data-act="kr-sel">🏦 ${t('kr_sel_btn')}</button><button class="btn ghost" data-act="kr-clear">${t('clear')}</button></div>` : `<p class="hint" style="margin:0 0 10px">${t('kr_tip')}</p>`}
+  ${list_}
+  <div class="card" style="margin-top:16px"><h3>🏦 ${t('kr_recent')}</h3>${recent.length ? recent.map(p => { const c = S.data.campaigns[p.campaignId]; return `<div class="krrow" data-act="kr-edit" data-id="${p.id}"><div class="dt small muted nowrap" style="width:62px">${krDate(p) ? fmtDate(krDate(p), { short: true }) : '—'}</div><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c ? D(c, 'brand') : t('deleted_camp'))}</div><span class="sp"></span><b class="nowrap">${F(krAmt(p), 'KRW', '₩?')}</b></div>`; }).join('') : `<div class="hint">${t('kr_none')}</div>`}</div>`;
 };
 ACT['pay-tab'] = el => { UI.payTab = el.dataset.v; render(); };
-ACT['pay-new'] = () => paymentModal(null, {});
-ACT['land-clear'] = () => { UI.landSel.clear(); render(); };
-ACT['land-open'] = () => landingModal([...UI.landSel]);
-ACT['land-transit'] = async () => { for (const id of UI.landSel) await put('payments', id, { landStatus: 'transit' }); UI.landSel.clear(); toast(t('toast_saved')); };
-ACT['undo-transfer'] = async el => { const x = S.data.transfers[el.dataset.id]; if (!(await confirmBox(t('undo_tr_title'), t('undo_tr_msg'), t('undo'), true))) return;
-  for (const pid of x.paymentIds || []) if (S.data.payments[pid]) await put('payments', pid, { landStatus: 'transit', transferId: null, landKrw: null, landDate: null });
-  await del('transfers', x.id); toast(t('toast_deleted')); };
-document.addEventListener('change', e => { const id = e.target.dataset?.landsel; if (!id) return; e.target.checked ? UI.landSel.add(id) : UI.landSel.delete(id); render(); });
+ACT['kr-month'] = () => { UI.period = 'month'; UI.anchor = today().slice(0, 7); location.hash = 'overview'; };
+ACT['kr-sel'] = () => krModal([...UI.krSel]);
+ACT['kr-clear'] = () => { UI.krSel.clear(); render(); };
+document.addEventListener('change', e => { const id = e.target.dataset?.krsel; if (!id) return; e.target.checked ? UI.krSel.add(id) : UI.krSel.delete(id); render(); });
 
 /* ---------- Expenses ---------- */
 const EXP_CATS = ['flight', 'accommodation', 'transport', 'meals', 'editing', 'equipment', 'misc'];
@@ -2283,17 +2078,15 @@ VIEWS_R.expenses = () => {
   const months = [...new Set(all.map(e => e.reportMonth || (e.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
   const rows = all.filter(e => (!f.month || (e.reportMonth || (e.date || '').slice(0, 7)) === f.month) && (!f.cat || e.category === f.cat) && (!f.by || (e.paidBy || '') === (f.by === '_none' ? '' : f.by)) && (!f.reimb || reimbState(e) === f.reimb) && (!q || C.norm(e.name + ' ' + e.notes).includes(q)))
     .sort((a, b) => ((b.date || b.reportMonth || '') > (a.date || a.reportMonth || '')) ? 1 : -1);
-  const tot = C.zero(); let conv = 0, unconv = 0; rows.forEach(e => { C.addTo(tot, e.currency, Number(e.amount) || 0); const k = expenseKRW(e).krw; k === null ? unconv++ : conv += k; });
-  const owed = { You: 0, Seohee: 0 }; let owedUnconv = 0; all.filter(e => reimbState(e) === 'owed').forEach(e => { const k = expenseKRW(e).krw; if (k === null) owedUnconv++; else owed[e.paidBy] += k - (Number(e.reimbKrw) || 0); });
-  const byCat = Object.fromEntries(EXP_CATS.map(c => [c, 0])); rows.forEach(e => { const k = expenseKRW(e).krw; if (k) byCat[e.category || 'misc'] += k; });
-  const maxCat = Math.max(1, ...Object.values(byCat));
+  const tot = C.zero(); rows.forEach(e => C.addTo(tot, e.currency, Number(e.amount) || 0));
+  const owed = { You: C.zero(), Seohee: C.zero() }; all.filter(e => reimbState(e) === 'owed').forEach(e => C.addTo(owed[e.paidBy], e.currency, (Number(e.amount) || 0) - (e.currency === 'KRW' ? Number(e.reimbKrw) || 0 : 0)));
+  const byCat = Object.fromEntries(EXP_CATS.map(c => [c, C.zero()])); rows.forEach(e => C.addTo(byCat[e.category || 'misc'] || byCat.misc, e.currency, Number(e.amount) || 0));
   const opt = (arr, v) => arr.map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${esc(l)}</option>`).join('');
   const st = settings();
-  return `<div class="grid g4">
+  return `<div class="grid g3">
     <div class="card kpi"><div class="lbl">${t('exp_total')}</div><div class="val">${multiKpi(tot)}</div><div class="sub">${t('n_items', { n: rows.length })}</div></div>
-    <div class="card kpi"><div class="lbl">${t('exp_conv')}</div><div class="val">${F(conv, 'KRW')}</div><div class="sub">${unconv ? `<span class="flag">${t('n_unconv', { n: unconv })}</span>` : t('fx_assump_see')}</div></div>
-    <div class="card kpi"><div class="lbl">${t('owed_to', { n: esc(st.youName) })}</div><div class="val">${F(owed.You, 'KRW')}</div><div class="sub">${t('owed_sub')}</div></div>
-    <div class="card kpi"><div class="lbl">${t('owed_to', { n: esc(st.partnerName) })}</div><div class="val">${F(owed.Seohee, 'KRW')}</div><div class="sub">${owedUnconv ? t('n_unconv', { n: owedUnconv }) : t('owed_sub')}</div></div>
+    <div class="card kpi"><div class="lbl">${t('owed_to', { n: esc(st.youName) })}</div><div class="val">${multiKpi(owed.You)}</div><div class="sub">${t('owed_sub')}</div></div>
+    <div class="card kpi"><div class="lbl">${t('owed_to', { n: esc(st.partnerName) })}</div><div class="val">${multiKpi(owed.Seohee)}</div><div class="sub">${t('owed_sub')}</div></div>
   </div>
   <div class="grid g3 stackm" style="margin-top:14px">
     <div style="grid-column:span 2;min-width:0">
@@ -2303,13 +2096,13 @@ VIEWS_R.expenses = () => {
         <select class="inp" style="width:auto" data-ef="by"><option value="">${t('all_payers')}</option>${opt([...PAYERS.map(p => [p, payerName(p)]), ['_none', t('unknown')]], f.by)}</select>
         <select class="inp" style="width:auto" data-ef="reimb"><option value="">${t('all_reimb')}</option>${opt([['owed', t('rb_owed')], ['done', t('rb_done')], ['na', t('rb_na')], ['unknown', t('rb_unknown')]], f.reimb)}</select>
         <button class="btn primary" data-act="new-expense">+ ${t('expense')}</button></div>
-      ${rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('expense')}</th><th class="hide-m">${t('category')}</th><th class="num">${t('amount')}</th><th class="num hide-m">≈ KRW</th><th>${t('paid_by')}</th><th class="hide-m">${t('reimb')}</th></tr></thead><tbody>
-      ${rows.map(e => { const k = expenseKRW(e); const rs = reimbState(e); return `<tr data-act="edit-expense" data-id="${e.id}"><td class="small nowrap">${e.date ? fmtDate(e.date, { short: true }) : `<span class="faint">${fmtMonth(e.reportMonth)}</span>`}</td>
+      ${rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('date')}</th><th>${t('expense')}</th><th class="hide-m">${t('category')}</th><th class="num">${t('amount')}</th><th>${t('paid_by')}</th><th class="hide-m">${t('reimb')}</th></tr></thead><tbody>
+      ${rows.map(e => { const rs = reimbState(e); return `<tr data-act="edit-expense" data-id="${e.id}"><td class="small nowrap">${e.date ? fmtDate(e.date, { short: true }) : `<span class="faint">${fmtMonth(e.reportMonth)}</span>`}</td>
         <td><div class="b" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(D(e, 'name'))}${trMark(e, 'name')} ${flagsOf(e).length ? `<span class="flag" title="${esc(flagsOf(e).map(x => t('fl_' + x)).join('\n'))}">⚑</span>` : ''}</div>${e.campaignId && S.data.campaigns[e.campaignId] ? `<div class="small muted">↳ ${esc(D(S.data.campaigns[e.campaignId], 'brand'))}</div>` : ''}</td>
-        <td class="hide-m small">${t('cat_' + (e.category || 'misc'))}</td><td class="num b">${F(Number(e.amount), e.currency)}</td><td class="num hide-m small muted" title="${esc(k.how)}">${e.currency === 'KRW' ? '' : k.krw === null ? '<span class="flag">?</span>' : F(k.krw, 'KRW')}</td>
+        <td class="hide-m small">${t('cat_' + (e.category || 'misc'))}</td><td class="num b">${F(Number(e.amount), e.currency)}</td>
         <td class="small">${e.paidBy ? esc(payerName(e.paidBy)) : `<span class="flag">${t('unknown')}</span>`}</td><td class="hide-m"><span class="pill ${{ owed: 'warn', done: 'good', na: '', unknown: '' }[rs]}">${t('rb_' + rs)}</span></td></tr>`; }).join('')}</tbody></table></div>` : `<div class="card empty">${t('no_expenses')}</div>`}
     </div>
-    <div class="card"><h3>${t('by_category')} <span class="faint small">(≈ KRW)</span></h3><div class="bars-h">${EXP_CATS.map(c => `<div class="r"><span class="n">${t('cat_' + c)}</span><span class="t"><i style="width:${byCat[c] / maxCat * 100}%;background:var(--warn)"></i></span></div><div class="small muted" style="margin:-4px 0 6px 106px">${F(byCat[c], 'KRW')}</div>`).join('')}</div>
+    <div class="card"><h3>${t('by_category')}</h3><div class="list">${EXP_CATS.map(c => `<div class="it" style="cursor:default"><div class="mn">${t('cat_' + c)}</div><div class="num small b" style="text-align:right">${multi(byCat[c], { sep: '<br>', zero: '<span class="faint">—</span>' })}</div></div>`).join('')}</div>
       <p class="hint">${t('reimb_explain')}</p></div>
   </div>`;
 };
@@ -2317,9 +2110,8 @@ document.addEventListener('change', e => { const k = e.target.dataset?.ef; if (!
 ACT['edit-expense'] = el => expenseModal(S.data.expenses[el.dataset.id]);
 function expenseModal(x, pre = {}) {
   const editing = !!x; const last = PREF.lastExp || {};
-  x = x || { name: pre.name || '', amount: '', currency: last.currency || 'CNY', date: pre.date || today(), reportMonth: null, category: pre.category || last.category || 'meals', paidBy: last.paidBy || 'Seohee', reimbursed: false, reimbKrw: null, fx: null, notes: '', receipt: '', campaignId: pre.campaignId || '', apptId: pre.apptId || null };
+  x = x || { name: pre.name || '', amount: '', currency: last.currency || 'CNY', date: pre.date || today(), reportMonth: null, category: pre.category || last.category || 'meals', paidBy: last.paidBy || 'Seohee', reimbursed: false, reimbKrw: null, notes: '', receipt: '', campaignId: pre.campaignId || '', apptId: pre.apptId || null };
   const eid = editing ? x.id : uid('e');
-  const ref = C.rateFor(x.date || today(), rates());
   const fl = editing ? flagsOf(x) : [];
   const m = modal(`<header><h2>${editing ? t('edit_expense') : t('new_expense')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header>
   <div class="body">
@@ -2331,7 +2123,6 @@ function expenseModal(x, pre = {}) {
     <div class="fgrid">
       <div class="field"><label>${t('date')}</label><input type="date" class="inp" id="e-date" value="${x.date || ''}"></div>
       <div class="field"><label>${t('report_month')}</label><input type="month" class="inp" id="e-month" value="${x.reportMonth && x.reportMonth !== (x.date || '').slice(0, 7) ? x.reportMonth : ''}" placeholder="auto"><div class="hint">${t('report_month_hint')}</div></div>
-      <div class="field" id="e-fxw"><label>${t('fx_record')}</label><input class="inp" id="e-fx" inputmode="decimal" value="${x.fx ?? ''}" placeholder="${ref ? t('fx_latest', { r: ref.rate }) : t('fx_ph')}"></div>
       <div class="field"><label>${t('campaign')} (${t('optional')})</label><select class="inp" id="e-camp"><option value="">—</option>${camps().filter(c => !c.archived || c.id === x.campaignId).sort((a, b) => D(a, 'brand').localeCompare(D(b, 'brand'))).map(c => `<option value="${c.id}" ${x.campaignId === c.id ? 'selected' : ''}>${esc(D(c, 'brand'))}</option>`).join('')}</select></div>
     </div>
     <div class="field" id="e-rbw"><label>${t('reimb')}</label><div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="e-rb" ${x.reimbursed ? 'checked' : ''}>${t('rb_done_q')}</label><input class="inp" id="e-rbk" inputmode="decimal" style="width:170px" placeholder="${t('reimb_krw')}" value="${x.reimbKrw ?? ''}"></div><div class="hint">${t('reimb_hint')}</div></div>
@@ -2341,11 +2132,11 @@ function expenseModal(x, pre = {}) {
   </div>
   <footer>${editing ? `<button class="btn danger" id="e-del">${ic('trash')}</button><button class="btn" id="e-dup">${ic('copy')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="e-save">${t('save')}</button></footer>`);
   const el = m.el;
-  const vis = () => { $('#e-fxw', el).style.display = chipVal(el, 'e-cur') === 'CNY' ? '' : 'none'; $('#e-rbw', el).style.display = ['You', 'Seohee'].includes(chipVal(el, 'e-by')) ? '' : 'none'; };
+  const vis = () => { $('#e-rbw', el).style.display = ['You', 'Seohee'].includes(chipVal(el, 'e-by')) ? '' : 'none'; };
   el.addEventListener('chipchange', vis); vis();
   const collect = () => { const date = $('#e-date', el).value || null; const cur = chipVal(el, 'e-cur');
     return { name: $('#e-name', el).value.trim(), amount: C.parseAmount($('#e-amt', el).value), currency: cur, category: chipVal(el, 'e-cat'), paidBy: chipVal(el, 'e-by'), date,
-      reportMonth: $('#e-month', el).value || (date ? null : (x.reportMonth || today().slice(0, 7))), apptId: x.apptId || null, fx: cur === 'CNY' ? C.parseAmount($('#e-fx', el).value) : null,
+      reportMonth: $('#e-month', el).value || (date ? null : (x.reportMonth || today().slice(0, 7))), apptId: x.apptId || null,
       reimbursed: $('#e-rb', el).checked, reimbKrw: C.parseAmount($('#e-rbk', el).value), campaignId: $('#e-camp', el).value || null, receipt: $('#e-rcpt', el).value.trim(), notes: $('#e-notes', el).value.trim() }; };
   guard($('#e-save', el), async () => { const d = collect(); if (!d.name || d.amount === null) return toast(t('exp_need'), 'bad');
     savePref('lastExp', { currency: d.currency, category: d.category, paidBy: d.paidBy });
@@ -2359,51 +2150,32 @@ function expenseModal(x, pre = {}) {
 
 /* ---------- Finance ---------- */
 VIEWS_R.finance = () => {
-  const r = curRange(); const td = today();
-  const signed = C.zero(), recv = C.zero(), dep = C.zero(), recvb = C.zero(), exp = C.zero(); let tax = 0, taxPaid = 0, unknownFee = 0;
-  const conv = { signed: 0, recv: 0, dep: 0, recvb: 0, exp: 0 }; const unc = { signed: 0, recv: 0, dep: 0, recvb: 0, exp: 0 }; const used = new Map();
-  const note = (k, x) => { if (x.krw === null) unc[k]++; else { conv[k] += x.krw; if (x.how !== 'KRW') used.set(x.how, (used.get(x.how) || 0) + 1); } };
-  for (const c of camps()) {
-    if (c.status === 'Cancelled' || !C.CONFIRMED_SET.has(c.status)) continue; const s = sumOf(c);
-    const ctx = { recordRate: c.fxToKrw, date: C.contractDate(c), rates: rates() };
-    if (C.inRange(C.contractDate(c), r)) { if (s.fee === null) unknownFee++; else { C.addTo(signed, c.currency, s.fee); note('signed', C.toKRW(s.fee, c.currency, ctx)); }
-      if (c.taxAmountKrw) { tax += Number(c.taxAmountKrw); if (c.taxPaid) taxPaid += Number(c.taxAmountKrw); } }
-    if (s.outstanding && !c.archived) { C.addTo(recvb, c.currency, s.outstanding); note('recvb', C.toKRW(s.outstanding, c.currency, { ...ctx, date: td })); }
-  }
-  for (const p of pays()) { const inR = p.date ? C.inRange(p.date, r) : UI.period === 'all'; if (!inR) continue; C.addTo(recv, p.currency, Number(p.amount)); note('recv', paymentKRW(p)); if (p.type === 'deposit') { C.addTo(dep, p.currency, Number(p.amount)); note('dep', paymentKRW(p)); } }
-  for (const e of list('expenses')) if (C.expenseInRange(e, r)) { C.addTo(exp, e.currency, Number(e.amount) || 0); note('exp', expenseKRW(e)); }
-  const margin = C.zero(); C.CURS.forEach(k => margin[k] = C.round((recv[k] || 0) - (exp[k] || 0), k)); const marginK = conv.recv - conv.exp - tax;
-  const rowsDef = [['signed', t('fin_signed'), signed], ['recv', t('fin_recv'), recv], ['dep', t('fin_dep'), dep], ['recvb', t('fin_recvb'), recvb], ['exp', t('fin_exp'), exp]];
-  const cell = (k, tot) => `<td class="num">${F(tot.CNY || 0, 'CNY')}</td><td class="num">${F(tot.KRW || 0, 'KRW')}</td><td class="num b">${F(conv[k], 'KRW')}${unc[k] ? ` <span class="flag" title="${t('n_unconv', { n: unc[k] })}">+${unc[k]}?</span>` : ''}</td>`;
-  // Moim / 60-40
+  const r = curRange(); const kr = krIn(r, UI.period === 'all'); const exp = C.zero(); let tax = 0, taxPaid = 0;
+  for (const c of camps()) if (c.status !== 'Cancelled' && C.CONFIRMED_SET.has(c.status) && C.inRange(C.contractDate(c), r) && c.taxAmountKrw) { tax += Number(c.taxAmountKrw); if (c.taxPaid) taxPaid += Number(c.taxAmountKrw); }
+  for (const e of list('expenses')) if (C.expenseInRange(e, r)) C.addTo(exp, e.currency, Number(e.amount) || 0);
+  const netK = kr.v - (exp.KRW || 0) - tax;
+  // Moim / 60-40: what reached the Korean account, minus won expenses and tax
   const st = settings(); const mo = UI.finMonth; const mrec = list('months').find(x => x.month === mo);
   const mr = C.periodRange('month', mo + '-01');
-  let mIn = 0, mOut = 0, mUnc = 0, mTax = 0;
-  pays().filter(p => C.inRange(p.date, mr)).forEach(p => { const k = paymentKRW(p).krw; k === null ? mUnc++ : mIn += k; });
-  list('expenses').filter(e => C.expenseInRange(e, mr)).forEach(e => { const k = expenseKRW(e).krw; k === null ? mUnc++ : mOut += k; });
+  const mIn = krIn(mr).v; let mOut = 0, mOutC = 0, mTax = 0;
+  list('expenses').filter(e => C.expenseInRange(e, mr)).forEach(e => { if (e.currency === 'KRW') mOut += Number(e.amount) || 0; else mOutC += Number(e.amount) || 0; });
   camps().filter(c => C.inRange(C.contractDate(c), mr)).forEach(c => mTax += Number(c.taxAmountKrw) || 0);
   const dist = mIn - mOut - mTax; const pct = Number(st.splitPct) || 60;
   const bigWho = st.splitWho; const nameA = bigWho === 'seohee' ? st.partnerName : bigWho === 'konan' ? st.youName : t('partner_a'); const nameB = bigWho === 'seohee' ? st.youName : bigWho === 'konan' ? st.partnerName : t('partner_b');
   const shareA = Math.round(dist * pct / 100), shareB = dist - shareA;
   const wdA = bigWho === 'seohee' ? mrec?.seoheeWithdrawn : mrec?.youWithdrawn, wdB = bigWho === 'seohee' ? mrec?.youWithdrawn : mrec?.seoheeWithdrawn;
   const monthsSorted = list('months').sort((a, b) => b.month > a.month ? 1 : -1);
-  const fxs = list('fx').sort((a, b) => b.date > a.date ? 1 : -1);
   return `${periodBar()}
-  <div class="grid g3 stackm">
-    <div class="card" style="grid-column:span 2"><h3>${t('fin_title')} · ${periodLabel()}</h3>
-      <div class="tbl-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th style="cursor:default"></th><th class="num" style="cursor:default">CNY ¥</th><th class="num" style="cursor:default">KRW ₩</th><th class="num" style="cursor:default">${t('fin_conv')}</th></tr></thead><tbody>
-      ${rowsDef.map(([k, l, tot]) => `<tr style="cursor:default"><td>${l}${k === 'recvb' ? ` <span class="faint small">(${t('now')})</span>` : ''}</td>${cell(k, tot)}</tr>`).join('')}
-      <tr style="cursor:default"><td>${t('fin_tax')}</td><td class="num faint">—</td><td class="num">${F(tax, 'KRW')}<div class="small faint">${t('tax_paid_of', { v: F(taxPaid, 'KRW') })}</div></td><td class="num b">${F(tax, 'KRW')}</td></tr>
-      <tr style="cursor:default;background:var(--surface-2)"><td class="b">${t('fin_margin')}</td><td class="num b">${F(margin.CNY, 'CNY')}</td><td class="num b">${F(margin.KRW, 'KRW')}</td><td class="num b">${F(marginK, 'KRW')}</td></tr>
-      </tbody></table></div>
-      ${unknownFee ? `<div class="issue" style="margin-top:10px"><b>⚑</b>${t('fin_unknownfee', { n: unknownFee })}</div>` : ''}
-      <p class="hint">${t('fin_margin_hint')}</p>
-      <div class="sec-title" style="margin-top:10px">${t('fx_assumptions')}</div>
-      <div class="small">${used.size ? [...used.entries()].map(([h, n]) => `<div>• ${esc(h)} — ${t('n_items', { n })}</div>`).join('') : `<span class="faint">${t('fx_none_used')}</span>`}${Object.values(unc).some(Boolean) ? `<div class="flag" style="margin-top:4px">• ${t('fx_unconv_note')}</div>` : ''}</div>
-    </div>
-    <div class="card"><h3>${t('fx_rates')}<span class="sp"></span><button class="btn sm" data-act="fx-add">+ ${t('add')}</button></h3>
-      <p class="hint" style="margin-top:-6px">${t('fx_hint')}</p>
-      ${fxs.length ? `<div class="list">${(UI.fxAll ? fxs : fxs.slice(0, 6)).map(x => `<div class="it" data-act="fx-edit" data-id="${x.id}"><div class="mn"><div class="b">1 CNY = ₩${x.rate}</div><div class="small muted">${fmtDate(x.date)} · ${esc(x.source || '')}</div></div></div>`).join('')}</div>${fxs.length > 6 ? `<button class="btn sm ghost" data-act="fx-all">${UI.fxAll ? t('td_less') : t('fx_show_all', { n: fxs.length })}</button>` : ''}` : `<div class="hint">${t('fx_empty')}</div>`}
+  <div class="grid g2 stackm">
+    <div class="card"><h3>${t('fin_title')} · ${periodLabel()}</h3>
+      <table class="tbl" style="font-size:14px"><tbody>
+        <tr style="cursor:default"><td>🏦 ${t('k_kr')}</td><td class="num b" style="color:var(--good)">${F(kr.v, 'KRW')}</td></tr>
+        <tr style="cursor:default"><td>− ${t('fin_exp')} (₩)</td><td class="num">${F(exp.KRW || 0, 'KRW')}</td></tr>
+        <tr style="cursor:default"><td>− ${t('fin_tax')}</td><td class="num">${F(tax, 'KRW')}<div class="small faint">${t('tax_paid_of', { v: F(taxPaid, 'KRW') })}</div></td></tr>
+        <tr style="cursor:default;background:var(--surface-2)"><td class="b">${t('fin_left')}</td><td class="num b">${F(netK, 'KRW')}</td></tr>
+        ${exp.CNY ? `<tr style="cursor:default"><td class="muted">${t('fin_exp')} (¥)</td><td class="num muted">${F(exp.CNY, 'CNY')}</td></tr>` : ''}
+      </tbody></table>
+      <p class="hint">${t('fin_hint')}</p>
     </div>
   </div>
   <div class="card" style="margin-top:14px"><h3>${t('moim_title')}<span class="sp"></span><input type="month" class="inp" style="width:auto" id="fin-month" value="${mo}"></h3>
@@ -2426,7 +2198,7 @@ VIEWS_R.finance = () => {
           <tr style="cursor:default"><td>${esc(nameA)} (${pct}%)</td><td class="num">${F(shareA, 'KRW')}${wdA !== undefined && wdA !== null ? `<div class="small faint">${t('still_in', { v: F(shareA - (wdA || 0), 'KRW') })}</div>` : ''}</td></tr>
           <tr style="cursor:default"><td>${esc(nameB)} (${100 - pct}%)</td><td class="num">${F(shareB, 'KRW')}${wdB !== undefined && wdB !== null ? `<div class="small faint">${t('still_in', { v: F(shareB - (wdB || 0), 'KRW') })}</div>` : ''}</td></tr>
         </tbody></table>
-        ${mUnc ? `<div class="hint flag">${t('n_unconv', { n: mUnc })}</div>` : ''}
+        ${mOutC ? `<div class="hint">${t('m_cny_note', { v: F(mOutC, 'CNY') })}</div>` : ''}
         <p class="hint">${t('split_disclaimer')}</p>
       </div>
     </div>
@@ -2440,19 +2212,6 @@ document.addEventListener('change', async e => {
   if (e.target.id === 'split-range') await put('config', 'main', { splitPct: Number(e.target.value) });
   if (e.target.id === 'split-who') await put('config', 'main', { splitWho: e.target.value });
 });
-ACT['fx-all'] = () => { UI.fxAll = !UI.fxAll; render(); };
-ACT['fx-add'] = () => fxModal(); ACT['fx-edit'] = el => fxModal(S.data.fx[el.dataset.id]);
-function fxModal(x) {
-  const editing = !!x; x = x || { date: today(), rate: '', source: '' };
-  const m = modal(`<header><h2>${t('fx_rate')}</h2><button class="btn icon ghost" data-close>${ic('x')}</button></header><div class="body">
-  <div class="fgrid"><div class="field"><label>${t('date')}</label><input type="date" class="inp" id="fx-d" value="${x.date}"></div><div class="field"><label>₩ / ¥1</label><input class="inp" id="fx-r" inputmode="decimal" value="${x.rate}" placeholder="200.24"></div></div>
-  <div class="field"><label>${t('source_l')}</label><input class="inp" id="fx-s" value="${esc(x.source)}" placeholder="${t('fx_src_ph')}"></div></div>
-  <footer>${editing ? `<button class="btn danger" id="fx-del">${t('delete')}</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>${t('cancel')}</button><button class="btn primary" id="fx-save">${t('save')}</button></footer>`);
-  const fxId = editing ? x.id : uid('fx');
-  guard($('#fx-save', m.el), async () => { const rate = C.parseAmount($('#fx-r', m.el).value); if (!rate) return toast(t('amount_needed'), 'bad');
-    await put('fx', fxId, { date: $('#fx-d', m.el).value, rate, source: $('#fx-s', m.el).value.trim() }, { replace: !editing }); m.close(); });
-  if (editing) guard($('#fx-del', m.el), async () => { if (await confirmBox(t('delete'), '', t('delete'), true)) { await del('fx', x.id); m.close(); } });
-}
 ACT['month-edit'] = el => {
   const mo = el.dataset.m; const x = list('months').find(r => r.month === mo) || { month: mo }; const st = settings();
   const f = (k, l) => `<div class="field"><label>${l}</label><input class="inp" data-mf="${k}" inputmode="decimal" value="${x[k] ?? ''}"></div>`;
@@ -2468,12 +2227,12 @@ ACT['month-edit'] = el => {
 VIEWS_R.reports = () => {
   const ms = []; const now = today().slice(0, 7); const [y, mo] = now.split('-').map(Number);
   for (let i = 11; i >= 0; i--) ms.push(new Date(Date.UTC(y, mo - 1 - i, 1)).toISOString().slice(0, 7));
-  const rows = ms.reverse().map(mm => { const r = C.periodRange('month', mm + '-01'); return [mm, metrics(r, { allTime: false })]; });
-  return `<div class="card"><h3>${t('rep_monthly')}</h3><div class="tbl-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th style="cursor:default">${t('month')}</th><th class="num" style="cursor:default">${t('k_contracted')}</th><th class="num" style="cursor:default">${t('k_cash')}</th><th class="num hide-m" style="cursor:default">${t('k_deposits')}</th><th class="num" style="cursor:default">${t('k_expenses')}</th><th class="num" style="cursor:default">${t('k_net')}</th><th class="num hide-m" style="cursor:default">${t('land_landed')}</th></tr></thead><tbody>
-    ${rows.map(([mm, m]) => `<tr style="cursor:pointer" data-act="rep-month" data-m="${mm}"><td class="nowrap">${fmtMonth(mm)}</td><td class="num">${multi(m.contracted, { sep: '<br>', zero: '<span class="faint">—</span>' })}${m.unknownFeeN ? `<div class="small flag">+${m.unknownFeeN} ?</div>` : ''}</td><td class="num">${multi(m.cash, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num hide-m">${multi(m.deposits, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num">${multi(m.expenses, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num b">${multi(m.net, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td><td class="num hide-m">${m.landedKrw ? F(m.landedKrw, 'KRW') : '<span class="faint">—</span>'}</td></tr>`).join('')}
+  const rows = ms.reverse().map(mm => { const r = C.periodRange('month', mm + '-01'); const exp = C.zero(); list('expenses').forEach(e => { if (C.expenseInRange(e, r)) C.addTo(exp, e.currency, Number(e.amount) || 0); }); return [mm, krIn(r), exp]; });
+  return `<div class="card"><h3>${t('rep_monthly')}</h3><div class="tbl-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th style="cursor:default">${t('month')}</th><th class="num" style="cursor:default">🏦 ${t('k_kr')}</th><th class="num" style="cursor:default">${t('k_expenses')}</th></tr></thead><tbody>
+    ${rows.map(([mm, k, exp]) => `<tr style="cursor:pointer" data-act="rep-month" data-m="${mm}"><td class="nowrap">${fmtMonth(mm)}</td><td class="num b">${k.v ? F(k.v, 'KRW') : '<span class="faint">—</span>'}</td><td class="num">${multi(exp, { sep: '<br>', zero: '<span class="faint">—</span>' })}</td></tr>`).join('')}
     </tbody></table></div><p class="hint">${t('rep_hint')}</p></div>
   <div class="grid g3 stackm" style="margin-top:14px">
-    <div class="card"><h3>${t('export_csv')}</h3><div class="stack">${['campaigns', 'payments', 'expenses', 'transfers', 'months'].map(k => `<button class="btn" data-act="csv" data-k="${k}">⬇ ${t('exp_' + k)}</button>`).join('')}</div><p class="hint">${t('csv_hint')}</p></div>
+    <div class="card"><h3>${t('export_csv')}</h3><div class="stack">${['campaigns', 'payments', 'expenses', 'months'].map(k => `<button class="btn" data-act="csv" data-k="${k}">⬇ ${t('exp_' + k)}</button>`).join('')}</div><p class="hint">${t('csv_hint')}</p></div>
     <div class="card"><h3>${t('backup')}</h3><div class="stack"><button class="btn primary" data-act="backup">⬇ ${t('backup_dl')}</button>
       <label class="btn" style="justify-content:center">⬆ ${t('restore')}<input type="file" accept=".json,application/json" id="restore-file" hidden></label>
       <button class="btn" data-act="trash-open">🗑 ${t('trash_title')}${trashGroups().length ? ` <span class="pill">${trashGroups().length}</span>` : ''}</button></div>
@@ -2491,20 +2250,19 @@ async function offerFile(name, text, mime) {
   $('#cp', m.el).onclick = async () => { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch { $('textarea', m.el).select(); } };
 }
 const CSV_COLS = {
-  campaigns: ['id', 'brand', 'status', 'platforms', 'account', 'city', 'location', 'contact', 'wechat', 'currency', 'fee', 'received', 'outstanding', 'depositMode', 'depositPct', 'depositFixed', 'depositRequired', 'depositDue', 'bookingDate', 'filmDate', 'filmTime', 'filmTz', 'expPubDate', 'actPubDate', 'termsType', 'termsDays', 'manualDue', 'balanceDue', 'balanceDueKind', 'taxCountry', 'taxAmountKrw', 'taxPaid', 'fxToKrw', 'reportMonth', 'notes', 'flags', 'notionUrl'],
-  payments: ['id', 'campaign', 'campaignId', 'date', 'type', 'currency', 'amount', 'via', 'landStatus', 'landDate', 'landKrw', 'transferId', 'note'],
-  expenses: ['id', 'date', 'reportMonth', 'name', 'category', 'currency', 'amount', 'fx', 'approxKrw', 'paidBy', 'reimbursed', 'reimbKrw', 'campaign', 'receipt', 'notes', 'flags', 'notionUrl'],
-  transfers: ['id', 'date', 'cnyTotal', 'krwReceived', 'effRate', 'feeKrw', 'method', 'note'],
+  campaigns: ['id', 'brand', 'status', 'platforms', 'account', 'city', 'location', 'contact', 'wechat', 'currency', 'fee', 'depositMode', 'depositPct', 'depositFixed', 'depositRequired', 'depositDue', 'depositPaid', 'depositPaidOn', 'inKrAccountKrw', 'bookingDate', 'filmDate', 'filmTime', 'filmTz', 'expPubDate', 'actPubDate', 'taxCountry', 'taxAmountKrw', 'taxPaid', 'reportMonth', 'notes', 'flags', 'notionUrl'],
+  payments: ['id', 'campaign', 'campaignId', 'date', 'type', 'currency', 'amount', 'inKrAccount', 'krwInKrAccount', 'krDate', 'note'],
+  expenses: ['id', 'date', 'reportMonth', 'name', 'category', 'currency', 'amount', 'paidBy', 'reimbursed', 'reimbKrw', 'campaign', 'receipt', 'notes', 'flags', 'notionUrl'],
   months: ['id', 'month', 'moimStart', 'moimEnd', 'youWithdrawn', 'seoheeWithdrawn', 'notes', 'notionUrl'] };
 ACT.csv = el => {
   const k = el.dataset.k; let rows = list(k);
-  if (k === 'campaigns') rows = rows.map(c => { const s = sumOf(c); return { ...c, platforms: (c.platforms || []).join('; '), received: s.received, outstanding: s.outstanding, depositRequired: s.depReq, balanceDue: s.due?.date, balanceDueKind: s.due?.kind, flags: flagsOf(c).join('; ') }; });
-  if (k === 'payments') rows = rows.map(p => ({ ...p, campaign: S.data.campaigns[p.campaignId]?.brand || '' }));
-  if (k === 'expenses') rows = rows.map(e => ({ ...e, approxKrw: expenseKRW(e).krw, campaign: S.data.campaigns[e.campaignId]?.brand || '', flags: flagsOf(e).join('; ') }));
+  if (k === 'campaigns') rows = rows.map(c => ({ ...c, platforms: (c.platforms || []).join('; '), depositRequired: depAmt(c), depositPaid: depPaid(c), inKrAccountKrw: krTotal(c), flags: flagsOf(c).join('; ') }));
+  if (k === 'payments') rows = rows.map(p => ({ ...p, campaign: S.data.campaigns[p.campaignId]?.brand || '', inKrAccount: inKR(p), krwInKrAccount: krAmt(p), krDate: inKR(p) ? krDate(p) : null }));
+  if (k === 'expenses') rows = rows.map(e => ({ ...e, campaign: S.data.campaigns[e.campaignId]?.brand || '', flags: flagsOf(e).join('; ') }));
   offerFile(`hippo-${k}-${today()}.csv`, C.toCSV(rows, CSV_COLS[k]));
 };
 ACT.backup = async () => {
-  const ok = await offerFile(`hippo-backup-${today()}.json`, JSON.stringify({ app: '🤖🦛 Inc. Studio', version: 1, exportedAt: new Date().toISOString(), data: S.data, config: Object.fromEntries(Object.entries(S.config).filter(([k]) => !k.startsWith('trash-'))) }, null, 1));
+  const ok = await offerFile(`hippo-backup-${today()}.json`, JSON.stringify({ app: 'Wonderroom Inc.', version: 1, exportedAt: new Date().toISOString(), data: S.data, config: Object.fromEntries(Object.entries(S.config).filter(([k]) => !k.startsWith('trash-'))) }, null, 1));
   if (ok !== false && S.mode === 'cloud') put('config', 'main', { lastBackupAt: new Date().toISOString() }, { silent: true }).catch(() => {}); // remembered for both of you
 };
 
@@ -2528,12 +2286,6 @@ ACT['trash-restore'] = async el => {
   if (el.dataset.busy) return; const g = trashGroups().find(x => x.key === el.dataset.k); if (!g) return;
   el.dataset.busy = '1'; el.classList.add('busy');
   try { for (const x of g.items) { await put(x.coll, x.docId, x.doc, { replace: true }); await del('config', x.id); }
-    for (const x of g.items.filter(i => i.coll === 'payments' && i.doc.transferId)) { // a payment that had landed goes back into its bank transfer
-      const tid = x.doc.transferId; let tr = S.data.transfers[tid];
-      if (!tr) { const old = trashDocs().find(d => d.coll === 'transfers' && d.docId === tid); if (old) { await put('transfers', tid, old.doc, { replace: true }); await del('config', old.id); tr = S.data.transfers[tid]; } }
-      if (tr) { await put('transfers', tid, { paymentIds: [...new Set([...(tr.paymentIds || []), x.docId])] }); await syncTransfer(tid); }
-      else await put('payments', x.docId, { landStatus: 'transit', transferId: null, landKrw: null, landDate: null });
-    }
     for (const x of g.items.filter(i => i.coll === 'campaigns' && i.kids)) for (const k of x.kids) { const kid = S.data.campaigns[k]; if (kid && !kid.packageOf && C.num(kid.fee) === null) await put('campaigns', k, { packageOf: x.docId }); } // package links return too
     toast(t('trash_restored')); $$('.scrim').forEach(x => x._hardClose && x._hardClose()); ACT['trash-open'](); } catch {}
 };
@@ -2602,7 +2354,6 @@ VIEWS_R.setup = () => {
       <div class="field"><label>${t('you_name')}</label><input class="inp" id="sf-youName" data-draft="sf-youName" data-sf="youName" value="${esc(draft('sf-youName', st.youName))}"></div>
       <div class="field"><label>${t('partner_name')}</label><input class="inp" id="sf-partnerName" data-draft="sf-partnerName" data-sf="partnerName" value="${esc(draft('sf-partnerName', st.partnerName))}"></div>
       <div class="field"><label>${t('def_dep')}</label><input class="inp" id="sf-defaultDepositPct" data-draft="sf-defaultDepositPct" data-sf="defaultDepositPct" inputmode="decimal" value="${esc(draft('sf-defaultDepositPct', st.defaultDepositPct))}"></div>
-      <div class="field"><label>${t('def_terms')}</label><select class="inp" id="sf-defaultTerms" data-draft="sf-defaultTerms" data-sf="defaultTerms">${['7', '15', '30', '60', 'none'].map(v => `<option ${draft('sf-defaultTerms', st.defaultTerms) === v ? 'selected' : ''} value="${v}">${v === 'none' ? t('terms_none') : v + 'd'}</option>`).join('')}</select></div>
       <div class="field full"><label>${t('accounts')}</label><input class="inp" id="sf-accounts" data-draft="sf-accounts" data-sf="accounts" value="${esc(draft('sf-accounts', st.accounts.join(', ')))}" placeholder="${t('accounts_ph')}"></div>
       <div class="field full"><label>${t('platforms')}</label><input class="inp" id="sf-platforms" data-draft="sf-platforms" data-sf="platforms" value="${esc(draft('sf-platforms', st.platforms.join(', ')))}"></div>
     </div><div class="row" style="margin-top:10px"><button class="btn primary" data-act="save-settings">${t('save')}</button></div></div>
@@ -2635,7 +2386,7 @@ function sbc() { if (!SBC) SBC = supabase.createClient(SB_URL, SB_KEY, { auth: {
 var AUTH = { state: 'checking', mode: 'signin', msg: '', err: '', busy: false, email: '' };
 
 Object.assign(I18N.en, {
-  au_title: 'Sign in to 🤖🦛 Inc. Studio', au_sub: 'Only approved partners can see this business data.', au_email: 'Email', au_pw: 'Password', au_pw2: 'Create a password (8+ characters)',
+  au_title: 'Sign in to Wonderroom Inc.', au_sub: 'Only approved partners can see this business data.', au_email: 'Email', au_pw: 'Password', au_pw2: 'Create a password (8+ characters)',
   au_signin: 'Sign in', au_signup: 'Create account', au_forgot: 'Forgot password?', au_to_signup: 'First time? Create your account', au_to_signin: 'Already have an account? Sign in',
   au_reset: 'Send reset email', au_reset_sent: 'If that email has an account, a reset link is on its way.', au_created: 'Account created — signing you in…',
   au_notmember: 'This email isn’t approved yet', au_notmember_msg: 'Ask your partner to add {e} in Settings → Partners, then tap “Check again”.', au_check: 'Check again', au_signout: 'Sign out',
@@ -2646,7 +2397,7 @@ Object.assign(I18N.en, {
   install_title: 'Install on iPhone', install_steps: 'Open this page in Safari → tap Share → “Add to Home Screen”. It then opens full-screen like an app.'
 });
 Object.assign(I18N.ko, {
-  au_title: '🤖🦛 Inc. Studio 로그인', au_sub: '승인된 파트너만 이 사업 데이터를 볼 수 있습니다.', au_email: '이메일', au_pw: '비밀번호', au_pw2: '비밀번호 만들기 (8자 이상)',
+  au_title: 'Wonderroom Inc. 로그인', au_sub: '승인된 파트너만 이 사업 데이터를 볼 수 있습니다.', au_email: '이메일', au_pw: '비밀번호', au_pw2: '비밀번호 만들기 (8자 이상)',
   au_signin: '로그인', au_signup: '계정 만들기', au_forgot: '비밀번호를 잊으셨나요?', au_to_signup: '처음이신가요? 계정 만들기', au_to_signin: '이미 계정이 있나요? 로그인',
   au_reset: '재설정 이메일 보내기', au_reset_sent: '계정이 있는 이메일이면 재설정 링크가 발송됩니다.', au_created: '계정이 만들어졌습니다 — 로그인 중…',
   au_notmember: '아직 승인되지 않은 이메일입니다', au_notmember_msg: '파트너에게 설정 → 파트너에서 {e}를 추가해 달라고 한 뒤 “다시 확인”을 누르세요.', au_check: '다시 확인', au_signout: '로그아웃',
@@ -2685,7 +2436,7 @@ function AUTH_GATE() {
         ${m === 'signin' ? `<a href="#" data-act="au-mode" data-v="forgot">${t('au_forgot')}</a>` : ''}
       </div>`;
   }
-  app.innerHTML = `${lang}<div class="auth-card"><div class="logo-big">🤖🦛</div>${body}</div>`;
+  app.innerHTML = `${lang}<div class="auth-card"><div class="logo-big"><svg viewBox="100 118 312 292" aria-hidden="true"><path d="M152 396V236a104 104 0 0 1 208 0v160z" fill="#1d1a5c"/><path d="M152 396V236a104 104 0 0 1 208 0v160M112 396h288" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 218c6 54 18 68 72 74-54 6-66 18-72 74-6-56-18-68-72-74 54-6 66-20 72-74z" fill="#ffc83d"/><path d="M318 196c2 16 6 20 22 22-16 2-20 6-22 22-2-16-6-20-22-22 16-2 20-6 22-22z" fill="#fff"/></svg></div>${body}</div>`;
   const f = $('#au-form'); if (f) f.onsubmit = e => { e.preventDefault(); authSubmit(); };
   return true;
 }
@@ -2823,7 +2574,7 @@ async function afterLogin() {
   DB = makeDB();
   const timer = setTimeout(() => { if (S.mode === 'connecting') { S.mode = 'timeout'; render(); } }, 10000);
   let n = 0; const total = COLLS.length + 1;
-  const done = () => { if (++n === total) { clearTimeout(timer); S.mode = 'cloud'; schedule(); queueCache(); setTimeout(translateBacklog, 1500); setTimeout(() => { purgeTrash(); ensureLiveFx(); autoSaveFx(); }, 2500); } };
+  const done = () => { if (++n === total) { clearTimeout(timer); S.mode = 'cloud'; schedule(); queueCache(); setTimeout(translateBacklog, 1500); setTimeout(purgeTrash, 2500); } };
   const stale = () => { S.stale = Object.values(LIVE).some(x => x.failed); };
   COLLS.forEach(c => { let first = true; DB.collection(c).onSnapshot(snap => {
     const o = {}; snap.docs.forEach(d => { o[d.id] = { ...d.data(), id: d.id }; }); S.data[c] = o; if (first) { first = false; S.loaded.add(c); done(); } stale(); onRemoteChange(c); schedule(); queueCache();
@@ -2924,11 +2675,6 @@ function translateBacklog() {
   }
 }
 
-/* ---------- server APIs used by the app ---------- */
-window.API = {
-  async fxRate() { const { data, error } = await sbc().functions.invoke('fx-rate', { body: {} }); if (error) throw error; return data; },
-  async flightPrices(q) { const { data, error } = await sbc().functions.invoke('flight-prices', { body: q }); if (error) { let d = null; try { d = await error.context.json(); } catch {} throw new Error((d && (d.detail || d.error)) || error.message); } return data; }
-};
 
 /* ---------- new version? show an "Update now" banner ---------- */
 var BUILD = window.__BUILD__ || 'dev';
